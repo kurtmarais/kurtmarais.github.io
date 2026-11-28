@@ -391,18 +391,22 @@ coordination is repeated on the Teaching page as a `.course-role` line
 CV requests (`_includes/cv-request.html`, `assets/js/cv-request.js`,
 styles under `CV REQUEST` in `main.scss`): no CV file is ever put on the
 site, because every copy includes referees (kept out of the public repo).
-Visitors request it instead: a "Request CV" link in the CV title row jumps
-to a last section with a short note and a "Request a copy" button that
-reveals a Formspree form (Title select Prof/Dr/Mr/Mrs/Ms/Mx, "Name and
+Visitors request it instead: a "Request CV" section, always the last on
+the CV page (no link in the title row; the owner rejected that), holds a
+short note and a "Request a copy" button that reveals a Formspree form (Title select Prof/Dr/Mr/Mrs/Ms/Mx, "Name and
 surname", email, "Organisation/Institution", purpose in the owner's order
-Collaboration / Administrative / Examination / Other, optional message;
+Collaboration / Administrative / Examination / Grant or funding
+application / Speaker, panel or conference invitation / Other, optional
+message;
 `_gotcha` honeypot). It posts with fetch (no Formspree script library, by
 choice) and swaps in a thank-you line; field errors Formspree returns
 (`{"errors":[{"field","message"}]}`) show beside the field. Formspree
 emails the owner, who reviews and sends the CV by hand. All of it only
 renders when `cv_request_form` in `_config.yml` holds the form address
 (currently `https://formspree.io/f/xdegvwzg`); empty = no link, no
-section. Formspree's reCAPTCHA must stay off for this form (it blocks
+section. The Contact block (every page) adds "CV available on request",
+with "request" linking to `/cv/#cv-request`; arriving on that hash opens
+the form directly. Formspree's reCAPTCHA must stay off for this form (it blocks
 background submissions); the honeypot handles spam. Without JS
 the form shows at once and posts to Formspree directly. The PDF is kept
 up to date by hand for now (a LaTeX build from the site's data was

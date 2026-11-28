@@ -1,6 +1,7 @@
 /* CV page "Request CV" section (_includes/cv-request.html).
    - The form starts hidden behind a "Request a copy" button (a deliberate
-     extra step); without JS the form simply shows.
+     extra step); without JS the form simply shows. Arriving via
+     /cv/#cv-request (the Contact block's "request" link) opens it.
    - Submits to Formspree with fetch, so the visitor stays on the page; on
      success the form is replaced by a thank-you line. On failure it says
      so and points to the contact email. */
@@ -15,13 +16,25 @@
 
   form.hidden = true;
   open.hidden = false;
-  open.addEventListener("click", function () {
+  function reveal(focus) {
     form.hidden = false;
     open.hidden = true;
     open.setAttribute("aria-expanded", "true");
     var first = form.querySelector("[name=title]");
-    if (first) first.focus();
-  });
+    if (focus && first) first.focus({ preventScroll: true });
+  }
+  open.addEventListener("click", function () { reveal(true); });
+
+  // The Contact block's "CV available on request" links to /cv/#cv-request:
+  // arriving that way (or clicking it while on the CV page) opens the form.
+  function fromHash() {
+    if (location.hash === "#cv-request") {
+      reveal(false);
+      document.getElementById("cv-request").scrollIntoView();
+    }
+  }
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();

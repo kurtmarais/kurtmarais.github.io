@@ -1342,24 +1342,6 @@ body.dark-mode .poster-embed {
 
 /* CV REQUEST — title link and the "Request CV" section (_includes/cv-request.html) */
 
-.cv-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.cv-request-jump {
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #69706b;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.cv-request-jump:hover,
-.cv-request-jump:focus { color: $linkColor; }
-
 .cv-request-intro { max-width: 46rem; margin-bottom: 1rem; }
 .cv-request-open,
 .cv-request-submit {
@@ -2214,13 +2196,10 @@ body.dark-mode .ecm-card-earlier { border-color: #444943; }
 body.dark-mode .ecm-card { background: #202421; }
 
 
-body.dark-mode .cv-request-jump,
 body.dark-mode .cv-optional,
 body.dark-mode .cv-request-status,
 body.dark-mode .cv-request-privacy { color: #aeb3ae; }
 body.dark-mode .cv-field-error { color: #e59a8c; }
-body.dark-mode .cv-request-jump:hover,
-body.dark-mode .cv-request-jump:focus,
 body.dark-mode .cv-request-done { color: #9ab8aa; }
 body.dark-mode .cv-request-open,
 body.dark-mode .cv-request-submit { background: #9ab8aa; color: #202421; }
