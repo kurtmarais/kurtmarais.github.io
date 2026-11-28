@@ -10,8 +10,8 @@ is the baseline. Add new entries at the top.
 - CV page: a "Request CV" section, always the last on the page, where
   visitors can request the CV (title, name and surname, email,
   organisation or institution, and purpose: collaboration,
-  administrative, examination, grant or funding application, speaker,
-  panel or conference invitation, or other) through a Formspree form,
+  administrative, examination, speaker, panel or conference invitation,
+  grant or funding application, or other) through a Formspree form,
   which emails the request so it can be reviewed and the CV sent by
   email. A link to `/cv/#cv-request` opens the form directly.
 

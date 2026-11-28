@@ -395,8 +395,8 @@ Visitors request it instead: a "Request CV" section, always the last on
 the CV page (no link in the title row; the owner rejected that), holds a
 short note and a "Request a copy" button that reveals a Formspree form (Title select Prof/Dr/Mr/Mrs/Ms/Mx, "Name and
 surname", email, "Organisation/Institution", purpose in the owner's order
-Collaboration / Administrative / Examination / Grant or funding
-application / Speaker, panel or conference invitation / Other, optional
+Collaboration / Administrative / Examination / Speaker, panel or
+conference invitation / Grant or funding application / Other, optional
 message;
 `_gotcha` honeypot). It posts with fetch (no Formspree script library, by
 choice) and swaps in a thank-you line; field errors Formspree returns
