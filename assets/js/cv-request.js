@@ -19,7 +19,7 @@
     form.hidden = false;
     open.hidden = true;
     open.setAttribute("aria-expanded", "true");
-    var first = form.querySelector("input[name=name]");
+    var first = form.querySelector("[name=title]");
     if (first) first.focus();
   });
 
@@ -28,20 +28,34 @@
     if (!form.reportValidity()) return;
     submit.disabled = true;
     status.textContent = "Sending…";
+    form.querySelectorAll(".cv-field-error").forEach(function (el) { el.textContent = ""; });
     fetch(form.action, {
       method: "POST",
       body: new FormData(form),
       headers: { Accept: "application/json" }
     }).then(function (response) {
-      if (!response.ok) throw new Error("status " + response.status);
+      if (!response.ok) {
+        // Formspree answers {"errors":[{"field":"email","message":"..."}]}
+        // for problems it can name; show those beside the field.
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          var shown = false;
+          (data.errors || []).forEach(function (err) {
+            var slot = err.field && form.querySelector('[data-error-for="' + err.field + '"]');
+            if (slot) { slot.textContent = err.message; shown = true; }
+          });
+          throw new Error(shown ? "field" : "status " + response.status);
+        });
+      }
       var done = document.createElement("p");
       done.className = "cv-request-done";
       done.setAttribute("role", "status");
       done.textContent = "Thank you. Your request has been sent, and a reply will follow by email.";
       form.replaceWith(done);
-    }).catch(function () {
+    }).catch(function (err) {
       submit.disabled = false;
-      status.textContent = "The request could not be sent. Please try again later, or use the email address under Contact.";
+      status.textContent = err && err.message === "field"
+        ? "Please check the highlighted field."
+        : "The request could not be sent. Please try again later, or use the email address under Contact.";
     });
   });
 })();

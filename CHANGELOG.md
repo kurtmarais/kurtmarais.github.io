@@ -8,11 +8,11 @@ is the baseline. Add new entries at the top.
 
 ### Added
 - CV page: a "Request CV" option. A link beside the page title leads to a
-  final section where visitors can request the CV (name, email,
-  institution and purpose) through a Formspree form, which emails the
-  request so it can be reviewed and the CV sent by email. It stays hidden
-  until the Formspree form address is added to `_config.yml`
-  (`cv_request_form`).
+  final section where visitors can request the CV (title, name and
+  surname, email, organisation or institution, and purpose:
+  collaboration, administrative, examination or other) through a
+  Formspree form, which emails the request so it can be reviewed and the
+  CV sent by email.
 
 ## 2026-11-27
 

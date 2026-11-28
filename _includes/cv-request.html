@@ -14,32 +14,47 @@
     <h4>Request CV</h4>
   </div>
   <div class="col-md-10">
-    <p class="cv-request-intro">A copy of my CV, including referees, is available on request for examination, administrative and collaboration purposes. Each request is reviewed personally, and the CV is sent by email.</p>
+    <p class="cv-request-intro">A copy of my CV, including referees, is available on request for collaboration, administrative and examination purposes. Each request is reviewed personally, and the CV is sent by email.</p>
 
     <button type="button" class="cv-request-open" aria-expanded="false" aria-controls="cv-request-form" hidden>Request a copy</button>
 
     <form id="cv-request-form" class="cv-request-form" action="{{ site.cv_request_form }}" method="POST">
       <input type="hidden" name="_subject" value="CV request via kurtmarais.github.io">
       <div class="cv-request-grid">
-        <label class="cv-field">
-          <span>Name</span>
-          <input type="text" name="name" autocomplete="name" required>
-        </label>
+        <div class="cv-field-pair">
+          <label class="cv-field">
+            <span>Title</span>
+            <select name="title" required>
+              <option value="" disabled selected>Choose</option>
+              <option>Prof</option>
+              <option>Dr</option>
+              <option>Mr</option>
+              <option>Mrs</option>
+              <option>Ms</option>
+              <option>Mx</option>
+            </select>
+          </label>
+          <label class="cv-field">
+            <span>Name and surname</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+        </div>
         <label class="cv-field">
           <span>Email</span>
           <input type="email" name="email" autocomplete="email" required>
+          <span class="cv-field-error" data-error-for="email"></span>
         </label>
         <label class="cv-field">
-          <span>Institution</span>
+          <span>Organisation/Institution</span>
           <input type="text" name="institution" autocomplete="organization" required>
         </label>
         <label class="cv-field">
           <span>Purpose</span>
           <select name="purpose" required>
             <option value="" disabled selected>Choose a purpose</option>
-            <option>Examination</option>
-            <option>Administrative</option>
             <option>Collaboration</option>
+            <option>Administrative</option>
+            <option>Examination</option>
             <option>Other</option>
           </select>
         </label>

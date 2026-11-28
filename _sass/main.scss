@@ -1385,6 +1385,9 @@ body.dark-mode .poster-embed {
 }
 .cv-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
 .cv-field-wide { grid-column: 1 / -1; }
+.cv-field-pair { grid-column: 1 / -1; display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0 1.2rem; }
+.cv-field-error { font-weight: 500; font-size: 0.82rem; color: #b04a3a; }
+.cv-field-error:empty { display: none; }
 .cv-optional { font-weight: 400; font-style: normal; color: #69706b; }
 .cv-field input,
 .cv-field select,
@@ -2215,6 +2218,7 @@ body.dark-mode .cv-request-jump,
 body.dark-mode .cv-optional,
 body.dark-mode .cv-request-status,
 body.dark-mode .cv-request-privacy { color: #aeb3ae; }
+body.dark-mode .cv-field-error { color: #e59a8c; }
 body.dark-mode .cv-request-jump:hover,
 body.dark-mode .cv-request-jump:focus,
 body.dark-mode .cv-request-done { color: #9ab8aa; }
