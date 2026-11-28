@@ -13,8 +13,7 @@ is the baseline. Add new entries at the top.
   administrative, examination, grant or funding application, speaker,
   panel or conference invitation, or other) through a Formspree form,
   which emails the request so it can be reviewed and the CV sent by
-  email. The Contact block on every page now reads "CV available on
-  request", with "request" linking straight to the form.
+  email. A link to `/cv/#cv-request` opens the form directly.
 
 ## 2026-11-27
 

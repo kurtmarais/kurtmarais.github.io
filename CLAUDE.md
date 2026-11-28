@@ -403,10 +403,10 @@ choice) and swaps in a thank-you line; field errors Formspree returns
 (`{"errors":[{"field","message"}]}`) show beside the field. Formspree
 emails the owner, who reviews and sends the CV by hand. All of it only
 renders when `cv_request_form` in `_config.yml` holds the form address
-(currently `https://formspree.io/f/xdegvwzg`); empty = no link, no
-section. The Contact block (every page) adds "CV available on request",
-with "request" linking to `/cv/#cv-request`; arriving on that hash opens
-the form directly. Formspree's reCAPTCHA must stay off for this form (it blocks
+(currently `https://formspree.io/f/xdegvwzg`); empty = no
+section. The Contact block has no CV line (a "CV available on request"
+link was added and then removed at the owner's request); arriving on
+`/cv/#cv-request` still opens the form directly. Formspree's reCAPTCHA must stay off for this form (it blocks
 background submissions); the honeypot handles spam. Without JS
 the form shows at once and posts to Formspree directly. The PDF is kept
 up to date by hand for now (a LaTeX build from the site's data was
