@@ -1340,7 +1340,7 @@ body.dark-mode .poster-embed {
 
 /* PAGE TITLE ROW (shared: supervision, engagements) */
 
-/* CV REQUEST — title link and the "Request CV" section (_includes/cv-request.html) */
+/* CV REQUEST — the "Request CV" section (_includes/cv-request.html) */
 
 .cv-request-intro { max-width: 46rem; margin-bottom: 1rem; }
 .cv-request-open,
@@ -1360,6 +1360,7 @@ body.dark-mode .poster-embed {
 .cv-request-submit:disabled { opacity: 0.6; cursor: default; }
 
 .cv-request-form { max-width: 46rem; }
+.cv-request-form:focus { outline: none; } // focused on open so Tab starts at Title
 .cv-request-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

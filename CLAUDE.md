@@ -406,7 +406,10 @@ renders when `cv_request_form` in `_config.yml` holds the form address
 (currently `https://formspree.io/f/xdegvwzg`); empty = no
 section. The Contact block has no CV line (a "CV available on request"
 link was added and then removed at the owner's request); arriving on
-`/cv/#cv-request` still opens the form directly. Formspree's reCAPTCHA must stay off for this form (it blocks
+`/cv/#cv-request` still opens the form directly. Opening the form
+focuses the form itself (`tabindex="-1"`, no outline), never a field:
+focusing the Title select popped its list open on phones, and the owner
+wants fields to respond only when clicked. Formspree's reCAPTCHA must stay off for this form (it blocks
 background submissions); the honeypot handles spam. Without JS
 the form shows at once and posts to Formspree directly. The PDF is kept
 up to date by hand for now (a LaTeX build from the site's data was
