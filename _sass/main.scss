@@ -1340,6 +1340,76 @@ body.dark-mode .poster-embed {
 
 /* PAGE TITLE ROW (shared: supervision, engagements) */
 
+/* CV REQUEST — title link and the "Request CV" section (_includes/cv-request.html) */
+
+.cv-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cv-request-jump {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #69706b;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cv-request-jump:hover,
+.cv-request-jump:focus { color: $linkColor; }
+
+.cv-request-intro { max-width: 46rem; margin-bottom: 1rem; }
+.cv-request-open,
+.cv-request-submit {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: $textPillRadius;
+  background: $linkColor;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cv-request-open:hover,
+.cv-request-submit:hover { background: darken($linkColor, 6%); }
+.cv-request-submit:disabled { opacity: 0.6; cursor: default; }
+
+.cv-request-form { max-width: 46rem; }
+.cv-request-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.2rem;
+}
+.cv-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.cv-field-wide { grid-column: 1 / -1; }
+.cv-optional { font-weight: 400; font-style: normal; color: #69706b; }
+.cv-field input,
+.cv-field select,
+.cv-field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #d9d9d1;
+  border-radius: $textPillRadius;
+  background: #ffffff;
+  color: inherit;
+}
+.cv-field input:focus,
+.cv-field select:focus,
+.cv-field textarea:focus { outline: 2px solid rgba(54, 91, 82, 0.35); outline-offset: 1px; border-color: $linkColor; }
+.cv-gotcha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cv-request-actions { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+.cv-request-status { font-size: 0.9rem; color: #69706b; }
+.cv-request-privacy { margin: 0.8rem 0 0; font-size: 0.82rem; color: #69706b; }
+.cv-request-done { font-weight: 600; color: $linkColor; }
+
+@media (max-width: 575px) {
+  .cv-request-grid { grid-template-columns: 1fr; }
+}
+
 .page-title-row {
   display: flex;
   width: 100%;
@@ -2140,6 +2210,19 @@ body.dark-mode .ecm-card,
 body.dark-mode .ecm-card-earlier { border-color: #444943; }
 body.dark-mode .ecm-card { background: #202421; }
 
+
+body.dark-mode .cv-request-jump,
+body.dark-mode .cv-optional,
+body.dark-mode .cv-request-status,
+body.dark-mode .cv-request-privacy { color: #aeb3ae; }
+body.dark-mode .cv-request-jump:hover,
+body.dark-mode .cv-request-jump:focus,
+body.dark-mode .cv-request-done { color: #9ab8aa; }
+body.dark-mode .cv-request-open,
+body.dark-mode .cv-request-submit { background: #9ab8aa; color: #202421; }
+body.dark-mode .cv-field input,
+body.dark-mode .cv-field select,
+body.dark-mode .cv-field textarea { background: #2a2f2b; border-color: #444943; color: #e8e9e5; }
 
 body.dark-mode .course-years,
 body.dark-mode .course-description,

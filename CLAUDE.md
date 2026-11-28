@@ -388,6 +388,21 @@ kept as "Roles & Service" by the owner) holds leadership roles too
 coordination is repeated on the Teaching page as a `.course-role` line
 ("Module coordinator since 20XX") under the course title.
 
+CV requests (`_includes/cv-request.html`, `assets/js/cv-request.js`,
+styles under `CV REQUEST` in `main.scss`): no CV file is ever put on the
+site, because every copy includes referees (kept out of the public repo).
+Visitors request it instead: a "Request CV" link in the CV title row jumps
+to a last section with a short note and a "Request a copy" button that
+reveals a Formspree form (name, email, institution, purpose: Examination /
+Administrative / Collaboration / Other, optional message; `_gotcha`
+honeypot). It posts with fetch and swaps in a thank-you line; Formspree
+emails the owner, who reviews and sends the CV by hand. All of it only
+renders when `cv_request_form` in `_config.yml` holds the form address
+(`https://formspree.io/f/<id>`); empty = no link, no section. Without JS
+the form shows at once and posts to Formspree directly. The PDF is kept
+up to date by hand for now (a LaTeX build from the site's data was
+discussed and deferred).
+
 ## Engagements list (`/engagements/`)
 
 Same entry style as the Publications list (reuses the `.pub-*` classes):

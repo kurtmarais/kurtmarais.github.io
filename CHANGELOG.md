@@ -4,6 +4,16 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-11-28
+
+### Added
+- CV page: a "Request CV" option. A link beside the page title leads to a
+  final section where visitors can request the CV (name, email,
+  institution and purpose) through a Formspree form, which emails the
+  request so it can be reviewed and the CV sent by email. It stays hidden
+  until the Formspree form address is added to `_config.yml`
+  (`cv_request_form`).
+
 ## 2026-11-27
 
 ### Changed

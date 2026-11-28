@@ -1,0 +1,62 @@
+{% comment %}
+  "Request CV" section, last on the CV page. Only shown once
+  `cv_request_form` in _config.yml holds the Formspree form address
+  (https://formspree.io/f/<id>). The CV itself is never on the site: the
+  owner reviews each request (Formspree emails it to them) and sends the CV
+  by email, since every copy includes referees.
+  Behaviour: assets/js/cv-request.js (reveals the form, sends it without
+  leaving the page). Without JavaScript the form is shown at once and posts
+  to Formspree directly.
+{% endcomment %}
+{% if site.cv_request_form != "" and site.cv_request_form %}
+<div class="row g-5 mb-5 cv-section-row" id="cv-request">
+  <div class="col-md-2">
+    <h4>Request CV</h4>
+  </div>
+  <div class="col-md-10">
+    <p class="cv-request-intro">A copy of my CV, including referees, is available on request for examination, administrative and collaboration purposes. Each request is reviewed personally, and the CV is sent by email.</p>
+
+    <button type="button" class="cv-request-open" aria-expanded="false" aria-controls="cv-request-form" hidden>Request a copy</button>
+
+    <form id="cv-request-form" class="cv-request-form" action="{{ site.cv_request_form }}" method="POST">
+      <input type="hidden" name="_subject" value="CV request via kurtmarais.github.io">
+      <div class="cv-request-grid">
+        <label class="cv-field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label class="cv-field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label class="cv-field">
+          <span>Institution</span>
+          <input type="text" name="institution" autocomplete="organization" required>
+        </label>
+        <label class="cv-field">
+          <span>Purpose</span>
+          <select name="purpose" required>
+            <option value="" disabled selected>Choose a purpose</option>
+            <option>Examination</option>
+            <option>Administrative</option>
+            <option>Collaboration</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="cv-field cv-field-wide">
+          <span>Message <em class="cv-optional">(optional)</em></span>
+          <textarea name="message" rows="3"></textarea>
+        </label>
+      </div>
+      {% comment %} Honeypot: hidden from people, filled in by spam bots; Formspree discards those submissions. {% endcomment %}
+      <input type="text" name="_gotcha" class="cv-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cv-request-actions">
+        <button type="submit" class="cv-request-submit">Send request</button>
+        <span class="cv-request-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="cv-request-privacy">Requests are delivered by Formspree, and the details are used only to reply.</p>
+    </form>
+  </div>
+</div>
+<script src="{{ '/assets/js/cv-request.js' | relative_url }}"></script>
+{% endif %}
