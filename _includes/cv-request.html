@@ -18,7 +18,7 @@
 
     <button type="button" class="cv-request-open" aria-expanded="false" aria-controls="cv-request-form" hidden>Request a copy</button>
 
-    <form id="cv-request-form" class="cv-request-form" action="{{ site.cv_request_form }}" method="POST">
+    <form id="cv-request-form" class="cv-request-form" tabindex="-1" action="{{ site.cv_request_form }}" method="POST">
       <input type="hidden" name="_subject" value="CV request via kurtmarais.github.io">
       <div class="cv-request-grid">
         <div class="cv-field-pair">

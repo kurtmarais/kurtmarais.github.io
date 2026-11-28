@@ -6,6 +6,11 @@ is the baseline. Add new entries at the top.
 
 ## 2026-11-28
 
+### Fixed
+- CV request form: pressing "Request a copy" no longer opens the Title
+  list by itself on phones. No field is selected when the form opens;
+  each responds only when clicked or tapped.
+
 ### Added
 - CV page: a "Request CV" section, always the last on the page, where
   visitors can request the CV (title, name and surname, email,
