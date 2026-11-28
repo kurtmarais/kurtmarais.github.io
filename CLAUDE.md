@@ -717,3 +717,12 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
 - Any engagement type can be mapped (Bath 2023 is a seminar); cards show the
   type via `TYPE_LABELS` in the JS. Heading: "Where I've presented".
 
+
+## Parked ideas (raise when the owner asks what features could be added)
+
+- **Downloadable bio** (parked 2026-11-28, not soon): a public short
+  (~50 words) and long (~150 words) bio in third person, shown as text
+  with copy buttons, plus a PDF download and a headshot. It would sit on
+  the About page or as a "Bio" section above "Request CV" on the CV page,
+  with the text kept in one data file. It suits speaking invitations,
+  where organisers want a bio and photo rather than the full CV.
