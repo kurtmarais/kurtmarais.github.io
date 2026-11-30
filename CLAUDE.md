@@ -97,7 +97,11 @@ Force-directed SVG: OR and CSS as fixed poles, BOR as a smaller field node,
 then techniques and applications. BOR, the main research focus, has a soft
 mint ring all round (`.focus-ring`, never a one-sided edge). The selected
 node's ties glow: selected = the node being dragged, else the one under the
-mouse, else the last one tapped (touch; tapping empty space clears it).
+mouse, else the last one clicked or tapped (`pickedNode`, any pointer). A
+click or tap on anything that isn't a node, in the diagram or anywhere else
+on the page (a `pointerdown` listener on `document`), clears the pick and
+the network returns to normal. The nodes themselves never glow (the owner
+prefers neighbours at full strength and the rest faded).
 Works for every node, poles included. Lit lines get `.is-lit` (mint, 1.6px)
 plus a subtle `#rn-glow` SVG filter (one blur at stdDeviation 1.6; the owner
 asked for it subtler than the first version) and move to the top of the line

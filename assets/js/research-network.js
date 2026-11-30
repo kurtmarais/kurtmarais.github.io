@@ -248,13 +248,15 @@
     })();
   }
 
-  // ---------- Selected node: its ties glow ----------
+  // ---------- Selected node: its ties glow, unconnected nodes fade ----------
   // Selected = the node being dragged, else the one under the mouse, else the
-  // last one tapped (touch; tapping empty space clears it). Lit lines move to
-  // the top of the line layer so the glow isn't hidden under other ties.
-  var hoverNode = null, tapNode = null;
+  // last one clicked or tapped (`pickedNode`). A click or tap anywhere that
+  // isn't a node, inside the diagram or elsewhere on the page, clears the
+  // pick and the network returns to normal. Lit lines move to the top of the
+  // line layer so the glow isn't hidden under other ties.
+  var hoverNode = null, pickedNode = null;
   var firstNodeEl = nodeEls[0];
-  function selected() { return dragState.node || hoverNode || tapNode; }
+  function selected() { return dragState.node || hoverNode || pickedNode; }
   function updateGlow() {
     var sel = selected();
     svg.classList.toggle("has-selection", !!sel);
@@ -296,17 +298,18 @@
       if (hoverNode === n) hoverNode = null;
       updateGlow();
     });
-    g.addEventListener("pointerdown", function (evt) {
-      if (evt.pointerType !== "mouse") tapNode = n;
+    g.addEventListener("pointerdown", function () {
+      pickedNode = n;
       // drag (non-pole nodes) sets dragState.node in its own handler; update after it
       setTimeout(updateGlow, 0);
     });
   });
-  svg.addEventListener("pointerdown", function (evt) {
-    if (evt.pointerType === "mouse") return;
+  document.addEventListener("pointerdown", function (evt) {
+    if (!pickedNode) return;
     var t = evt.target;
-    while (t && t !== svg && t.tagName !== "g") t = t.parentNode;
-    if (!t || t === svg) { tapNode = null; updateGlow(); }
+    for (var i = 0; i < nodeEls.length; i++) if (nodeEls[i].contains(t)) return;
+    pickedNode = null;
+    updateGlow();
   });
 
   if (reduceMotion) {
