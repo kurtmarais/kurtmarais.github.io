@@ -9,6 +9,8 @@ is the baseline. Add new entries at the top.
 ### Added
 - `LICENSE.txt`: a copyright line for Kurt Marais (2026) alongside Paul
   Le's original 2021 line from the template the site started from.
+- Footer: "© August 2026 Kurt Marais" on the right of the theme credit
+  (stacked under it on phones).
 
 ### Changed
 - Research page intro now opens with behavioural operations research:

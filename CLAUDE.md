@@ -69,6 +69,10 @@ satisfy an unpinned install and give a false read.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
+- Footer last row (`.footer-credit`): the Paul Le theme credit on the
+  left, "© August 2026 Kurt Marais" on the right (the month the card
+  layout went live; the site's first files are from 10 August 2026);
+  stacked and centred, credit first, below 768px.
 - Footer page links (`_includes/footer.html`) loop over the header's
   `site.data.settings.menu`, so they follow the header's order: Home, then
   each menu page (anchor links like `#contact` skipped; `cv` shown as
