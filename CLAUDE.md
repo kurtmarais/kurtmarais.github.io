@@ -69,6 +69,12 @@ satisfy an unpinned install and give a false read.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
+- Footer social icons, 768px and up: in the grid's right-hand column
+  beside the page links, unless they would wrap there; then
+  `footer-links.js` adds `.socials-below` to `.footer-row` and they take
+  their own centred row under the links, as on phones (measured by icon
+  `offsetTop`, not a fixed width; re-checked on resize, fonts and load).
+  Currently below from about 1280px down.
 - Footer last row (`.footer-credit`): the Paul Le theme credit on the
   left, "© August 2026 Kurt Marais" on the right (the month the card
   layout went live; the site's first files are from 10 August 2026);

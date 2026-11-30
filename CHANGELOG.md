@@ -12,6 +12,11 @@ is the baseline. Add new entries at the top.
 - Footer: "© August 2026 Kurt Marais" on the right of the theme credit
   (stacked under it on phones).
 
+### Fixed
+- Footer social icons no longer wrap onto two lines beside the page links
+  on narrower desktops and tablets: when they would, they move to their
+  own centred row under the links, as on phones.
+
 ### Changed
 - Research page intro now opens with behavioural operations research:
   "My research falls within behavioural operations research, namely the

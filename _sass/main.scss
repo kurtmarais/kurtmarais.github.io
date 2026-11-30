@@ -2477,6 +2477,16 @@ body.dark-mode .social-media-icons a:hover {
   .social-media-icons {
     justify-self: end;
   }
+
+  // Set by footer-links.js when the icons would wrap beside the links: they
+  // take their own centred row under the page links, as on phones.
+  .footer-row.socials-below .social-media-icons {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 
 body.dark-mode .footer-link {
