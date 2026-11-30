@@ -69,6 +69,21 @@ satisfy an unpinned install and give a false read.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
+- Footer, 768px and up: name left, page links centre, social icons right
+  in one row, unless the icons would wrap or the name would break onto two
+  lines; then `footer-links.js` adds `.is-stacked` to `.footer-row` and
+  name, links and icons each take a centred row, as on phones (measured,
+  not a fixed width; re-checked on resize, fonts and load). Currently
+  stacked from about 1280px down.
+- Source markers: each homepage card (hero, Research focus, demo teaser,
+  In the Media, social links) is preceded by an HTML comment naming the
+  site and licence and carries `data-source` / `data-author` attributes,
+  so a copied card's HTML still says where it came from. Invisible on the
+  page; keep them on new homepage cards.
+- Footer last row (`.footer-credit`): the Paul Le theme credit on the
+  left, "© August 2026 Kurt Marais" on the right (the month the card
+  layout went live; the site's first files are from 10 August 2026);
+  stacked and centred, credit first, below 768px.
 - Footer page links (`_includes/footer.html`) loop over the header's
   `site.data.settings.menu`, so they follow the header's order: Home, then
   each menu page (anchor links like `#contact` skipped; `cv` shown as
@@ -114,6 +129,15 @@ its `.node-body`, so faded nodes don't let lines show through. Tier colours
 target `.node-body`, never a bare `circle` (that also filled the backing). The filter uses `filterUnits="userSpaceOnUse"`, as a
 horizontal line's zero-height bounding box would collapse a default filter
 region.
+
+## Licence (`LICENSE.txt`)
+
+MIT, with two copyright lines: Paul Le (2021), author of the LeNPaul
+"academic" Jekyll template the site started from, and Kurt Marais (2026).
+Paul Le's line must stay (MIT requires it while any of his code remains;
+about 1.4% of the site's lines still match the template, mostly page
+scaffolding, as of 2026-11-30). Bootstrap and Font Awesome keep their own
+licences.
 
 ## Root font-size is scaled
 
@@ -768,3 +792,18 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
   the About page or as a "Bio" section above "Request CV" on the CV page,
   with the text kept in one data file. It suits speaking invitations,
   where organisers want a bio and photo rather than the full CV.
+- **Global site search** (parked 2026-11-30, revisit once the site has more
+  content and more text on its pages): a magnifier button right of the
+  colour-mode slider (and the `/` key) opening a search overlay. A
+  Liquid-built JSON index (pages, publications, engagements, supervision,
+  teaching, CV; safe mode, no plugin or Action) searched client-side,
+  results grouped by type. About a day's work; index ~30-60 KB, loaded on
+  first open. Judged not worth it yet (about eight pages; Publications and
+  Engagements already have their own search). Cheaper interim option
+  offered: keywords that link across pages (one keyword showing matching
+  publications, engagements and theses).
+  **Whenever this idea comes up, remind the owner** that search earns its
+  place on long pages of plain text, such as blog posts hosted on the site
+  itself. Lists of titles and metadata are already covered by the
+  Publications and Engagements filters, so hosted text is the better use
+  of the tool and the clearest sign it's time to add it.

@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-<section class="hero mb-5">
+<!-- Source: {{ site.title }}, {{ site.url }}{{ site.baseurl }}/ (MIT licence; reuse welcome with credit and a link back). -->
+<section class="hero mb-5" data-source="{{ site.url }}{{ site.baseurl }}/" data-author="{{ site.title }}">
   <div class="hero-inner">
     <img class="hero-photo" src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Kurt Marais"> 
     <div>
@@ -12,7 +13,8 @@ layout: default
   </div>
 </section>
 
-<div class="research-strip mb-5">
+<!-- Source: {{ site.title }}, {{ site.url }}{{ site.baseurl }}/ (MIT licence; reuse welcome with credit and a link back). -->
+<div class="research-strip mb-5" data-source="{{ site.url }}{{ site.baseurl }}/" data-author="{{ site.title }}">
   <p class="eyebrow research-strip-label">Research focus</p>
   <div class="research-grid">
     <div class="research-item">
@@ -86,7 +88,8 @@ layout: default
   </div>
 </div>
 
-<div class="demo-teaser mb-5">
+<!-- Source: {{ site.title }}, {{ site.url }}{{ site.baseurl }}/ (MIT licence; reuse welcome with credit and a link back). -->
+<div class="demo-teaser mb-5" data-source="{{ site.url }}{{ site.baseurl }}/" data-author="{{ site.title }}">
   <div class="demo-teaser-icon" aria-hidden="true">
     <!-- Hand tapping a target, drawn as an outline (same line weight as the
          Research focus icons): index finger up, three curled fingers as
@@ -114,7 +117,8 @@ layout: default
 {% comment %} Newest first, by start_date (undated entries go last). {% endcomment %}
 {% assign media_items = site.data.engagements | where: "type", "media" | where: "featured", true | sort: "start_date", "first" | reverse %}
 {% if site.show_media and media_items.size > 0 %}
-<section class="media-strip mb-5">
+<!-- Source: {{ site.title }}, {{ site.url }}{{ site.baseurl }}/ (MIT licence; reuse welcome with credit and a link back). -->
+<section class="media-strip mb-5" data-source="{{ site.url }}{{ site.baseurl }}/" data-author="{{ site.title }}">
 
   <div class="media-strip-header">
     <br>
@@ -214,7 +218,8 @@ layout: default
 
 {% endif %}
 
-<section class="social-links-strip mb-5">
+<!-- Source: {{ site.title }}, {{ site.url }}{{ site.baseurl }}/ (MIT licence; reuse welcome with credit and a link back). -->
+<section class="social-links-strip mb-5" data-source="{{ site.url }}{{ site.baseurl }}/" data-author="{{ site.title }}">
   <h3 class="fw-bold border-bottom pb-3 mb-4">Find me online</h3>
 
   <div class="social-carousel">

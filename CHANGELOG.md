@@ -6,6 +6,21 @@ is the baseline. Add new entries at the top.
 
 ## 2026-11-30
 
+### Added
+- `LICENSE.txt`: a copyright line for Kurt Marais (2026) alongside Paul
+  Le's original 2021 line from the template the site started from.
+- Footer: "© August 2026 Kurt Marais" on the right of the theme credit
+  (stacked under it on phones).
+- Homepage cards carry an invisible source note (an HTML comment plus
+  `data-source` and `data-author` attributes) so copied card HTML still
+  names the site.
+
+### Fixed
+- Footer on narrower desktops and tablets: when the social icons would
+  wrap beside the page links or the name would break onto two lines, the
+  name centres above the links and the icons move to their own centred
+  row under them, as on phones.
+
 ### Changed
 - Research page intro now opens with behavioural operations research:
   "My research falls within behavioural operations research, namely the
