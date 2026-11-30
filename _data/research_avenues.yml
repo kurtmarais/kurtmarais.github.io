@@ -2,7 +2,7 @@
 # Each branch is a research avenue; each project is "current" (solid card)
 # or "future" (dashed card). Add, remove or reorder freely; the diagram
 # shows up to five branches in one row on wide screens. Add `open: true` to
-# a project to mark it with an asterisk as open to collaborators.
+# a project to mark it with an asterisk as open to collaboration.
 root: "Current and future research"
 branches:
   - name: "Machine learning"
@@ -36,6 +36,7 @@ branches:
     projects:
       - title: "Infodemiology of social media and mental health"
         status: current
+        open: true
       - title: "Depression self-screening inventories using the DPR lexicon"
         status: future
         open: true

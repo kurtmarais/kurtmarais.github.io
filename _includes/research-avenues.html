@@ -12,7 +12,7 @@
     <span class="rt-key"><span class="rt-swatch"></span>Current</span>
     <span class="rt-key"><span class="rt-swatch is-future"></span>Future</span>
     {% assign open_count = 0 %}{% for b in ra.branches %}{% for pr in b.projects %}{% if pr.open %}{% assign open_count = open_count | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
-    {% if open_count > 0 %}<span class="rt-key"><span class="rt-star">*</span>Open to collaborators</span>{% endif %}
+    {% if open_count > 0 %}<span class="rt-key"><span class="rt-star">*</span>Open to collaboration</span>{% endif %}
   </div>
   <div class="rt-root-row"><div class="rt-root">{{ ra.root }}</div></div>
   <ul class="rt-branches" style="--rt-cols: {{ ra.branches.size }};">
@@ -22,7 +22,7 @@
       {% if branch.projects.size > 0 %}
       <ul class="rt-projects">
         {% for project in branch.projects %}
-        <li{% if project.status == "future" %} class="is-future"{% endif %}>{{ project.title }}{% if project.open %}<span class="rt-star" aria-hidden="true">*</span>{% endif %}<span class="visually-hidden">{% if project.status == "future" %} (future{% if project.open %}, open to collaborators{% endif %}){% else %} (current{% if project.open %}, open to collaborators{% endif %}){% endif %}</span></li>
+        <li{% if project.status == "future" %} class="is-future"{% endif %}>{{ project.title }}{% if project.open %}<span class="rt-star" aria-hidden="true">*</span>{% endif %}<span class="visually-hidden">{% if project.status == "future" %} (future{% if project.open %}, open to collaboration{% endif %}){% else %} (current{% if project.open %}, open to collaboration{% endif %}){% endif %}</span></li>
         {% endfor %}
       </ul>
       {% endif %}
