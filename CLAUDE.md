@@ -98,10 +98,18 @@ then techniques and applications. BOR, the main research focus, has a soft
 mint ring all round (`.focus-ring`, never a one-sided edge). The selected
 node's ties glow: selected = the node being dragged, else the one under the
 mouse, else the last one tapped (touch; tapping empty space clears it).
-Lit lines get `.is-lit` (mint, 2px) plus the `#rn-glow` SVG filter and move
-to the top of the line layer; other lines fade to 0.55 while something is
-selected. The filter uses `filterUnits="userSpaceOnUse"`, as a horizontal
-line's zero-height bounding box would collapse a default filter region.
+Works for every node, poles included. Lit lines get `.is-lit` (mint, 1.6px)
+plus a subtle `#rn-glow` SVG filter (one blur at stdDeviation 1.6; the owner
+asked for it subtler than the first version) and move to the top of the line
+layer. While something is selected, other lines fade to 0.6 and every node
+not tied to it (`:not(.is-near)`) fades to 0.4, so the neighbourhood stands
+out (chosen over glowing the connected nodes, which lit up most of the
+cluster). Each node has an opaque page-coloured `.node-backing` circle under
+its `.node-body`, so faded nodes don't let lines show through. Tier colours
+target `.node-body`, never a bare `circle` (that also filled the backing and
+the focus ring). The filter uses `filterUnits="userSpaceOnUse"`, as a
+horizontal line's zero-height bounding box would collapse a default filter
+region.
 
 ## Root font-size is scaled
 

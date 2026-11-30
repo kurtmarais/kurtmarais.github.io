@@ -11,9 +11,10 @@ is the baseline. Add new entries at the top.
   paragraph now present the research as operations research, mostly
   behavioural operations research, rather than at the intersection of
   operations research and computational social science.
-- About network diagram: hovering, dragging or tapping a node makes its
-  connecting lines glow (the other lines fade a little), and Behavioural
-  Operations Research has a soft ring to mark it as the main focus.
+- About network diagram: hovering, dragging or tapping any node gives its
+  connecting lines a subtle glow, and the nodes it isn't connected to fade
+  back, so its neighbourhood stands out. Behavioural Operations Research
+  has a soft ring to mark it as the main focus.
 
 ## 2026-11-28
 

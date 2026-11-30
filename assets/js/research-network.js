@@ -86,8 +86,8 @@
   var defs = document.createElementNS(svgNS, "defs");
   defs.innerHTML =
     '<filter id="rn-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
-    '<feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>' +
-    '<feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+    '<feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="blur"/>' +
+    '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
     '</filter>';
   svg.appendChild(defs);
 
@@ -112,7 +112,15 @@
       g.appendChild(ring);
     }
 
+    // Opaque page-coloured backing: a faded node (see updateGlow) then stays
+    // solid, so lines don't show through it.
+    var backing = document.createElementNS(svgNS, "circle");
+    backing.setAttribute("class", "node-backing");
+    backing.setAttribute("r", rad[n.tier]);
+    g.appendChild(backing);
+
     var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("class", "node-body");
     circle.setAttribute("r", rad[n.tier]);
     g.appendChild(circle);
 
@@ -262,7 +270,20 @@
         el.removeAttribute("filter");
       }
     });
-    nodes.forEach(function (n, i) { nodeEls[i].classList.toggle("is-selected", n === sel); });
+    // Connected nodes (and the selected one) stay at full strength; the rest
+    // fade back via CSS while anything is selected.
+    var near = {};
+    if (sel) {
+      near[sel.id] = true;
+      links.forEach(function (l) {
+        if (l.s === sel.id) near[l.t] = true;
+        if (l.t === sel.id) near[l.s] = true;
+      });
+    }
+    nodes.forEach(function (n, i) {
+      nodeEls[i].classList.toggle("is-selected", n === sel);
+      nodeEls[i].classList.toggle("is-near", !!near[n.id]);
+    });
   }
   nodes.forEach(function (n, i) {
     var g = nodeEls[i];
