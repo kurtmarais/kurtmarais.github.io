@@ -37,5 +37,6 @@ Loaded only by the page that needs it:
   Equal Earth projection of each `map:` entry's lat/lon, one dot per
   region, docked details card (hover on desktop, tap on touch screens,
   focus/Enter/Escape on keyboard).
-- `research-network.js` — the animated OR ↔ Computational Social Science
-  network on the About page (loaded from `about.md`).
+- `research-network.js` — the animated research network on the About page
+  (loaded from `about.md`): Operations Research as the solid field pole,
+  Computational Social Science as an outlined related-field pole.

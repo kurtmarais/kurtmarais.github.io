@@ -7,13 +7,15 @@
   var W = 900, H = 460;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Node structure: two fixed poles (Operations Research, Computational
-  // Social Science), a set of bridging techniques, and a set of downstream
+  // Node structure: two fixed poles, Operations Research (the owner's field)
+  // and Computational Social Science (a related field, drawn as an outline
+  // via `extra: "node-related"` so it doesn't read as a field the owner works
+  // in), a set of bridging techniques, and a set of downstream
   // application/phenomena nodes. Positions below are just starting points —
   // everything except the two poles is free to move under the physics loop.
   var nodes = [
     { id: "OR", label: ["Operations", "Research"], tier: "pole", x: 110, y: 230, fixed: true },
-    { id: "CSS", label: ["Computational", "Social Science"], tier: "pole", x: 790, y: 230, fixed: true },
+    { id: "CSS", label: ["Computational", "Social Science"], tier: "pole", extra: "node-related", x: 790, y: 230, fixed: true },
 
     // Behavioural OR: a sub-field node (same dark style as the poles, smaller,
     // free to move), tied to OR and to the behaviour-related techniques and
@@ -89,7 +91,7 @@
 
   var nodeEls = nodes.map(function (n) {
     var g = document.createElementNS(svgNS, "g");
-    g.setAttribute("class", tierClass[n.tier]);
+    g.setAttribute("class", tierClass[n.tier] + (n.extra ? " " + n.extra : ""));
 
     var circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("r", rad[n.tier]);

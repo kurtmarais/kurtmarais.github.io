@@ -3478,6 +3478,17 @@ body.dark-mode .mobile-menu-toggle span {
   fill: $backgroundColor;
 }
 
+// Computational Social Science: a related field, not the owner's own, so it
+// is an outline rather than a solid pole.
+.research-network-svg .node-related circle {
+  fill: $backgroundColor;
+  stroke: $linkColor;
+  stroke-width: 2;
+}
+.research-network-svg .node-related text {
+  fill: $linkColor;
+}
+
 .research-network-svg .node-tech circle {
   fill: #6ea491;
 }
@@ -3501,6 +3512,14 @@ body.dark-mode .research-network-svg .node-pole circle {
 }
 body.dark-mode .research-network-svg .node-pole text {
   fill: #202421;
+}
+
+body.dark-mode .research-network-svg .node-related circle {
+  fill: #202421;
+  stroke: #9ab8aa;
+}
+body.dark-mode .research-network-svg .node-related text {
+  fill: #9ab8aa;
 }
 
 body.dark-mode .research-network-svg .node-tech circle {
@@ -3559,6 +3578,10 @@ body.dark-mode .research-network-svg line {
 .legend-pole li::before {
   background: $linkColor;
 }
+.legend-related li::before {
+  box-sizing: border-box;
+  border: 2px solid $linkColor;
+}
 .legend-tech li::before {
   background: #6ea491;
 }
@@ -3568,6 +3591,9 @@ body.dark-mode .research-network-svg line {
 
 body.dark-mode .legend-pole li::before {
   background: #9ab8aa;
+}
+body.dark-mode .legend-related li::before {
+  border-color: #9ab8aa;
 }
 body.dark-mode .legend-tech li::before {
   background: #4a6b5f;

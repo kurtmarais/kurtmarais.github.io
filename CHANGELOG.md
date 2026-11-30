@@ -4,6 +4,21 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-11-30
+
+### Changed
+- The site now presents the research as operations research, mostly
+  behavioural operations research, with Computational Social Science as a
+  related field rather than the owner's own. Homepage intro, Research page
+  intro and "Methods" section (was "Computational methods ... for
+  computational social science"), About "Research interests" paragraph
+  (no longer "at the intersection of" the two fields) and the Publications
+  collaboration line (behavioural operations research in place of
+  computational social science).
+- About network diagram: Computational Social Science is now an outlined
+  pole, listed under a new "Related field" legend heading; "Research
+  fields" lists Operations Research and Behavioural Operations Research.
+
 ## 2026-11-28
 
 ### Fixed

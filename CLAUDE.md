@@ -76,6 +76,18 @@ satisfy an unpinned install and give a false read.
 - Engagement thumbnails: resize to 640px wide before committing (see
   `assets/img/README.md`); full-size photos made the Engagements page 9 MB.
 
+## Research framing (all page copy)
+
+The owner is an **Operations Research lecturer with social-network
+interests**, and their research is OR, mostly behavioural operations research
+(BOR). It overlaps with Computational Social Science (CSS) through BOR, but
+the site must never present them as a computational social scientist. CSS is
+named only as a related field (About paragraph; outlined `node-related` pole
+in the About network and a "Related field" legend group), never as their
+field, a collaboration area or the purpose of their methods. New copy
+(homepage intro, Research page, collaboration lines, descriptions) leads
+with OR / BOR.
+
 ## Root font-size is scaled
 
 `html { font-size: 85%; }` — 1rem ≈ 13.6px, not 16px. Relevant any time a rem
