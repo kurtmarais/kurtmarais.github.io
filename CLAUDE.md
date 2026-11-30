@@ -768,3 +768,13 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
   the About page or as a "Bio" section above "Request CV" on the CV page,
   with the text kept in one data file. It suits speaking invitations,
   where organisers want a bio and photo rather than the full CV.
+- **Global site search** (parked 2026-11-30, revisit once the site has more
+  content and more text on its pages): a magnifier button right of the
+  colour-mode slider (and the `/` key) opening a search overlay. A
+  Liquid-built JSON index (pages, publications, engagements, supervision,
+  teaching, CV; safe mode, no plugin or Action) searched client-side,
+  results grouped by type. About a day's work; index ~30-60 KB, loaded on
+  first open. Judged not worth it yet (about eight pages; Publications and
+  Engagements already have their own search). Cheaper interim option
+  offered: keywords that link across pages (one keyword showing matching
+  publications, engagements and theses).
