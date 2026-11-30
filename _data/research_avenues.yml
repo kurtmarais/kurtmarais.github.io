@@ -46,7 +46,7 @@ branches:
     projects:
       - title: "AI scaffolding in higher education"
         status: current
-      - title: "Learning analytics of student–AI tutor conversations"
+      - title: "AI student tutors in higher education"
         status: current
       - title: "Learning bottlenecks in AI-supported modules"
         status: current
