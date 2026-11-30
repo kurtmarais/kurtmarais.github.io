@@ -778,3 +778,8 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
   Engagements already have their own search). Cheaper interim option
   offered: keywords that link across pages (one keyword showing matching
   publications, engagements and theses).
+  **Whenever this idea comes up, remind the owner** that search earns its
+  place on long pages of plain text, such as blog posts hosted on the site
+  itself. Lists of titles and metadata are already covered by the
+  Publications and Engagements filters, so hosted text is the better use
+  of the tool and the clearest sign it's time to add it.
