@@ -3568,6 +3568,59 @@ body.dark-mode .research-network-svg line.is-lit {
 }
 
 
+/* RESEARCH AVENUES (About page, _includes/research-avenues.html, data in
+   _data/research_avenues.yml). Organogram from 1100px, one vertical tree
+   below. Every connector is a CSS border; each project draws its own piece
+   of spine (::before down to its elbow, ::after on to the next item) so the
+   spine stops at the last elbow. */
+.rt-wrap { --rt-line:#b9cbc2; --rt-root:#365b52; --rt-root-text:#f7f6f1; --rt-head:#6ea491; --rt-head-text:#202421; --rt-card:#fffefb; --rt-card-border:#d4ddd8; --rt-text:#202421; --rt-muted:#5f6b65;
+  --rt-w:1.5px; --rt-gap:14px; --rt-pgap:10px; --rt-stub:14px;
+  margin: 1.5rem 0 0.5rem; position: relative; }
+body.dark-mode .rt-wrap { --rt-line:#4a5a52; --rt-root:#9ab8aa; --rt-root-text:#202421; --rt-head:#4a6b5f; --rt-head-text:#e8e9e5; --rt-card:#262b28; --rt-card-border:#3d4842; --rt-text:#e8e9e5; --rt-muted:#a9b3ad; }
+.rt-wrap ul, .rt-wrap li { list-style:none; margin:0; padding:0; }
+.rt-legend { display:flex; gap:1.25rem; justify-content:flex-end; font-size:.85rem; color:var(--rt-muted); margin-bottom:.75rem; }
+.rt-key { display:inline-flex; align-items:center; gap:.45rem; }
+.rt-swatch { width:1.4rem; height:.85rem; border-radius:4px; border:var(--rt-w) solid var(--rt-card-border); background:var(--rt-card); }
+.rt-swatch.is-future { border-style:dashed; border-color:var(--rt-head); background:transparent; }
+.rt-root-row { display:flex; justify-content:center; padding-bottom:22px; position:relative; }
+.rt-root-row::after { content:""; position:absolute; left:50%; bottom:0; height:22px; border-left:var(--rt-w) solid var(--rt-line); }
+.rt-root { background:var(--rt-root); color:var(--rt-root-text); font-weight:600; padding:.6rem 1.2rem; border-radius:6px; text-align:center; }
+.rt-head { background:var(--rt-head); color:var(--rt-head-text); font-weight:600; font-size:.95rem; padding:.5rem .7rem; border-radius:6px; text-align:center; position:relative; }
+
+/* Projects (every width): a spine down from the head with a right-angled
+   elbow into each project. Each item draws its own spine piece: ::before
+   from the gap above down to its middle and across, ::after from its middle
+   down to the next item, so the spine stops at the last elbow. */
+.rt-wrap .rt-projects { margin:var(--rt-pgap) 0 0 var(--rt-stub); padding-left:var(--rt-stub); display:flex; flex-direction:column; gap:var(--rt-pgap); }
+.rt-wrap .rt-projects li { position:relative; background:var(--rt-card); color:var(--rt-text); border:var(--rt-w) solid var(--rt-card-border); border-radius:6px; padding:.45rem .6rem; font-size:.88rem; line-height:1.35; }
+.rt-wrap .rt-projects li.is-future { background:transparent; border-style:dashed; border-color:var(--rt-head); color:var(--rt-muted); }
+.rt-projects li::before { content:""; position:absolute; left:calc(-1 * var(--rt-stub) - var(--rt-w)); top:calc(-1 * var(--rt-pgap) - var(--rt-w)); height:calc(50% + var(--rt-pgap)); width:var(--rt-stub); border-left:var(--rt-w) solid var(--rt-line); border-bottom:var(--rt-w) solid var(--rt-line); }
+.rt-projects li:not(:last-child)::after { content:""; position:absolute; left:calc(-1 * var(--rt-stub) - var(--rt-w)); top:50%; bottom:calc(-1 * var(--rt-pgap) - var(--rt-w)); border-left:var(--rt-w) solid var(--rt-line); }
+
+/* Wide screens: organogram. Bus under the root, a drop to each head. */
+@media (min-width: 1100px) {
+  .rt-wrap .rt-branches { display:grid; grid-template-columns:repeat(var(--rt-cols, 5), minmax(0,1fr)); gap:var(--rt-gap); }
+  .rt-branch { position:relative; padding-top:22px !important; }
+  .rt-branch::before { content:""; position:absolute; top:0; left:50%; height:22px; border-left:var(--rt-w) solid var(--rt-line); }
+  .rt-branch::after { content:""; position:absolute; top:0; left:calc(var(--rt-gap) / -2); right:calc(var(--rt-gap) / -2); border-top:var(--rt-w) solid var(--rt-line); }
+  .rt-branch:first-child::after { left:50%; }
+  .rt-branch:last-child::after { right:50%; }
+}
+
+/* Narrower screens: one vertical tree. Root at the top left, a spine with
+   an elbow into each head, its projects indented under it. */
+@media (max-width: 1099px) {
+  .rt-legend { justify-content:flex-start; }
+  .rt-root-row { justify-content:flex-start; padding-bottom:12px; }
+  .rt-root-row::after { left:16px; height:12px; }
+  .rt-wrap .rt-branches { margin-left:16px; display:flex; flex-direction:column; gap:var(--rt-gap); }
+  .rt-wrap .rt-branch { position:relative; padding-left:18px; }
+  .rt-branch::before { content:""; position:absolute; left:0; top:calc(-1 * var(--rt-gap)); height:calc(var(--rt-gap) + 1.15rem); width:16px; border-left:var(--rt-w) solid var(--rt-line); border-bottom:var(--rt-w) solid var(--rt-line); }
+  .rt-branch:first-child::before { top:-12px; height:calc(12px + 1.15rem); }
+  .rt-branch:not(:last-child)::after { content:""; position:absolute; left:0; top:1.15rem; bottom:calc(-1 * var(--rt-gap)); border-left:var(--rt-w) solid var(--rt-line); }
+  .rt-head { display:inline-block; text-align:left; }
+}
+
 /* Legend list (About page) — square, colour-coded bullets matching each
    node tier's colour exactly, using the same values as the diagram itself. */
 

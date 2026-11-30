@@ -53,6 +53,12 @@ My research lies at the intersection of Operations Research and Computational So
   </div>
 </div>
 
+<h3 class="fw-bold mb-4 mt-5">Research avenues</h3>
+
+The diagram sets out my current and future research, grouped by research avenue.
+
+{% include research-avenues.html %}
+
 <h3 class="fw-bold mb-4 mt-5">Collaboration</h3>
 
 I welcome contact from researchers working in related areas, particularly natural language processing, sentiment and affect diffusion in online networks, agent-based simulation of social systems and applications of machine learning. I am open to co-authorship, joint grant applications and the sharing of methods, models or datasets, and I am happy to discuss opportunities regardless of institution or location. If our work appears to overlap, please get in touch with a short note on what you are working on. I would particularly like to hear from anyone studying the spread of misinformation and disinformation, given that I intend to explore the role of affective information in that research space.

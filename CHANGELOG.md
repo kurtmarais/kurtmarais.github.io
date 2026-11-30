@@ -4,6 +4,14 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-01
+
+### Added
+- About page: a "Research avenues" tree (before Collaboration) with five
+  avenues and their current and future projects, as an organogram on wide
+  screens and a vertical tree on tablets and phones. Content is in
+  `_data/research_avenues.yml`.
+
 ## 2026-11-30
 
 ### Added
