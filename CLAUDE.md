@@ -140,7 +140,10 @@ organogram: root, a bus line, one column per branch (`--rt-cols` = branch
 count), a spine with right-angled elbows into each project. Below 1100px
 one vertical tree (root top left, elbows into each head, projects
 indented). Future projects are dashed and muted, with a Current/Future key
-and a visually hidden "(current)"/"(future)" for screen readers. All
+and a visually hidden "(current)"/"(future)" for screen readers. A project
+with `open: true` gets an asterisk (`.rt-star`, root colour) and the key
+adds "* Open to collaborators" (only when at least one project is open);
+screen readers hear ", open to collaborators". All
 connectors are CSS borders; each project draws its own spine piece
 (`::before` to its elbow, `::after` on to the next) so the spine stops at
 the last elbow. Site `ul` rules beat `.rt-projects` on specificity, so the
