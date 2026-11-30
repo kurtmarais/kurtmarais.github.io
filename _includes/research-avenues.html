@@ -1,0 +1,31 @@
+{% comment %}
+  Research avenues tree (About page). Content lives in
+  _data/research_avenues.yml; styles under RESEARCH AVENUES in main.scss.
+  Wide screens: an organogram (root, a bus line, a column per branch).
+  Narrower screens: one vertical tree. Lines are CSS borders only.
+{% endcomment %}
+{% assign ra = site.data.research_avenues %}
+{% if ra and ra.branches.size > 0 %}
+<!-- Source: {{ site.title }}, {{ site.url }}{{ site.baseurl }}/ (MIT licence; reuse welcome with credit and a link back). -->
+<div class="rt-wrap" data-source="{{ site.url }}{{ site.baseurl }}/" data-author="{{ site.title }}">
+  <div class="rt-legend" aria-hidden="true">
+    <span class="rt-key"><span class="rt-swatch"></span>Current</span>
+    <span class="rt-key"><span class="rt-swatch is-future"></span>Future</span>
+  </div>
+  <div class="rt-root-row"><div class="rt-root">{{ ra.root }}</div></div>
+  <ul class="rt-branches" style="--rt-cols: {{ ra.branches.size }};">
+    {% for branch in ra.branches %}
+    <li class="rt-branch">
+      <div class="rt-head">{{ branch.name }}</div>
+      {% if branch.projects.size > 0 %}
+      <ul class="rt-projects">
+        {% for project in branch.projects %}
+        <li{% if project.status == "future" %} class="is-future"{% endif %}>{{ project.title }}<span class="visually-hidden">{% if project.status == "future" %} (future){% else %} (current){% endif %}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

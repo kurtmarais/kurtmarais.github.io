@@ -7,6 +7,11 @@ is the baseline. Add new entries at the top.
 ## 2026-11-30
 
 ### Added
+- About page: a "Research avenues" tree with five
+  avenues and their current and future projects, as an organogram on wide
+  screens and a vertical tree on tablets and phones. Content is in
+  `_data/research_avenues.yml`. About sections now run Biography,
+  Research interests, Academic position, Research avenues, Collaboration.
 - `LICENSE.txt`: a copyright line for Kurt Marais (2026) alongside Paul
   Le's original 2021 line from the template the site started from.
 - Footer: "© August 2026 Kurt Marais" on the right of the theme credit

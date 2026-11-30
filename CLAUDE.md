@@ -130,6 +130,23 @@ target `.node-body`, never a bare `circle` (that also filled the backing). The f
 horizontal line's zero-height bounding box would collapse a default filter
 region.
 
+## About: Research avenues tree (`_includes/research-avenues.html`)
+
+Section "Research avenues" on the About page. About section order (owner's choice): Biography, Research interests (with the network), Academic position, Research avenues, Collaboration. Content
+in `_data/research_avenues.yml` (root label, branches, projects with
+`status: current | future`), so the owner edits one data file. Root is
+"Current and future research" (not BOR; the owner asked). From 1100px an
+organogram: root, a bus line, one column per branch (`--rt-cols` = branch
+count), a spine with right-angled elbows into each project. Below 1100px
+one vertical tree (root top left, elbows into each head, projects
+indented). Future projects are dashed and muted, with a Current/Future key
+and a visually hidden "(current)"/"(future)" for screen readers. All
+connectors are CSS borders; each project draws its own spine piece
+(`::before` to its elbow, `::after` on to the next) so the spine stops at
+the last elbow. Site `ul` rules beat `.rt-projects` on specificity, so the
+list rules are scoped `.rt-wrap .rt-projects`. Styles under RESEARCH
+AVENUES in `main.scss`, all prefixed `rt-`; the owner liked both layouts.
+
 ## Licence (`LICENSE.txt`)
 
 MIT, with two copyright lines: Paul Le (2021), author of the LeNPaul

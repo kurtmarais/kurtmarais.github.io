@@ -1,0 +1,52 @@
+# Research avenues tree on the About page (_includes/research-avenues.html).
+# Each branch is a research avenue; each project is "current" (solid card)
+# or "future" (dashed card). Add, remove or reorder freely; the diagram
+# shows up to five branches in one row on wide screens.
+root: "Current and future research"
+branches:
+  - name: "Machine learning"
+    projects:
+      - title: "Depression-specific sentiment lexicons"
+        status: current
+      - title: "Emotion detection in social media text"
+        status: current
+      - title: "Sarcasm and tone detection in text"
+        status: future
+      - title: "Emotion in human–AI conversation"
+        status: future
+  - name: "Information diffusion"
+    projects:
+      - title: "Affective information diffusion in online networks"
+        status: current
+      - title: "Emotional contagion and reinforcement"
+        status: current
+      - title: "Spread of misinformation and disinformation"
+        status: future
+      - title: "User migration between social media platforms"
+        status: future
+  - name: "Simulation studies"
+    projects:
+      - title: "Agent-based models of sentiment spread"
+        status: current
+      - title: "Trending topics in online networks"
+        status: current
+  - name: "Digital mental health"
+    projects:
+      - title: "Infodemiology of social media and mental health"
+        status: current
+      - title: "Depression self-screening inventories using the DPR lexicon"
+        status: future
+      - title: "Browser tool for live moderation of harmful text"
+        status: future
+      - title: "Trajectories of emotional well-being"
+        status: future
+      - title: "Benchmarking well-being outcomes from wearable-derived health behaviours"
+        status: future
+  - name: "AI research"
+    projects:
+      - title: "Language models for low-resource languages"
+        status: future
+      - title: "Language models for domain-specific tasks"
+        status: future
+      - title: "AI scaffolding in higher education"
+        status: future
