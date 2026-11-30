@@ -79,17 +79,17 @@ satisfy an unpinned install and give a false read.
 ## Research framing (all page copy)
 
 The owner is an **Operations Research lecturer with social-network
-interests**, and their research is OR, mostly behavioural operations research
-(BOR), which is why it can be seen as overlapping with Computational Social
+interests**, and their research is behavioural operations research (BOR),
+which is why it can be seen as overlapping with Computational Social
 Science (CSS). Copy must never present them as a computational social
-scientist. Homepage intro, Research page intro and About "Research
-interests" lead with OR / BOR. Deliberately kept as the owner wants them:
-the About sentence "I hope to include more techniques that bridge the
-domains of Operations Research and Computational Social Science", the
+scientist. The Research page intro opens with BOR alone ("My research falls
+within behavioural operations research, namely ..."). Deliberately kept as
+the owner wants them (rewrites were tried and reverted): the homepage
+intro, the whole About "Research interests" paragraph (including "at the
+intersection of Operations Research and Computational Social Science" and
+"I hope to include more techniques that bridge the domains ..."), the
 Research page "Computational methods" section, the Publications
-collaboration line (which names computational social science) and the
-About network with OR and CSS as equal poles (making CSS an outlined
-"related field" was tried and rejected).
+collaboration line and the About network with OR and CSS as equal poles.
 
 ## About research network (`assets/js/research-network.js`)
 

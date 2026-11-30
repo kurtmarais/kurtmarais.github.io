@@ -4,7 +4,7 @@ title: "Research"
 permalink: /research/
 ---
 
-My research is in operations research, and most of it falls within behavioural operations research, namely the use of operations research methods to model and understand human behaviour. I apply these methods to information, sentiment and behavioural dynamics in connected social systems.
+My research falls within behavioural operations research, namely the use of operations research methods to model and understand human behaviour. I apply these methods to information, sentiment and behavioural dynamics in connected social systems.
 
 ## Sentiment diffusion and emotional contagion
 

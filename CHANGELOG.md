@@ -7,10 +7,10 @@ is the baseline. Add new entries at the top.
 ## 2026-11-30
 
 ### Changed
-- The homepage intro, Research page intro and About "Research interests"
-  paragraph now present the research as operations research, mostly
-  behavioural operations research, rather than at the intersection of
-  operations research and computational social science.
+- Research page intro now opens with behavioural operations research:
+  "My research falls within behavioural operations research, namely the
+  use of operations research methods to model and understand human
+  behaviour."
 - About network diagram: hovering over, clicking, dragging or tapping any
   node gives its connecting lines a subtle glow, and the nodes it isn't
   connected to fade back, so its neighbourhood stands out. A clicked or
