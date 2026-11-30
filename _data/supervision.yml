@@ -18,20 +18,20 @@
   programme: "BDatSci (Analytics and Optimisation)"
   degree_level: "BDatSci"
   degree_sort: 3
-  status: "current"
+  status: "completed"
   start_year: 2026
   end_year: 2026
   title: "Predicting national happiness using machine learning and news data"
   keywords:
-  abstract: 
+  abstract: National happiness is increasingly regarded as a measure of progress alongside economic output, yet it is measured only once a year in the World Happiness Report (WHR). Six socio-economic indicators are reported with the happiness score, namely GDP per capita, social support, healthy life expectancy, freedom to make life choices, generosity and perceptions of corruption. The news coverage of every country is, in contrast, recorded daily, but whether it adds information about happiness beyond these indicators has not been tested systematically. This study, therefore, investigated whether news coverage improves the prediction of national happiness, both across countries and over time within countries. Twenty-one variables that describe reported news events were derived from the Global Database of Events, Language and Tone (GDELT) and merged with WHR data at annual, quarterly and monthly levels. At the annual and quarterly levels, random forest, support vector regression, extreme gradient boosting (XGBoost) and a weighted average ensemble were trained on 154 countries, with and without GDELT features. At the monthly level, a separate model was trained for each of 22 countries with a rolling window of 72 months. The prediction of national happiness was improved by news coverage at the annual level, but not further at the quarterly level. The test <em>R<sup>2</sup></em> increased from 0.8319 for the best model without GDELT features to 0.8758 for the ensemble with selected GDELT features, and this improvement was statistically significant. XGBoost was the most accurate individual model. The six WHR indicators remained the most influential features, and the variability of news tone was the most influential GDELT feature. At the monthly level, news coverage alone was sufficient to follow the happiness score of nine of the 22 countries, with a Pearson correlation between 0.7084 and 0.9560. These correlations were obtained particularly in countries with sustained political or economic change. The correlation improved for 17 of the 22 countries when features from neighbouring countries were added. The socio-economic indicators of the WHR were, therefore, complemented but not replaced by news coverage, and the value of news coverage was greatest where happiness changed over time. Observed monthly measures of well-being are needed to confirm the country-specific results, because the monthly scores in this study were interpolated. Causal methods would also be needed to identify which reported events affect well-being. If such data and methods become available, the GDELT features could be developed into early indicators of declining national happiness, so that policy makers could be alerted to changes in well-being between WHR releases. 
 
-
+  
 - name: "Annabelle Meyer"
   surname: "Meyer"
   programme: "BDatSci (Analytics and Optimisation)"
   degree_level: "BDatSci"
   degree_sort: 3
-  status: "current"
+  status: "completed"
   start_year: 2026
   end_year: 2026
   title: "Probabilistic sequence modelling of emotion sequences in online discussion threads"
@@ -43,7 +43,7 @@
   programme: "BComHons (Operations Research)"
   degree_level: "BComHons"
   degree_sort: 3
-  status: "current"
+  status: "completed"
   start_year: 2026
   end_year: 2026
   title: "Fine-tuning data augmentation techniques for emotion detection in textual data"
