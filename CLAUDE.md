@@ -132,7 +132,7 @@ region.
 
 ## About: Research avenues tree (`_includes/research-avenues.html`)
 
-Section "Research avenues" on the About page, before Collaboration. Content
+Section "Research avenues" on the About page. About section order (owner's choice): Biography, Research interests (with the network), Academic position, Research avenues, Collaboration. Content
 in `_data/research_avenues.yml` (root label, branches, projects with
 `status: current | future`), so the owner edits one data file. Root is
 "Current and future research" (not BOR; the owner asked). From 1100px an

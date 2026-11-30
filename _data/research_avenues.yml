@@ -22,6 +22,8 @@ branches:
         status: current
       - title: "Spread of misinformation and disinformation"
         status: future
+      - title: "User migration between social media platforms"
+        status: future
   - name: "Simulation studies"
     projects:
       - title: "Agent-based models of sentiment spread"
