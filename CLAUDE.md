@@ -824,3 +824,25 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
   itself. Lists of titles and metadata are already covered by the
   Publications and Engagements filters, so hosted text is the better use
   of the tool and the clearest sign it's time to add it.
+- **Own code and a shareable theme** (parked 2026-11-30): first make the
+  site entirely the owner's own code, then optionally publish it for
+  others. Step 1 (~1 hour): rewrite the last of Paul Le's template
+  (`_layouts/page.html` ~90% his, `_layouts/contact.html` unchanged, the
+  skeleton of `default.html`, `cv.html`, `_includes/contact.html`); his
+  licence line and footer credit can then go (MIT no longer applies once
+  none of his code remains; a courtesy line is optional). Step 2 (1-2
+  days): replace Bootstrap (155 KB) with ~100-150 lines of own grid and
+  utility rules (most-used classes: `fw-bold`, `mb-5`, `mb-4`, `row`/`g-5`,
+  `col-md-*`, `border-bottom`, `text-muted`, `d-block`); keep the phone
+  no-sideways-scroll rule working. Keep Font Awesome (icons, like a
+  typeface). Step 3, only if the owner wants it shared (2-4 more days):
+  a template repository (recommended first; "Use this template") with
+  placeholder content, everything personal in `_config.yml` / `_data`, the
+  research network, avenues tree, conference map and CV request made
+  optional and data-driven, the reinforcement demo left out, README,
+  screenshots, MIT with the owner's copyright, topics `jekyll-theme` /
+  `academic-website`. A `remote_theme` can come later if others adopt it
+  (it would split the owner's site across two repos, harder in the web
+  editor). Gem themes don't run on the standard Pages build. The owner
+  would only do steps 1-2 if the style can be shared; worth it if there's a
+  concrete use (students, colleagues, a software output on the CV).
