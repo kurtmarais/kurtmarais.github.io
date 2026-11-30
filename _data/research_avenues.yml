@@ -4,12 +4,14 @@
 # shows up to five branches in one row on wide screens.
 root: "Current and future research"
 branches:
-  - name: "Emotion detection"
+  - name: "Machine learning"
     projects:
       - title: "Depression-specific sentiment lexicons"
         status: current
       - title: "Emotion detection in social media text"
         status: current
+      - title: "Sarcasm and tone detection in text"
+        status: future
       - title: "Emotion in human–AI conversation"
         status: future
   - name: "Information diffusion"
@@ -35,6 +37,8 @@ branches:
       - title: "Browser tool for live moderation of harmful text"
         status: future
       - title: "Trajectories of emotional well-being"
+        status: future
+      - title: "Benchmarking well-being outcomes from wearable-derived health behaviours"
         status: future
   - name: "AI research"
     projects:
