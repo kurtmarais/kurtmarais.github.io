@@ -12,7 +12,7 @@ In my research, I focus on natural language processing and simulation frameworks
 
 <h3 class="fw-bold mb-4 mt-5">Research interests</h3>
 
-My research is in Operations Research, and most of it falls within behavioural operations research, namely the use of operations research methods to model and understand human behaviour. Its focus on social networks, sentiment and online behaviour gives it common ground with Computational Social Science, and some of the techniques I use are shared with that field. I enjoy the challenge of applying an optimisation mindset to behavioural research and data, an interest that has led me to explore natural language processing and understanding.
+My research is in Operations Research, and most of it falls within behavioural operations research, namely the use of operations research methods to model and understand human behaviour. Its focus on social networks, sentiment and online behaviour gives it common ground with Computational Social Science, and some of the techniques I use are shared with that field. I enjoy the challenge of applying an optimisation mindset to behavioural research and data, an interest that has led me to explore natural language processing and understanding. As my research continues, I hope to include more techniques that bridge the domains of Operations Research and Computational Social Science.
 
 
 <br class="d-none d-md-block">
@@ -25,12 +25,8 @@ My research is in Operations Research, and most of it falls within behavioural o
     <h5 class="legend-heading">Research fields</h5>
     <ul class="legend-list legend-pole">
       <li>Operations Research</li>
-      <li>Behavioural Operations Research</li>
-    </ul>
-
-    <h5 class="legend-heading">Related field</h5>
-    <ul class="legend-list legend-related">
       <li>Computational Social Science</li>
+      <li>Behavioural Operations Research</li>
     </ul>
 
     <h5 class="legend-heading">Techniques</h5>

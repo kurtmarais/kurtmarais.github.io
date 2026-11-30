@@ -7,15 +7,13 @@
   var W = 900, H = 460;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Node structure: two fixed poles, Operations Research (the owner's field)
-  // and Computational Social Science (a related field, drawn as an outline
-  // via `extra: "node-related"` so it doesn't read as a field the owner works
-  // in), a set of bridging techniques, and a set of downstream
+  // Node structure: two fixed poles (Operations Research, Computational
+  // Social Science), a set of bridging techniques, and a set of downstream
   // application/phenomena nodes. Positions below are just starting points —
   // everything except the two poles is free to move under the physics loop.
   var nodes = [
     { id: "OR", label: ["Operations", "Research"], tier: "pole", x: 110, y: 230, fixed: true },
-    { id: "CSS", label: ["Computational", "Social Science"], tier: "pole", extra: "node-related", x: 790, y: 230, fixed: true },
+    { id: "CSS", label: ["Computational", "Social Science"], tier: "pole", x: 790, y: 230, fixed: true },
 
     // Behavioural OR: a sub-field node (same dark style as the poles, smaller,
     // free to move), tied to OR and to the behaviour-related techniques and
@@ -82,6 +80,17 @@
   svg.setAttribute("class", "research-network-svg");
   container.appendChild(svg);
 
+  // Soft glow for the ties of the selected node. userSpaceOnUse: a
+  // horizontal or vertical line has a zero-height/width bounding box, which
+  // would collapse a default (objectBoundingBox) filter region to nothing.
+  var defs = document.createElementNS(svgNS, "defs");
+  defs.innerHTML =
+    '<filter id="rn-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
+    '<feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur"/>' +
+    '<feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+    '</filter>';
+  svg.appendChild(defs);
+
   var lineEls = links.map(function () {
     var l = document.createElementNS(svgNS, "line");
     l.setAttribute("stroke-width", "1");
@@ -91,7 +100,17 @@
 
   var nodeEls = nodes.map(function (n) {
     var g = document.createElementNS(svgNS, "g");
-    g.setAttribute("class", tierClass[n.tier] + (n.extra ? " " + n.extra : ""));
+    g.setAttribute("class", tierClass[n.tier]);
+
+    // Behavioural OR, the main focus of the research, gets a soft ring all
+    // round (never a one-sided edge).
+    if (n.id === "BOR") {
+      g.setAttribute("class", g.getAttribute("class") + " node-focus");
+      var ring = document.createElementNS(svgNS, "circle");
+      ring.setAttribute("class", "focus-ring");
+      ring.setAttribute("r", rad[n.tier] + 6);
+      g.appendChild(ring);
+    }
 
     var circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("r", rad[n.tier]);
@@ -221,6 +240,54 @@
     })();
   }
 
+  // ---------- Selected node: its ties glow ----------
+  // Selected = the node being dragged, else the one under the mouse, else the
+  // last one tapped (touch; tapping empty space clears it). Lit lines move to
+  // the top of the line layer so the glow isn't hidden under other ties.
+  var hoverNode = null, tapNode = null;
+  var firstNodeEl = nodeEls[0];
+  function selected() { return dragState.node || hoverNode || tapNode; }
+  function updateGlow() {
+    var sel = selected();
+    svg.classList.toggle("has-selection", !!sel);
+    links.forEach(function (l, i) {
+      var lit = !!sel && (l.s === sel.id || l.t === sel.id);
+      var el = lineEls[i];
+      if (lit && !el.classList.contains("is-lit")) {
+        el.classList.add("is-lit");
+        el.setAttribute("filter", "url(#rn-glow)");
+        svg.insertBefore(el, firstNodeEl);
+      } else if (!lit && el.classList.contains("is-lit")) {
+        el.classList.remove("is-lit");
+        el.removeAttribute("filter");
+      }
+    });
+    nodes.forEach(function (n, i) { nodeEls[i].classList.toggle("is-selected", n === sel); });
+  }
+  nodes.forEach(function (n, i) {
+    var g = nodeEls[i];
+    g.addEventListener("pointerenter", function (evt) {
+      if (evt.pointerType !== "mouse") return;
+      hoverNode = n; updateGlow();
+    });
+    g.addEventListener("pointerleave", function (evt) {
+      if (evt.pointerType !== "mouse") return;
+      if (hoverNode === n) hoverNode = null;
+      updateGlow();
+    });
+    g.addEventListener("pointerdown", function (evt) {
+      if (evt.pointerType !== "mouse") tapNode = n;
+      // drag (non-pole nodes) sets dragState.node in its own handler; update after it
+      setTimeout(updateGlow, 0);
+    });
+  });
+  svg.addEventListener("pointerdown", function (evt) {
+    if (evt.pointerType === "mouse") return;
+    var t = evt.target;
+    while (t && t !== svg && t.tagName !== "g") t = t.parentNode;
+    if (!t || t === svg) { tapNode = null; updateGlow(); }
+  });
+
   if (reduceMotion) {
     for (var k = 0; k < 700; k++) physicsStep();
     render();
@@ -270,6 +337,7 @@
       if (dragState.node !== n) return;
       g.style.cursor = "grab";
       dragState.node = null;
+      updateGlow();
       dragState.settleFrames = 280; // extended with margin past the ~180-frame point measured to still have perceptible residual motion
       runLoop();
     }

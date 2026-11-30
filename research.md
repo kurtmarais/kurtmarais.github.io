@@ -20,6 +20,6 @@ Computational approaches to understanding how information spreads through digita
 
 Simulation models linking individual-level states and rules with network structure to investigate emergent population-level dynamics.
 
-## Methods
+## Computational methods
 
-Natural language processing, social network analysis, time-series analysis, simulation and quantitative modelling, used within an operations research approach to behavioural questions.
+Natural language processing, social network analysis, time-series analysis, simulation and quantitative modelling for computational social science.

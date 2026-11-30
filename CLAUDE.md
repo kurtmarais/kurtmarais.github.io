@@ -80,13 +80,28 @@ satisfy an unpinned install and give a false read.
 
 The owner is an **Operations Research lecturer with social-network
 interests**, and their research is OR, mostly behavioural operations research
-(BOR). It overlaps with Computational Social Science (CSS) through BOR, but
-the site must never present them as a computational social scientist. CSS is
-named only as a related field (About paragraph; outlined `node-related` pole
-in the About network and a "Related field" legend group), never as their
-field, a collaboration area or the purpose of their methods. New copy
-(homepage intro, Research page, collaboration lines, descriptions) leads
-with OR / BOR.
+(BOR), which is why it can be seen as overlapping with Computational Social
+Science (CSS). Copy must never present them as a computational social
+scientist. Homepage intro, Research page intro and About "Research
+interests" lead with OR / BOR. Deliberately kept as the owner wants them:
+the About sentence "I hope to include more techniques that bridge the
+domains of Operations Research and Computational Social Science", the
+Research page "Computational methods" section, the Publications
+collaboration line (which names computational social science) and the
+About network with OR and CSS as equal poles (making CSS an outlined
+"related field" was tried and rejected).
+
+## About research network (`assets/js/research-network.js`)
+
+Force-directed SVG: OR and CSS as fixed poles, BOR as a smaller field node,
+then techniques and applications. BOR, the main research focus, has a soft
+mint ring all round (`.focus-ring`, never a one-sided edge). The selected
+node's ties glow: selected = the node being dragged, else the one under the
+mouse, else the last one tapped (touch; tapping empty space clears it).
+Lit lines get `.is-lit` (mint, 2px) plus the `#rn-glow` SVG filter and move
+to the top of the line layer; other lines fade to 0.55 while something is
+selected. The filter uses `filterUnits="userSpaceOnUse"`, as a horizontal
+line's zero-height bounding box would collapse a default filter region.
 
 ## Root font-size is scaled
 
