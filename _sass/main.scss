@@ -3471,21 +3471,21 @@ body.dark-mode .mobile-menu-toggle span {
   }
 }
 
-.research-network-svg .node-pole circle {
+.research-network-svg .node-pole .node-body {
   fill: $linkColor;
 }
 .research-network-svg .node-pole text {
   fill: $backgroundColor;
 }
 
-.research-network-svg .node-tech circle {
+.research-network-svg .node-tech .node-body {
   fill: #6ea491;
 }
 .research-network-svg .node-tech text {
   fill: $bodyColor;
 }
 
-.research-network-svg .node-app circle {
+.research-network-svg .node-app .node-body {
   fill: #d7e8e1;
 }
 .research-network-svg .node-app text {
@@ -3494,23 +3494,41 @@ body.dark-mode .mobile-menu-toggle span {
 
 .research-network-svg line {
   stroke: #d9d9d1;
+  transition: stroke 0.15s ease, opacity 0.15s ease;
 }
 
-body.dark-mode .research-network-svg .node-pole circle {
+// Ties of the selected node (hovered, dragged or tapped) get a soft glow (the
+// #rn-glow SVG filter); other ties and every node not tied to it fade back,
+// so the selected node's neighbourhood stands out.
+.research-network-svg .node-body,
+.research-network-svg text { transition: opacity 0.15s ease; }
+.research-network-svg.has-selection line { opacity: 0.6; }
+.research-network-svg.has-selection > g:not(.is-near) .node-body,
+.research-network-svg.has-selection > g:not(.is-near) text { opacity: 0.4; }
+.research-network-svg .node-backing { fill: $backgroundColor; }
+body.dark-mode .research-network-svg .node-backing { fill: #202421; }
+.research-network-svg line.is-lit {
+  stroke: #6ea491;
+  stroke-width: 1.4;
+  opacity: 1;
+}
+
+
+body.dark-mode .research-network-svg .node-pole .node-body {
   fill: #9ab8aa;
 }
 body.dark-mode .research-network-svg .node-pole text {
   fill: #202421;
 }
 
-body.dark-mode .research-network-svg .node-tech circle {
+body.dark-mode .research-network-svg .node-tech .node-body {
   fill: #4a6b5f;
 }
 body.dark-mode .research-network-svg .node-tech text {
   fill: #e8e9e5;
 }
 
-body.dark-mode .research-network-svg .node-app circle {
+body.dark-mode .research-network-svg .node-app .node-body {
   fill: #3a453f;
 }
 body.dark-mode .research-network-svg .node-app text {
@@ -3520,6 +3538,10 @@ body.dark-mode .research-network-svg .node-app text {
 body.dark-mode .research-network-svg line {
   stroke: #444943;
 }
+body.dark-mode .research-network-svg line.is-lit {
+  stroke: #9ab8aa;
+}
+
 
 /* Legend list (About page) — square, colour-coded bullets matching each
    node tier's colour exactly, using the same values as the diagram itself. */

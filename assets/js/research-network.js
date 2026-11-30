@@ -80,6 +80,18 @@
   svg.setAttribute("class", "research-network-svg");
   container.appendChild(svg);
 
+  // Soft glow for the ties of the selected node. userSpaceOnUse: a
+  // horizontal or vertical line has a zero-height/width bounding box, which
+  // would collapse a default (objectBoundingBox) filter region to nothing.
+  var defs = document.createElementNS(svgNS, "defs");
+  defs.innerHTML =
+    '<filter id="rn-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
+    '<feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="blur"/>' +
+    '<feComponentTransfer in="blur" result="soft"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>' +
+    '<feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+    '</filter>';
+  svg.appendChild(defs);
+
   var lineEls = links.map(function () {
     var l = document.createElementNS(svgNS, "line");
     l.setAttribute("stroke-width", "1");
@@ -91,7 +103,15 @@
     var g = document.createElementNS(svgNS, "g");
     g.setAttribute("class", tierClass[n.tier]);
 
+    // Opaque page-coloured backing: a faded node (see updateGlow) then stays
+    // solid, so lines don't show through it.
+    var backing = document.createElementNS(svgNS, "circle");
+    backing.setAttribute("class", "node-backing");
+    backing.setAttribute("r", rad[n.tier]);
+    g.appendChild(backing);
+
     var circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("class", "node-body");
     circle.setAttribute("r", rad[n.tier]);
     g.appendChild(circle);
 
@@ -219,6 +239,70 @@
     })();
   }
 
+  // ---------- Selected node: its ties glow, unconnected nodes fade ----------
+  // Selected = the node being dragged, else the one under the mouse, else the
+  // last one clicked or tapped (`pickedNode`). A click or tap anywhere that
+  // isn't a node, inside the diagram or elsewhere on the page, clears the
+  // pick and the network returns to normal. Lit lines move to the top of the
+  // line layer so the glow isn't hidden under other ties.
+  var hoverNode = null, pickedNode = null;
+  var firstNodeEl = nodeEls[0];
+  function selected() { return dragState.node || hoverNode || pickedNode; }
+  function updateGlow() {
+    var sel = selected();
+    svg.classList.toggle("has-selection", !!sel);
+    links.forEach(function (l, i) {
+      var lit = !!sel && (l.s === sel.id || l.t === sel.id);
+      var el = lineEls[i];
+      if (lit && !el.classList.contains("is-lit")) {
+        el.classList.add("is-lit");
+        el.setAttribute("filter", "url(#rn-glow)");
+        svg.insertBefore(el, firstNodeEl);
+      } else if (!lit && el.classList.contains("is-lit")) {
+        el.classList.remove("is-lit");
+        el.removeAttribute("filter");
+      }
+    });
+    // Connected nodes (and the selected one) stay at full strength; the rest
+    // fade back via CSS while anything is selected.
+    var near = {};
+    if (sel) {
+      near[sel.id] = true;
+      links.forEach(function (l) {
+        if (l.s === sel.id) near[l.t] = true;
+        if (l.t === sel.id) near[l.s] = true;
+      });
+    }
+    nodes.forEach(function (n, i) {
+      nodeEls[i].classList.toggle("is-selected", n === sel);
+      nodeEls[i].classList.toggle("is-near", !!near[n.id]);
+    });
+  }
+  nodes.forEach(function (n, i) {
+    var g = nodeEls[i];
+    g.addEventListener("pointerenter", function (evt) {
+      if (evt.pointerType !== "mouse") return;
+      hoverNode = n; updateGlow();
+    });
+    g.addEventListener("pointerleave", function (evt) {
+      if (evt.pointerType !== "mouse") return;
+      if (hoverNode === n) hoverNode = null;
+      updateGlow();
+    });
+    g.addEventListener("pointerdown", function () {
+      pickedNode = n;
+      // drag (non-pole nodes) sets dragState.node in its own handler; update after it
+      setTimeout(updateGlow, 0);
+    });
+  });
+  document.addEventListener("pointerdown", function (evt) {
+    if (!pickedNode) return;
+    var t = evt.target;
+    for (var i = 0; i < nodeEls.length; i++) if (nodeEls[i].contains(t)) return;
+    pickedNode = null;
+    updateGlow();
+  });
+
   if (reduceMotion) {
     for (var k = 0; k < 700; k++) physicsStep();
     render();
@@ -268,6 +352,7 @@
       if (dragState.node !== n) return;
       g.style.cursor = "grab";
       dragState.node = null;
+      updateGlow();
       dragState.settleFrames = 280; // extended with margin past the ~180-frame point measured to still have perceptible residual motion
       runLoop();
     }

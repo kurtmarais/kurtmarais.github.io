@@ -76,6 +76,45 @@ satisfy an unpinned install and give a false read.
 - Engagement thumbnails: resize to 640px wide before committing (see
   `assets/img/README.md`); full-size photos made the Engagements page 9 MB.
 
+## Research framing (all page copy)
+
+The owner is an **Operations Research lecturer with social-network
+interests**, and their research is behavioural operations research (BOR),
+which is why it can be seen as overlapping with Computational Social
+Science (CSS). Copy must never present them as a computational social
+scientist. The Research page intro opens with BOR alone ("My research falls
+within behavioural operations research, namely ..."). Deliberately kept as
+the owner wants them (rewrites were tried and reverted): the homepage
+intro, the whole About "Research interests" paragraph (including "at the
+intersection of Operations Research and Computational Social Science" and
+"I hope to include more techniques that bridge the domains ..."), the
+Research page "Computational methods" section, the Publications
+collaboration line and the About network with OR and CSS as equal poles.
+
+## About research network (`assets/js/research-network.js`)
+
+Force-directed SVG: OR and CSS as fixed poles, BOR as a smaller field node,
+then techniques and applications. BOR looks the same as the poles (solid,
+just smaller); a focus ring and an outlined style were both tried and
+dropped by the owner. The selected
+node's ties glow: selected = the node being dragged, else the one under the
+mouse, else the last one clicked or tapped (`pickedNode`, any pointer). A
+click or tap on anything that isn't a node, in the diagram or anywhere else
+on the page (a `pointerdown` listener on `document`), clears the pick and
+the network returns to normal. The nodes themselves never glow (the owner
+prefers neighbours at full strength and the rest faded).
+Works for every node, poles included. Lit lines get `.is-lit` (mint, 1.4px)
+plus a very subtle `#rn-glow` SVG filter (one blur at stdDeviation 1.2 at
+half opacity; the owner asked twice for it subtler) and move to the top of the line
+layer. While something is selected, other lines fade to 0.6 and every node
+not tied to it (`:not(.is-near)`) fades to 0.4, so the neighbourhood stands
+out (chosen over glowing the connected nodes, which lit up most of the
+cluster). Each node has an opaque page-coloured `.node-backing` circle under
+its `.node-body`, so faded nodes don't let lines show through. Tier colours
+target `.node-body`, never a bare `circle` (that also filled the backing). The filter uses `filterUnits="userSpaceOnUse"`, as a
+horizontal line's zero-height bounding box would collapse a default filter
+region.
+
 ## Root font-size is scaled
 
 `html { font-size: 85%; }` — 1rem ≈ 13.6px, not 16px. Relevant any time a rem

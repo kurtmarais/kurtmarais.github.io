@@ -4,6 +4,19 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-11-30
+
+### Changed
+- Research page intro now opens with behavioural operations research:
+  "My research falls within behavioural operations research, namely the
+  use of operations research methods to model and understand human
+  behaviour."
+- About network diagram: hovering over, clicking, dragging or tapping any
+  node gives its connecting lines a subtle glow, and the nodes it isn't
+  connected to fade back, so its neighbourhood stands out. A clicked or
+  tapped node stays selected until a click or tap anywhere else on the
+  page.
+
 ## 2026-11-28
 
 ### Fixed
