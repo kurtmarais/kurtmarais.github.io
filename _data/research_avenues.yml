@@ -44,9 +44,9 @@ branches:
         status: future
   - name: "AI research"
     projects:
+      - title: "AI scaffolding in higher education"
+        status: current
       - title: "Language models for low-resource languages"
         status: future
       - title: "Language models for domain-specific tasks"
-        status: future
-      - title: "AI scaffolding in higher education"
         status: future
