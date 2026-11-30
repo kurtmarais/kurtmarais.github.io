@@ -94,8 +94,11 @@ About network with OR and CSS as equal poles (making CSS an outlined
 ## About research network (`assets/js/research-network.js`)
 
 Force-directed SVG: OR and CSS as fixed poles, BOR as a smaller field node,
-then techniques and applications. BOR, the main research focus, has a soft
-mint ring all round (`.focus-ring`, never a one-sided edge). The selected
+then techniques and applications. BOR, the main research focus, is an
+outlined circle (`.node-pole.node-field`: page-coloured fill, 2px green
+ring, green text), the style CSS briefly had as a "related field"; its
+legend square is outlined too (`li.is-outline`). No extra ring around it
+(a separate focus ring was tried and dropped). The selected
 node's ties glow: selected = the node being dragged, else the one under the
 mouse, else the last one clicked or tapped (`pickedNode`, any pointer). A
 click or tap on anything that isn't a node, in the diagram or anywhere else
@@ -110,8 +113,7 @@ not tied to it (`:not(.is-near)`) fades to 0.4, so the neighbourhood stands
 out (chosen over glowing the connected nodes, which lit up most of the
 cluster). Each node has an opaque page-coloured `.node-backing` circle under
 its `.node-body`, so faded nodes don't let lines show through. Tier colours
-target `.node-body`, never a bare `circle` (that also filled the backing and
-the focus ring). The filter uses `filterUnits="userSpaceOnUse"`, as a
+target `.node-body`, never a bare `circle` (that also filled the backing). The filter uses `filterUnits="userSpaceOnUse"`, as a
 horizontal line's zero-height bounding box would collapse a default filter
 region.
 

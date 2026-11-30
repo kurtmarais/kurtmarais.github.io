@@ -102,16 +102,6 @@
     var g = document.createElementNS(svgNS, "g");
     g.setAttribute("class", tierClass[n.tier]);
 
-    // Behavioural OR, the main focus of the research, gets a soft ring all
-    // round (never a one-sided edge).
-    if (n.id === "BOR") {
-      g.setAttribute("class", g.getAttribute("class") + " node-focus");
-      var ring = document.createElementNS(svgNS, "circle");
-      ring.setAttribute("class", "focus-ring");
-      ring.setAttribute("r", rad[n.tier] + 6);
-      g.appendChild(ring);
-    }
-
     // Opaque page-coloured backing: a faded node (see updateGlow) then stays
     // solid, so lines don't show through it.
     var backing = document.createElementNS(svgNS, "circle");

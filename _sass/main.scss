@@ -3501,12 +3501,10 @@ body.dark-mode .mobile-menu-toggle span {
 // #rn-glow SVG filter); other ties and every node not tied to it fade back,
 // so the selected node's neighbourhood stands out.
 .research-network-svg .node-body,
-.research-network-svg text,
-.research-network-svg .focus-ring { transition: opacity 0.15s ease; }
+.research-network-svg text { transition: opacity 0.15s ease; }
 .research-network-svg.has-selection line { opacity: 0.6; }
 .research-network-svg.has-selection > g:not(.is-near) .node-body,
-.research-network-svg.has-selection > g:not(.is-near) text,
-.research-network-svg.has-selection > g:not(.is-near) .focus-ring { opacity: 0.4; }
+.research-network-svg.has-selection > g:not(.is-near) text { opacity: 0.4; }
 .research-network-svg .node-backing { fill: $backgroundColor; }
 body.dark-mode .research-network-svg .node-backing { fill: #202421; }
 .research-network-svg line.is-lit {
@@ -3515,12 +3513,15 @@ body.dark-mode .research-network-svg .node-backing { fill: #202421; }
   opacity: 1;
 }
 
-// Behavioural OR (the main research focus): a soft ring all round.
-.research-network-svg .focus-ring {
-  fill: none;
-  stroke: #6ea491;
+// Behavioural OR (the "field" tier): an outlined circle, page-coloured fill
+// with a green ring and green text, to set it apart from the solid poles.
+.research-network-svg .node-pole.node-field .node-body {
+  fill: $backgroundColor;
+  stroke: $linkColor;
   stroke-width: 2;
-  opacity: 0.7;
+}
+.research-network-svg .node-pole.node-field text {
+  fill: $linkColor;
 }
 
 body.dark-mode .research-network-svg .node-pole .node-body {
@@ -3550,9 +3551,12 @@ body.dark-mode .research-network-svg line {
 body.dark-mode .research-network-svg line.is-lit {
   stroke: #9ab8aa;
 }
-body.dark-mode .research-network-svg .focus-ring {
+body.dark-mode .research-network-svg .node-pole.node-field .node-body {
+  fill: #202421;
   stroke: #9ab8aa;
-  opacity: 0.4;
+}
+body.dark-mode .research-network-svg .node-pole.node-field text {
+  fill: #9ab8aa;
 }
 
 /* Legend list (About page) — square, colour-coded bullets matching each
@@ -3593,6 +3597,11 @@ body.dark-mode .research-network-svg .focus-ring {
 .legend-pole li::before {
   background: $linkColor;
 }
+.legend-pole li.is-outline::before {
+  box-sizing: border-box;
+  background: transparent;
+  border: 2px solid $linkColor;
+}
 .legend-tech li::before {
   background: #6ea491;
 }
@@ -3602,6 +3611,10 @@ body.dark-mode .research-network-svg .focus-ring {
 
 body.dark-mode .legend-pole li::before {
   background: #9ab8aa;
+}
+body.dark-mode .legend-pole li.is-outline::before {
+  background: transparent;
+  border-color: #9ab8aa;
 }
 body.dark-mode .legend-tech li::before {
   background: #4a6b5f;

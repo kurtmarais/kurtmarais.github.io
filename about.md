@@ -26,7 +26,7 @@ My research is in Operations Research, and most of it falls within behavioural o
     <ul class="legend-list legend-pole">
       <li>Operations Research</li>
       <li>Computational Social Science</li>
-      <li>Behavioural Operations Research</li>
+      <li class="is-outline">Behavioural Operations Research</li>
     </ul>
 
     <h5 class="legend-heading">Techniques</h5>
