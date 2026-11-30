@@ -48,6 +48,8 @@ branches:
         status: current
       - title: "Learning analytics of student–AI tutor conversations"
         status: current
+      - title: "Learning bottlenecks in AI-supported modules"
+        status: current
       - title: "Language models for low-resource languages"
         status: future
       - title: "Language models for domain-specific tasks"
