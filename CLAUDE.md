@@ -115,6 +115,15 @@ target `.node-body`, never a bare `circle` (that also filled the backing). The f
 horizontal line's zero-height bounding box would collapse a default filter
 region.
 
+## Licence (`LICENSE.txt`)
+
+MIT, with two copyright lines: Paul Le (2021), author of the LeNPaul
+"academic" Jekyll template the site started from, and Kurt Marais (2026).
+Paul Le's line must stay (MIT requires it while any of his code remains;
+about 1.4% of the site's lines still match the template, mostly page
+scaffolding, as of 2026-11-30). Bootstrap and Font Awesome keep their own
+licences.
+
 ## Root font-size is scaled
 
 `html { font-size: 85%; }` — 1rem ≈ 13.6px, not 16px. Relevant any time a rem
