@@ -86,8 +86,9 @@
   var defs = document.createElementNS(svgNS, "defs");
   defs.innerHTML =
     '<filter id="rn-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
-    '<feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="blur"/>' +
-    '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+    '<feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="blur"/>' +
+    '<feComponentTransfer in="blur" result="soft"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>' +
+    '<feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>' +
     '</filter>';
   svg.appendChild(defs);
 

@@ -15,8 +15,7 @@ is the baseline. Add new entries at the top.
   node gives its connecting lines a subtle glow, and the nodes it isn't
   connected to fade back, so its neighbourhood stands out. A clicked or
   tapped node stays selected until a click or tap anywhere else on the
-  page. Behavioural Operations Research is an outlined circle, with an
-  outlined legend square, to mark it as the main focus.
+  page.
 
 ## 2026-11-28
 

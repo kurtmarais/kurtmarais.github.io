@@ -94,20 +94,18 @@ About network with OR and CSS as equal poles (making CSS an outlined
 ## About research network (`assets/js/research-network.js`)
 
 Force-directed SVG: OR and CSS as fixed poles, BOR as a smaller field node,
-then techniques and applications. BOR, the main research focus, is an
-outlined circle (`.node-pole.node-field`: page-coloured fill, 2px green
-ring, green text), the style CSS briefly had as a "related field"; its
-legend square is outlined too (`li.is-outline`). No extra ring around it
-(a separate focus ring was tried and dropped). The selected
+then techniques and applications. BOR looks the same as the poles (solid,
+just smaller); a focus ring and an outlined style were both tried and
+dropped by the owner. The selected
 node's ties glow: selected = the node being dragged, else the one under the
 mouse, else the last one clicked or tapped (`pickedNode`, any pointer). A
 click or tap on anything that isn't a node, in the diagram or anywhere else
 on the page (a `pointerdown` listener on `document`), clears the pick and
 the network returns to normal. The nodes themselves never glow (the owner
 prefers neighbours at full strength and the rest faded).
-Works for every node, poles included. Lit lines get `.is-lit` (mint, 1.6px)
-plus a subtle `#rn-glow` SVG filter (one blur at stdDeviation 1.6; the owner
-asked for it subtler than the first version) and move to the top of the line
+Works for every node, poles included. Lit lines get `.is-lit` (mint, 1.4px)
+plus a very subtle `#rn-glow` SVG filter (one blur at stdDeviation 1.2 at
+half opacity; the owner asked twice for it subtler) and move to the top of the line
 layer. While something is selected, other lines fade to 0.6 and every node
 not tied to it (`:not(.is-near)`) fades to 0.4, so the neighbourhood stands
 out (chosen over glowing the connected nodes, which lit up most of the

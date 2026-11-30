@@ -3509,20 +3509,10 @@ body.dark-mode .mobile-menu-toggle span {
 body.dark-mode .research-network-svg .node-backing { fill: #202421; }
 .research-network-svg line.is-lit {
   stroke: #6ea491;
-  stroke-width: 1.6;
+  stroke-width: 1.4;
   opacity: 1;
 }
 
-// Behavioural OR (the "field" tier): an outlined circle, page-coloured fill
-// with a green ring and green text, to set it apart from the solid poles.
-.research-network-svg .node-pole.node-field .node-body {
-  fill: $backgroundColor;
-  stroke: $linkColor;
-  stroke-width: 2;
-}
-.research-network-svg .node-pole.node-field text {
-  fill: $linkColor;
-}
 
 body.dark-mode .research-network-svg .node-pole .node-body {
   fill: #9ab8aa;
@@ -3551,13 +3541,7 @@ body.dark-mode .research-network-svg line {
 body.dark-mode .research-network-svg line.is-lit {
   stroke: #9ab8aa;
 }
-body.dark-mode .research-network-svg .node-pole.node-field .node-body {
-  fill: #202421;
-  stroke: #9ab8aa;
-}
-body.dark-mode .research-network-svg .node-pole.node-field text {
-  fill: #9ab8aa;
-}
+
 
 /* Legend list (About page) — square, colour-coded bullets matching each
    node tier's colour exactly, using the same values as the diagram itself. */
@@ -3597,11 +3581,6 @@ body.dark-mode .research-network-svg .node-pole.node-field text {
 .legend-pole li::before {
   background: $linkColor;
 }
-.legend-pole li.is-outline::before {
-  box-sizing: border-box;
-  background: transparent;
-  border: 2px solid $linkColor;
-}
 .legend-tech li::before {
   background: #6ea491;
 }
@@ -3611,10 +3590,6 @@ body.dark-mode .research-network-svg .node-pole.node-field text {
 
 body.dark-mode .legend-pole li::before {
   background: #9ab8aa;
-}
-body.dark-mode .legend-pole li.is-outline::before {
-  background: transparent;
-  border-color: #9ab8aa;
 }
 body.dark-mode .legend-tech li::before {
   background: #4a6b5f;
