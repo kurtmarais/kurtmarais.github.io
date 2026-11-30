@@ -46,6 +46,8 @@ branches:
     projects:
       - title: "AI scaffolding in higher education"
         status: current
+      - title: "Learning analytics of student–AI tutor conversations"
+        status: current
       - title: "Language models for low-resource languages"
         status: future
       - title: "Language models for domain-specific tasks"
