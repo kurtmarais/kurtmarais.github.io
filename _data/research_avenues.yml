@@ -1,7 +1,8 @@
 # Research avenues tree on the About page (_includes/research-avenues.html).
 # Each branch is a research avenue; each project is "current" (solid card)
 # or "future" (dashed card). Add, remove or reorder freely; the diagram
-# shows up to five branches in one row on wide screens.
+# shows up to five branches in one row on wide screens. Add `open: true` to
+# a project to mark it with an asterisk as open to collaboration.
 root: "Current and future research"
 branches:
   - name: "Machine learning"
@@ -22,6 +23,7 @@ branches:
         status: current
       - title: "Spread of misinformation and disinformation"
         status: future
+        open: true
       - title: "User migration between social media platforms"
         status: future
   - name: "Simulation studies"
@@ -34,14 +36,18 @@ branches:
     projects:
       - title: "Infodemiology of social media and mental health"
         status: current
+        open: true
       - title: "Depression self-screening inventories using the DPR lexicon"
         status: future
+        open: true
       - title: "Browser tool for live moderation of harmful text"
         status: future
+        open: true
       - title: "Trajectories of emotional well-being"
         status: future
       - title: "Benchmarking well-being outcomes from wearable-derived health behaviours"
         status: future
+        open: true
   - name: "AI research"
     projects:
       - title: "AI scaffolding in higher education"
@@ -52,5 +58,6 @@ branches:
         status: current
       - title: "Language models for low-resource languages"
         status: future
+        open: true
       - title: "Language models for domain-specific tasks"
         status: future

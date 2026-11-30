@@ -3582,6 +3582,9 @@ body.dark-mode .rt-wrap { --rt-line:#4a5a52; --rt-root:#9ab8aa; --rt-root-text:#
 .rt-key { display:inline-flex; align-items:center; gap:.45rem; }
 .rt-swatch { width:1.4rem; height:.85rem; border-radius:4px; border:var(--rt-w) solid var(--rt-card-border); background:var(--rt-card); }
 .rt-swatch.is-future { border-style:dashed; border-color:var(--rt-head); background:transparent; }
+/* Open to collaborators: an asterisk after the title (and in the key) */
+.rt-star { color:var(--rt-root); font-weight:700; margin-left:.2em; }
+.rt-key .rt-star { margin-left:0; font-size:1.1rem; line-height:1; }
 .rt-root-row { display:flex; justify-content:center; padding-bottom:22px; position:relative; }
 .rt-root-row::after { content:""; position:absolute; left:50%; bottom:0; height:22px; border-left:var(--rt-w) solid var(--rt-line); }
 .rt-root { background:var(--rt-root); color:var(--rt-root-text); font-weight:600; padding:.6rem 1.2rem; border-radius:6px; text-align:center; }
