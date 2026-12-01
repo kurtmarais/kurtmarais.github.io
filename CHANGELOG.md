@@ -8,7 +8,7 @@ is the baseline. Add new entries at the top.
 
 ### Changed
 - About page, Research avenues: the intro now says the avenues are the
-  core research agenda but are not an exhaustive list of research
+  core research agenda but are not an exhaustive listing of research
   interests.
 
 ## 2026-11-30
