@@ -7,8 +7,8 @@ is the baseline. Add new entries at the top.
 ## 2026-12-01
 
 ### Changed
-- About page, Research avenues: the intro now says the avenues highlight
-  the main directions of the work rather than every project.
+- About page, Research avenues: the intro now says the avenues are the
+  core research agenda, which also includes ventures not listed.
 
 ## 2026-11-30
 
