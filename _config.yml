@@ -1,6 +1,13 @@
 url: "https://kurtmarais.github.io"
 baseurl: ""
 title: "Kurt Marais"
+# Email. `email` is the address mail actually goes to: the Contact block's
+# mailto link and llms.txt. Its "+web" tag still delivers to
+# maraisk@sun.ac.za (Microsoft 365 plus addressing) but appears only on this
+# site, so mail sent to it got the address from here. `email_display` is the
+# address the Contact block shows as text.
+email: "maraisk+web@sun.ac.za"
+email_display: "maraisk@sun.ac.za"
 description: "Lecturer and researcher in Operations Research and Business Analytics at Stellenbosch University, working on behavioural operations research, NLP, sentiment diffusion and social network analysis."
 lang: "en"
 markdown: kramdown

@@ -88,6 +88,14 @@ satisfy an unpinned install and give a false read.
   `site.data.settings.menu`, so they follow the header's order: Home, then
   each menu page (anchor links like `#contact` skipped; `cv` shown as
   "CV", other names capitalised). Reorder pages in `settings.yml` only.
+- Email: `site.email` in `_config.yml` is `maraisk+web@sun.ac.za`, used
+  for the Contact block's `mailto:` link and in `llms.txt`; the Contact
+  block shows `site.email_display` (`maraisk@sun.ac.za`) as its text (the
+  owner wants the plain address visible). The `+web` plus
+  address delivers to the normal inbox (tested by the owner) but appears
+  only here, so the owner can tell which mail got the address from the
+  site (e.g. predatory journals). Never write the plain address into
+  templates; use `{{ site.email }}`.
 - Engagement thumbnails: resize to 640px wide before committing (see
   `assets/img/README.md`); full-size photos made the Engagements page 9 MB.
 
