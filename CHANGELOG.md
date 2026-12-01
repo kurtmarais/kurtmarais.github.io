@@ -7,10 +7,11 @@ is the baseline. Add new entries at the top.
 ## 2026-12-01
 
 ### Changed
-- The email address on the site (Contact block and `llms.txt`) is now
-  `maraisk+web@sun.ac.za`. It reaches the same inbox, but only appears on
-  this site, so mail sent to it can be traced to the site. Set once as
-  `email` in `_config.yml`.
+- The Contact block's email link (and `llms.txt`) now uses
+  `maraisk+web@sun.ac.za`, while the text still shows
+  `maraisk@sun.ac.za`. The tagged address reaches the same inbox but only
+  appears on this site, so mail sent to it can be traced to the site. Set
+  as `email` and `email_display` in `_config.yml`.
 - About page, Research avenues: the intro now says the avenues are the
   core research agenda but are not an exhaustive listing of research
   interests.
