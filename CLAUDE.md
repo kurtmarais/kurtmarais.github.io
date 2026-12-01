@@ -135,7 +135,7 @@ region.
 Section "Research avenues" on the About page. About section order (owner's choice): Biography, Research interests (with the network), Academic position, Research avenues, Collaboration. Content
 in `_data/research_avenues.yml` (root label, branches, projects with
 `status: current | future`), so the owner edits one data file. Root is
-"Current and future research" (not BOR; the owner asked). From 1100px an
+"Current and future research" (not BOR; the owner asked). The intro sentence says the avenues are not exhaustive (the owner keeps the diagram to a coherent profile, so other work exists beyond it). From 1100px an
 organogram: root, a bus line, one column per branch (`--rt-cols` = branch
 count), a spine with right-angled elbows into each project. Below 1100px
 one vertical tree (root top left, elbows into each head, projects
