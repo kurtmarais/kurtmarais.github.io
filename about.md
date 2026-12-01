@@ -67,7 +67,7 @@ My research lies at the intersection of Operations Research and Computational So
 
 <h3 class="fw-bold mb-4 mt-5">Research avenues</h3>
 
-The diagram sets out my current and future research, grouped by research avenue. These avenues are not exhaustive, and my research extends to other endeavours beyond those listed.
+The diagram sets out my current and future research, grouped by research avenue. The avenues highlight the main directions of my work rather than every project I am involved in.
 
 {% include research-avenues.html %}
 
