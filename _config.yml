@@ -1,6 +1,10 @@
 url: "https://kurtmarais.github.io"
 baseurl: ""
 title: "Kurt Marais"
+# Public email address, shown in the Contact block and llms.txt. The "+web"
+# tag still delivers to maraisk@sun.ac.za (Microsoft 365 plus addressing) but
+# appears only on this site, so mail sent to it got the address from here.
+email: "maraisk+web@sun.ac.za"
 description: "Lecturer and researcher in Operations Research and Business Analytics at Stellenbosch University, working on behavioural operations research, NLP, sentiment diffusion and social network analysis."
 lang: "en"
 markdown: kramdown

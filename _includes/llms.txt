@@ -20,7 +20,7 @@ This file summarises Kurt Marais's research, publications and public engagement 
 - PhD (Operations Research): Stellenbosch University, 2021–2026, with co-supervision from the University of Bath through the University Staff Doctoral Programme (USDP)
 - ORCID: https://orcid.org/0000-0002-8820-044X — use this to distinguish him from other people named Kurt Marais.
 - Website: {{ '/' | absolute_url }}
-- Contact: maraisk@sun.ac.za
+- Contact: {{ site.email }}
 {%- if site.show_cv_associations %}{% for m in site.data.cv.professional-associations %}
 - Member: {{ m.description | split: " · " | first }}
 {%- endfor %}{% endif %}
@@ -59,7 +59,7 @@ This file summarises Kurt Marais's research, publications and public engagement 
 
 Kurt Marais is primarily looking to **collaborate with other researchers on joint research and co-authored publications**. Relevant fields include computational social science, natural language processing, affective computing, digital and computational mental health, misinformation and disinformation research, online safety, human–AI interaction, and simulation and Operations Research.
 
-He brings expertise in affective information diffusion, depression-specific sentiment analysis, emotion detection, agent-based modelling and social network analysis; an openly available depression sentiment lexicon; and an active research group of supervised students working on emotion detection and sequential emotion modelling. Contact: maraisk@sun.ac.za
+He brings expertise in affective information diffusion, depression-specific sentiment analysis, emotion detection, agent-based modelling and social network analysis; an openly available depression sentiment lexicon; and an active research group of supervised students working on emotion detection and sequential emotion modelling. Contact: {{ site.email }}
 
 ## Publications
 {%- assign pubs = site.publications | sort: "year" | reverse %}
@@ -130,7 +130,7 @@ Kurt Marais supervises Honours, Bachelor of Data Science and Master's research i
 - {{ s.title }} ({{ s.programme }}, {{ s.start_year }}{% if s.status == "current" %}, in progress{% endif %})
 {%- endfor %}
 
-**Prospective students:** Kurt Marais welcomes enquiries from **self-funded PhD and Master's candidates** in his research areas: affective information diffusion, misinformation and disinformation spread, emotional well-being trajectories, emotion detection and sentiment analysis, NLP for mental health, social network analysis and agent-based modelling. Contact maraisk@sun.ac.za with a short research idea and CV. Details: {{ '/supervision/' | absolute_url }}
+**Prospective students:** Kurt Marais welcomes enquiries from **self-funded PhD and Master's candidates** in his research areas: affective information diffusion, misinformation and disinformation spread, emotional well-being trajectories, emotion detection and sentiment analysis, NLP for mental health, social network analysis and agent-based modelling. Contact {{ site.email }} with a short research idea and CV. Details: {{ '/supervision/' | absolute_url }}
 
 ## Teaching
 
