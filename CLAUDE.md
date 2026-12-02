@@ -484,7 +484,7 @@ styles under `CV REQUEST` in `main.scss`): no CV file is ever put on the
 site, because every copy includes referees (kept out of the public repo).
 Visitors request it instead: a "Request CV" section, always the last on
 the CV page (no link in the title row; the owner rejected that), holds a
-short note and a "Request a copy" button that reveals a Formspree form (Title select Prof/Dr/Mr/Mrs/Ms/Mx, "Name and
+short note and a "Request a copy" button that reveals a Formspree form (Title select Prof/Dr/Mr/Mrs/Ms/Mx/"--" for no title, sent as "--", "Name and
 surname", email, "Organisation/Institution", purpose in the owner's order
 Collaboration / Administrative / Examination / Speaker, panel or
 conference invitation / Grant or funding application / Other, optional
