@@ -52,7 +52,7 @@ google_analytics_id: "G-L8ESWJ4M12"
 # in place either way; commenting the flag is all that's needed).
 show_cv_awards: true
 show_cv_associations: true
-show_cv_grants: false
+show_cv_grants: true
 show_cv_service: true
 show_cv_professional_development: false
 show_cv_graduated_students: true

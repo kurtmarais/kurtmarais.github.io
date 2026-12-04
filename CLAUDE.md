@@ -471,7 +471,11 @@ follow the same pattern.
 Section order: Qualifications, Academic Experience, Awards & Honours
 (moved up at the owner's request), Students Graduated, Professional
 associations, Grants, Roles & Service, Professional Development, Online
-Profiles. Awards (`_data/cv/awards.yml`) take an optional `link` /
+Profiles. Grants & Funding holds the USDP (the owner as a funded
+scholar in the Stellenbosch, Fort Hare and Bath partnership; DHET paid
+the university, so never word it as the owner holding the grant; no
+amount, by the owner's choice). The Bath research visit it funded (May-June
+2023) is under Academic Experience as "Visiting researcher". Awards (`_data/cv/awards.yml`) take an optional `link` /
 `link_text` (shown as a green link under the entry); honour societies such
 as Golden Key go under Awards, not Professional associations. Roles & Service (`service.yml`, heading
 kept as "Roles & Service" by the owner) holds leadership roles too
