@@ -3272,20 +3272,27 @@ $menuPanelWidth: 300px;
   border-radius: 20px 0 0 0;
   box-shadow: -8px 0 24px rgba(31, 53, 47, 0.1);
   z-index: 20;
+  overflow-x: hidden;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(24px);
-  transition: opacity 0.25s ease, transform 0.25s ease,
-              visibility 0s linear 0.25s;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .mobile-navigation.open {
   opacity: 1;
   visibility: visible;
-  transform: none;
-  transition: opacity 0.25s ease, transform 0.25s ease,
-              visibility 0s linear 0s;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
 }
+
+// The links slide in, not the column: a column shifted past the right
+// edge while closed made every phone page 10px wider than the screen
+// (draggable sideways). The column itself only fades.
+.mobile-navigation > * {
+  transform: translateX(24px);
+  transition: transform 0.25s ease;
+}
+
+.mobile-navigation.open > * { transform: none; }
 
 // Phones: the column hangs from the sticky header itself (absolute, just
 // below its bottom line), so the page can be scrolled while the menu is
@@ -3398,7 +3405,7 @@ $menuPanelWidth: 300px;
 .header-top-row { position: relative; z-index: 15; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-navigation { transform: none; }
+  .mobile-navigation > * { transform: none; }
 }
 
 // Dark mode: the dark page colour (#202421), never a neutral black or

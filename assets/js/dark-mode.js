@@ -18,12 +18,31 @@ document.addEventListener("DOMContentLoaded", function () {
      switch at once. The knob of the toggle that was used is named for the
      transition so it slides on top of the fade. */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* iPhone Safari colours its toolbars (back, forward, share, tabs) from the
+     page, but doesn't look again after a theme switch until something on
+     the page changes, e.g. the menu's fixed tint appearing. So after each
+     switch, a full-screen fixed layer in the new page colour (all but
+     invisible) is shown for a moment, which makes Safari take the colour
+     again. */
+  function refreshToolbars() {
+    var layer = document.createElement("div");
+    layer.setAttribute("aria-hidden", "true");
+    layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0.01;background:" +
+      getComputedStyle(document.documentElement).backgroundColor;
+    document.body.appendChild(layer);
+    setTimeout(function () { layer.remove(); }, 300);
+  }
   function applyTheme(on, toggle) {
     function flip() {
       window.siteSetTheme(on);
       toggles.forEach(function (other) { other.checked = on; });
     }
-    if (!document.startViewTransition || reduceMotion.matches) { flip(); return; }
+    if (!document.startViewTransition || reduceMotion.matches) {
+      flip();
+      refreshToolbars();
+      return;
+    }
     var root = document.documentElement;
     var knob = toggle.parentNode.querySelector(".theme-knob");
     if (knob) knob.style.viewTransitionName = "theme-knob";
@@ -42,6 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
     transition.finished.finally(function () {
       root.classList.remove("theme-switching", "menu-veil");
       if (knob) knob.style.viewTransitionName = "";
+      refreshToolbars();
     });
   }
 
