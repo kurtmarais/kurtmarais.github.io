@@ -80,7 +80,7 @@
     {% if menu_social.size > 0 %}
       <span class="mobile-nav-rule" aria-hidden="true"></span>
       <div class="mobile-nav-social">
-        {% for s in menu_social %}<a href="{{ s.link }}" target="_blank" rel="noopener noreferrer">{{ s.menu_label }}</a>{% endfor %}
+        {% for s in menu_social %}<a href="{{ s.link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ s.menu_label }}" title="{{ s.menu_label }}"><i class="{{ s.icon }}" aria-hidden="true"></i></a>{% endfor %}
       </div>
     {% endif %}
   </nav>

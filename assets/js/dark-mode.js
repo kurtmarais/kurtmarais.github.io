@@ -53,10 +53,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (menuToggle && mobileNavigation) {
 
+    // The panel is fixed to the screen; keep its top at the header's
+    // bottom edge (the header is sticky on phones but scrolls away on
+    // wider screens).
+    var header = document.querySelector(".site-header");
+    function placeMenu() {
+      if (!header) return;
+      var bottom = Math.max(header.getBoundingClientRect().bottom, 0);
+      mobileNavigation.style.setProperty("--menu-top", bottom + "px");
+    }
+
     function setMenu(open) {
+      if (open) placeMenu();
       mobileNavigation.classList.toggle("open", open);
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
+
+    ["scroll", "resize"].forEach(function (type) {
+      window.addEventListener(type, function () {
+        if (mobileNavigation.classList.contains("open")) placeMenu();
+      }, { passive: true });
+    });
 
     menuToggle.addEventListener("click", function () {
       setMenu(!mobileNavigation.classList.contains("open"));

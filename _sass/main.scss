@@ -3252,43 +3252,41 @@ body.dark-mode .mobile-menu-toggle span {
   background: $bodyColor;
 }
 
-/* MOBILE MENU PANEL (owner's choice from the mockups: "floating panel").
-   A rounded forest panel floats just under the header, inset to the
-   content width (capped at $menuPanelMax and centred when the hamburger
-   shows on wider screens), over a light tint of the page
-   (.mobile-nav-scrim), so the page stays in view around it. Quiet centred
-   uppercase links; the current page is marked by colour and weight only
-   (a dot under it was turned down). Faint dot lattice in the top right,
-   as on the homepage. Dark mode inverts it, as the hero card does: cream
-   panel, forest text. Always display:flex; visibility flips with a delay
-   so the links are only tabbable while open. */
-$menuPanelMax: 420px;
+/* MOBILE MENU PANEL: a frosted side column (owner's choice after four
+   rounds of mockups). It comes in from the right under the header and
+   runs to the bottom of the screen, $menuPanelWidth wide (at most 62% of
+   a phone), in the page's own colour at 80% with a blur, so the page shows
+   through softly. Same theme as the page, never the opposite one (a forest
+   panel in light mode / cream in dark mode was turned down as jarring).
+   Turned down along the way: app-like menus (icons per link, tiles,
+   chevrons), full-screen overlays, a dot pattern, a dot under the current
+   page. --menu-top (header bottom, set by dark-mode.js on open, scroll and
+   resize) places it under the header whether the header is sticky
+   (phones) or scrolls away (wider screens). Always display:flex;
+   visibility flips with a delay so links are only tabbable while open. */
+$menuPanelWidth: 300px;
 .site-header.nav-collapsed { z-index: 50; }
 
 .mobile-navigation {
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: absolute;
-  top: calc(100% + 0.6rem);
-  left: 0;
+  position: fixed;
+  top: var(--menu-top, 0px);
   right: 0;
-  margin: 0 auto;
-  max-width: $menuPanelMax;
-  padding: 1.8rem 1rem 1.6rem;
-  background: rgba(31, 53, 47, 0.94);
-  // The page shows through faintly; the blur keeps its text from
-  // competing with the links.
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-radius: 22px;
-  box-shadow: 0 20px 50px rgba(31, 53, 47, 0.3);
-  overflow: hidden;
+  bottom: 0;
+  width: unquote("min(62vw, #{$menuPanelWidth})");
+  padding: 2.4rem 1rem 1.5rem;
+  overflow-y: auto;
+  background: rgba(247, 246, 241, 0.8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-radius: 20px 0 0 0;
+  box-shadow: -10px 0 30px rgba(31, 53, 47, 0.08);
   z-index: 20;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px) scale(0.985);
-  transform-origin: top center;
+  transform: translateX(24px);
   transition: opacity 0.25s ease, transform 0.25s ease,
               visibility 0s linear 0.25s;
 }
@@ -3301,22 +3299,9 @@ $menuPanelMax: 420px;
               visibility 0s linear 0s;
 }
 
-.mobile-navigation::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(154, 184, 170, 0.2) 1.2px, transparent 1.3px);
-  background-size: 22px 22px;
-  -webkit-mask: linear-gradient(200deg, #000, transparent 55%);
-  mask: linear-gradient(200deg, #000, transparent 55%);
-}
-
-.mobile-navigation > * { position: relative; }
-
 .mobile-nav-link {
-  padding: 0.7rem 1.5rem;
-  color: rgba(245, 241, 231, 0.68);
+  padding: 0.75rem 0.5rem;
+  color: #69706b;
   font-family: $bodyFont;
   font-size: 1rem;
   font-weight: 500;
@@ -3327,18 +3312,19 @@ $menuPanelMax: 420px;
 }
 
 .mobile-nav-link:hover,
-.mobile-nav-link:focus-visible { color: #f5f1e7; }
+.mobile-nav-link:focus-visible { color: $bodyColor; }
 
 .mobile-nav-link.is-current {
-  color: #ffffff;
+  color: $linkColor;
   font-weight: 600;
 }
 
 .mobile-nav-rule {
+  flex-shrink: 0;
   width: 28px;
   height: 1px;
-  background: rgba(245, 241, 231, 0.25);
-  margin: 0.9rem 0 0.7rem;
+  background: #d9d9d1;
+  margin: 1rem 0 0.8rem;
 }
 
 .mobile-nav-social {
@@ -3349,19 +3335,26 @@ $menuPanelMax: 420px;
 }
 
 .mobile-nav-social a {
-  font-size: 0.92rem;
-  color: #9ab8aa;
-  text-decoration: none;
-  padding: 0.3rem 0;
+  color: $linkColor;
+  padding: 0.3rem 0.15rem;
+  line-height: 1;
 }
 
-.mobile-nav-social a:hover { color: #f5f1e7; }
+// Font Awesome swaps <i> for <svg>: size both.
+.mobile-nav-social a i,
+.mobile-nav-social a svg {
+  font-size: 1.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.mobile-nav-social a:hover { color: $bodyColor; }
 
 .mobile-nav-scrim {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(31, 53, 47, 0.18);
+  background: rgba(31, 53, 47, 0.1);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0s linear 0.25s;
@@ -3381,21 +3374,20 @@ $menuPanelMax: 420px;
   .mobile-navigation { transform: none; }
 }
 
+// Dark mode: the dark page colour (#202421), never a neutral black or
+// grey, so the panel and tint keep the page's green cast.
 body.dark-mode .mobile-navigation {
-  background: rgba(245, 241, 231, 0.96);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  background: rgba(32, 36, 33, 0.8);
+  box-shadow: -10px 0 30px rgba(10, 14, 12, 0.35);
 }
-body.dark-mode .mobile-navigation::before {
-  background-image: radial-gradient(rgba(54, 91, 82, 0.18) 1.2px, transparent 1.3px);
-}
-body.dark-mode .mobile-nav-link { color: rgba(31, 53, 47, 0.68); }
+body.dark-mode .mobile-nav-link { color: #aeb3ae; }
 body.dark-mode .mobile-nav-link:hover,
-body.dark-mode .mobile-nav-link:focus-visible { color: #1f352f; }
-body.dark-mode .mobile-nav-link.is-current { color: #1f352f; }
-body.dark-mode .mobile-nav-rule { background: rgba(31, 53, 47, 0.2); }
-body.dark-mode .mobile-nav-social a { color: #365b52; }
-body.dark-mode .mobile-nav-social a:hover { color: #1f352f; }
-body.dark-mode .mobile-nav-scrim { background: rgba(0, 0, 0, 0.35); }
+body.dark-mode .mobile-nav-link:focus-visible { color: #e8e9e5; }
+body.dark-mode .mobile-nav-link.is-current { color: #9ab8aa; }
+body.dark-mode .mobile-nav-rule { background: #444943; }
+body.dark-mode .mobile-nav-social a { color: #9ab8aa; }
+body.dark-mode .mobile-nav-social a:hover { color: #e8e9e5; }
+body.dark-mode .mobile-nav-scrim { background: rgba(32, 36, 33, 0.3); }
 
 @media (max-width: 767px) {
 
