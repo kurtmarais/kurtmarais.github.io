@@ -4,6 +4,18 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-09
+
+### Changed
+- Homepage cards (hero, In the Media, demo teaser): drop shadows removed
+  in both themes.
+
+### Fixed
+- Mobile menu on phones: now really attached to the header. The phone
+  rule was placed before the general rule in the stylesheet, so the menu
+  stayed pinned to the screen and could drift against the header (or
+  over its line) when the page bounced at the top or bottom.
+
 ## 2026-12-08
 
 ### Changed

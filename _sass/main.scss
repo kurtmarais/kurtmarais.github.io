@@ -225,9 +225,6 @@ h1.page-title {
   background: darken($linkColor, 12%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
-  box-shadow:
-    0 1.5rem 3rem rgba(32, 36, 33, 0.18),
-    0 0.3rem 0.75rem rgba(32, 36, 33, 0.1);
   padding: 2.5rem 3rem;
 }
 
@@ -573,10 +570,9 @@ $marginDotStep: 22px;
   // (demo-teaser-trace.js) is drawn on top of it at the same width.
   border: $teaserBorder solid $linkColor;
   border-radius: 10px;
-  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  transition: border-color .15s ease, transform .15s ease;
 }
 .demo-teaser:hover {
-  box-shadow: 0 0.5rem 1.25rem rgba(32, 36, 33, 0.07);
   transform: translateY(-1px);
 }
 .demo-teaser-icon {
@@ -844,9 +840,6 @@ body.dark-mode .publication-keyword-badge {
   background: #f5f1e7;
   border: 1px solid #d9cfb8;
   border-radius: 1rem;
-  box-shadow:
-    0 1.5rem 3rem rgba(32, 36, 33, 0.09),
-    0 0.3rem 0.75rem rgba(32, 36, 33, 0.05);
   padding: 1.75rem 2rem 2rem;
 }
 
@@ -2114,9 +2107,6 @@ body.dark-mode .eyebrow {
 body.dark-mode .hero {
   background: #f5f1e7;
   border-color: #d9cfb8;
-  box-shadow:
-    0 1.5rem 3rem rgba(32, 36, 33, 0.09),
-    0 0.3rem 0.75rem rgba(32, 36, 33, 0.05);
 }
 
 body.dark-mode .hero .eyebrow {
@@ -2245,9 +2235,6 @@ body.dark-mode .text-link {
 body.dark-mode .media-strip {
   background: darken($linkColor, 12%);
   border-color: rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 1.5rem 3rem rgba(32, 36, 33, 0.18),
-    0 0.3rem 0.75rem rgba(32, 36, 33, 0.1);
 }
 
 body.dark-mode .media-strip-header h3 {
@@ -3268,24 +3255,6 @@ body.dark-mode .mobile-menu-toggle span {
 $menuPanelWidth: 300px;
 .site-header.nav-collapsed { z-index: 50; }
 
-// Phones: the column hangs from the sticky header itself (absolute, just
-// below its bottom line), so the page can be scrolled while the menu is
-// open and the column moves with the header, even when the page bounces
-// at its top or bottom; it never slides over the header line. It reaches
-// out to the screen's right edge (--menu-right) and down to the bottom of
-// the screen (--menu-header-h = the header's height). Both set by
-// dark-mode.js on open and resize. Wider screens keep the fixed column
-// below.
-@media (max-width: 767px) {
-  .mobile-navigation {
-    position: absolute;
-    top: calc(100% + 1px);
-    right: calc(-1 * var(--menu-right, 0px));
-    bottom: auto;
-    height: calc(100vh - var(--menu-header-h, 0px));
-    height: calc(100dvh - var(--menu-header-h, 0px));
-  }
-}
 
 .mobile-navigation {
   display: flex;
@@ -3316,6 +3285,28 @@ $menuPanelWidth: 300px;
   transform: none;
   transition: opacity 0.25s ease, transform 0.25s ease,
               visibility 0s linear 0s;
+}
+
+// Phones: the column hangs from the sticky header itself (absolute, just
+// below its bottom line), so the page can be scrolled while the menu is
+// open and the column moves with the header, even when the page bounces
+// at its top or bottom; it never slides over the header line. It reaches
+// out to the screen's right edge (--menu-right) and down to the bottom of
+// the screen (--menu-header-h = the header's height). Both set by
+// dark-mode.js on open and resize. Wider screens keep the fixed column
+// above. Must come after the base .mobile-navigation rule: placed before
+// it, the base rule's position: fixed won on phones too, and the column
+// stayed pinned to the screen (it drifted against the header when the
+// page bounced).
+@media (max-width: 767px) {
+  .mobile-navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: calc(-1 * var(--menu-right, 0px));
+    bottom: auto;
+    height: calc(100vh - var(--menu-header-h, 0px));
+    height: calc(100dvh - var(--menu-header-h, 0px));
+  }
 }
 
 // The frosting, on a layer behind the links: the page's colour at 86%

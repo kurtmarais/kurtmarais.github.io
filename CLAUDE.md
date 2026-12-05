@@ -83,6 +83,10 @@ satisfy an unpinned install and give a false read.
   carries that 1rem itself as `padding-top`, so the space above the site
   name never changes when it sticks. Don't put top padding back on the
   wrapper there.
+- Homepage cards (hero, In the Media, demo teaser) have no drop
+  shadows, in either theme (removed at the owner's request: on phones the
+  shadow showed beside the sticky header and made the page colour there
+  look darker). Don't add card shadows back.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
@@ -433,7 +437,9 @@ the owner wants to move the page). On phones (<= 767px) the column is
 `position: absolute` inside the sticky header, `top: calc(100% + 1px)`
 (just under the header line), so the two move together, even through
 the bounce at a page's top or bottom, and the column never covers the
-line. It reaches the screen's right edge with `right: -var(--menu-right)`
+line. That phone rule must come after the base `.mobile-navigation`
+rule in `main.scss`: it once sat before it, the base `position: fixed`
+won, and the column drifted against the header on bounce. It reaches the screen's right edge with `right: -var(--menu-right)`
 and the screen's bottom with `height: 100dvh - var(--menu-header-h)`.
 Wider screens: fixed, `top: var(--menu-top)` (the header's bottom
 edge, re-measured on scroll; it rises to the top once the header has
