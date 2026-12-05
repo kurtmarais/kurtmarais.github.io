@@ -436,8 +436,10 @@ Chosen by the owner after four rounds of mockups: a frosted side column.
 The hamburger opens `#mobile-navigation` as a fixed column from the
 header's bottom edge to the bottom of the screen, on the right,
 `$menuPanelWidth` (300px) wide or 62% of a phone, top inner corner
-rounded, soft shadow on its left. The frosting is on `::before`: the
-page's own colour at 86% with a 2px backdrop blur, the same all the way
+rounded, soft shadow on its left. The frosting is on the column itself
+(not a `::before` layer: when the list scrolls, on a phone on its side, an
+absolute layer only covered the first screenful): the page's own colour
+at 86% with a 2px backdrop blur, the same all the way
 across, so the column keeps its shape and the page's text shows faintly
 through it, links included (owner's choice). A left-to-right fade
 (see-through to opaque) and a solid strip at the right edge were tried
@@ -467,7 +469,9 @@ Links: centred uppercase, muted grey; the current page (`is-current`,
 for the rest) is `$linkColor` (mint in dark mode) and semibold. A rule,
 then icon links for social entries with a `menu_label` in
 `settings.yml` (the label is the tooltip and `aria-label`; size rules
-target both `i` and `svg`). The column fades in and its links slide in 24px from the right
+target both `i` and `svg`). Short screens (`max-height: 500px`) get
+tighter spacing; the list scrolls if it still doesn't fit, and opens at
+the top each time. The column fades in and its links slide in 24px from the right
 (no slide for reduced motion). Never slide the column itself: shifted past
 the right edge while closed, it made every phone page wider than the
 screen (draggable sideways). Closes on the tint, on Escape (focus back

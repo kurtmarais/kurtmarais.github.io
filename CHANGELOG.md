@@ -4,6 +4,14 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-12
+
+### Fixed
+- Mobile menu on a phone held sideways: the lower links and icons no
+  longer sit over the bare page when the list scrolls (the frosting only
+  covered the first screenful), the list opens at the top each time, and
+  short screens get tighter spacing.
+
 ## 2026-12-11
 
 ### Fixed
