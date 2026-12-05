@@ -53,38 +53,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (menuToggle && mobileNavigation) {
 
-    // The panel is fixed to the screen with its top on the header's
-    // bottom edge. While it is open the page cannot scroll (html gets
-    // .menu-locked), so the header never moves under it: no bounce at the
-    // top or bottom of the page on phones, and the column never covers the
-    // header line. The scrollbar's width is added back as padding on wider
-    // screens so the page doesn't shift sideways.
+    // The page stays scrollable while the menu is open. On phones the
+    // column hangs from the sticky header (CSS), so they move together;
+    // these values only size it: --menu-right reaches the screen's right
+    // edge, --menu-header-h sets its height to the bottom of the screen.
+    // On wider screens the column is fixed, with --menu-top on the
+    // header's bottom edge, re-measured on scroll (header scrolls away
+    // there, and the column then rises to the top of the screen).
     var header = document.querySelector(".site-header");
     var root = document.documentElement;
     function placeMenu() {
       if (!header) return;
-      var bottom = Math.max(header.getBoundingClientRect().bottom, 0);
-      mobileNavigation.style.setProperty("--menu-top", bottom + "px");
+      var r = header.getBoundingClientRect();
+      mobileNavigation.style.setProperty("--menu-top", Math.max(r.bottom, 0) + "px");
+      mobileNavigation.style.setProperty("--menu-right", (root.clientWidth - r.right) + "px");
+      mobileNavigation.style.setProperty("--menu-header-h", r.height + "px");
     }
 
     function setMenu(open) {
-      if (open) {
-        var scrollbar = window.innerWidth - root.clientWidth;
-        if (scrollbar > 0) document.body.style.paddingRight = scrollbar + "px";
-        root.classList.add("menu-locked");
-        placeMenu();
-      } else {
-        root.classList.remove("menu-locked");
-        document.body.style.paddingRight = "";
-      }
+      if (open) placeMenu();
       mobileNavigation.classList.toggle("open", open);
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
     window.siteSetMenu = setMenu;
 
-    window.addEventListener("resize", function () {
-      if (mobileNavigation.classList.contains("open")) placeMenu();
-    }, { passive: true });
+    ["scroll", "resize"].forEach(function (type) {
+      window.addEventListener(type, function () {
+        if (mobileNavigation.classList.contains("open")) placeMenu();
+      }, { passive: true });
+    });
 
     menuToggle.addEventListener("click", function () {
       setMenu(!mobileNavigation.classList.contains("open"));

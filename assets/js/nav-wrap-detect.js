@@ -53,7 +53,7 @@
       // nav. If the hamburger dropdown was left open from before, close
       // it too — otherwise it stays stuck open, positioned under a
       // hamburger button that no longer exists on screen.
-      // siteSetMenu (dark-mode.js) also releases the scroll lock.
+      // Close through siteSetMenu (dark-mode.js) when it is there.
       if (window.siteSetMenu) {
         window.siteSetMenu(false);
       } else {
