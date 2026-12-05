@@ -3455,6 +3455,43 @@ body.dark-mode .mobile-nav-scrim { background: rgba(32, 36, 33, 0.3); }
     background: #202421;
   }
 
+  // The header's background runs to both edges of the screen (the page
+  // wrapper's 1rem side padding), while its contents and its bottom line
+  // stay where they are. Without this the page scrolled past in the side
+  // strips, e.g. the hero card's shadow, which made the page colour beside
+  // the header look darker. ::before is the full-width block; ::after
+  // redraws the line (inset as before) on top of it.
+  .site-header {
+    border-bottom-color: transparent !important;
+  }
+
+  .site-header::before,
+  .site-header::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .site-header::before {
+    top: 0;
+    bottom: -1px;
+    left: -1rem;
+    right: -1rem;
+    background: $backgroundColor;
+  }
+
+  .site-header::after {
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: #d9d9d1;
+  }
+
+  body.dark-mode .site-header::before { background: #202421; }
+  body.dark-mode .site-header::after { background: #444943; }
+
   .mobile-controls {
     display: flex;
     align-items: center;
