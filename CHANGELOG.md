@@ -7,6 +7,9 @@ is the baseline. Add new entries at the top.
 ## 2026-12-05
 
 ### Changed
+- Light/dark toggle: colours now fade across over 0.2s (the toggle's own speed) instead of
+  switching in one frame (`.theme-fade`, only on a toggle, never on page
+  load; off for reduced motion).
 - Homepage In the Media: phone thumbnails taller, 5:2 instead of 3:1
   (about 131px instead of 109px high at 390px wide). Wider screens
   unchanged (the thumbnail already fills the card's height).
