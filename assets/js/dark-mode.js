@@ -13,35 +13,36 @@ document.addEventListener("DOMContentLoaded", function () {
     toggle.checked = document.body.classList.contains("dark-mode");
   });
 
-  var fadeTimer;
-  toggles.forEach(function (toggle) {
-
-    toggle.addEventListener("change", function () {
-
-      // Fade the colours across (THEME FADE in main.scss) instead of
-      // switching in one frame; 250ms covers the 0.2s transition (the
-      // same speed as the toggle knob).
-      var root = document.documentElement;
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        root.classList.add("theme-fade");
-        clearTimeout(fadeTimer);
-        fadeTimer = setTimeout(function () { root.classList.remove("theme-fade"); }, 250);
-      }
-
-      if (toggle.checked) {
-        window.siteSetTheme(true);
-        try { localStorage.setItem("darkMode", "enabled"); } catch (e) {}
-      } else {
-        window.siteSetTheme(false);
-        try { localStorage.setItem("darkMode", "disabled"); } catch (e) {}
-      }
-
-      toggles.forEach(function (otherToggle) {
-        otherToggle.checked = toggle.checked;
-      });
-
+  /* Crossfade the page between themes (THEME FADE in main.scss) where
+     the browser supports View Transitions and motion is welcome; otherwise
+     switch at once. The knob of the toggle that was used is named for the
+     transition so it slides on top of the fade. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function applyTheme(on, toggle) {
+    function flip() {
+      window.siteSetTheme(on);
+      toggles.forEach(function (other) { other.checked = on; });
+    }
+    if (!document.startViewTransition || reduceMotion.matches) { flip(); return; }
+    var root = document.documentElement;
+    var knob = toggle.parentNode.querySelector(".theme-knob");
+    if (knob) knob.style.viewTransitionName = "theme-knob";
+    var transition = document.startViewTransition(function () {
+      root.classList.add("theme-switching");
+      flip();
     });
+    transition.finished.finally(function () {
+      root.classList.remove("theme-switching");
+      if (knob) knob.style.viewTransitionName = "";
+    });
+  }
 
+  toggles.forEach(function (toggle) {
+    toggle.addEventListener("change", function () {
+      var on = toggle.checked;
+      applyTheme(on, toggle);
+      try { localStorage.setItem("darkMode", on ? "enabled" : "disabled"); } catch (e) {}
+    });
   });
 
 

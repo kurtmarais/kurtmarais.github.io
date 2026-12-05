@@ -66,13 +66,16 @@ satisfy an unpinned install and give a false read.
   together. `dark-mode.js` syncs the toggles and saves the choice. Always
   switch the theme through `siteSetTheme`, never by toggling the class
   alone.
-- Theme fade: on a toggle, `dark-mode.js` adds `.theme-fade` to `<html>`
-  for 250ms, and THEME FADE in `main.scss` (`$themeFade`, 0.2s, the
-  toggle knob's speed, at the owner's request) eases
-  colours, borders, fills and shadows (`!important`; transform kept at
-  0.6s for the carousels, the toggle knob keeps its 0.2s). Never on page
-  load (the saved theme must apply instantly) and skipped for
-  reduced motion.
+- Theme fade: on a toggle, `dark-mode.js` runs `siteSetTheme` inside
+  `document.startViewTransition`, so the whole page crossfades in 0.2s
+  (`$themeFade`, the knob's speed; THEME FADE in `main.scss`). The used
+  toggle's knob (`.theme-knob`, a real span, since a `::before` can't carry
+  a `view-transition-name`) is named `theme-knob` for the run so it slides
+  over the fade; `html.theme-switching` turns off the knob and track
+  transitions so the "after" snapshot is at rest. Transitioning every
+  element's colour (`.theme-fade`) was tried first and dropped: text lagged
+  behind the backgrounds on long pages. Never on page load; browsers
+  without View Transitions and reduced motion switch instantly.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).

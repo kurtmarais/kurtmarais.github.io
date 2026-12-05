@@ -1318,8 +1318,7 @@ body.dark-mode .poster-embed {
   transition: 0.2s;
 }
 
-.theme-slider::before {
-  content: "";
+.theme-knob {
   position: absolute;
   width: 14px;
   height: 14px;
@@ -1334,7 +1333,7 @@ body.dark-mode .poster-embed {
   background-color: $linkColor;
 }
 
-.theme-switch input:checked + .theme-slider::before {
+.theme-switch input:checked + .theme-slider .theme-knob {
   transform: translateX(16px);
 }
 
@@ -2034,26 +2033,25 @@ body.ecm-noscroll { overflow: hidden; }
 .ecm-swatch-upcoming { background: $linkColor; box-shadow: 0 0 0 2px #fff, 0 0 0 3px $linkColor; }
 
 
-/* THEME FADE: while the visitor flips the light/dark toggle, dark-mode.js
-   puts .theme-fade on <html> for $themeFade, so colours ease across instead
-   of switching in one frame. Only on a toggle (never on page load) and not
-   for reduced motion. !important so it also covers elements with their own
-   transitions; transform keeps the carousels' own 0.6s slide. */
+/* THEME FADE: flipping the light/dark toggle crossfades the whole page
+   with a View Transition (dark-mode.js): the browser snapshots the page
+   before and after and fades one into the other, so text, headings and
+   backgrounds all change together. (Transitioning every element's colour
+   was tried first: on long pages the text lagged behind the rest.) The
+   toggle knob gets its own view-transition-name while this runs, so it
+   slides rather than fading. $themeFade = the knob's speed. Browsers
+   without View Transitions, and reduced motion, switch instantly. */
 $themeFade: 0.2s;
-html.theme-fade,
-html.theme-fade *,
-html.theme-fade *::before,
-html.theme-fade *::after {
-  transition: background-color $themeFade ease, color $themeFade ease,
-    border-color $themeFade ease, outline-color $themeFade ease,
-    fill $themeFade ease, stroke $themeFade ease,
-    box-shadow $themeFade ease, text-decoration-color $themeFade ease,
-    transform 0.6s ease !important;
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(theme-knob) {
+  animation-duration: $themeFade;
+  animation-timing-function: ease;
 }
-// The toggle's own knob keeps its quick 0.2s slide.
-html.theme-fade .theme-slider,
-html.theme-fade .theme-slider::before {
-  transition: all $themeFade ease, transform 0.2s !important;
+// The "after" snapshot must show the toggle already at rest.
+html.theme-switching .theme-slider,
+html.theme-switching .theme-knob {
+  transition: none;
 }
 
 /* DARK MODE */
