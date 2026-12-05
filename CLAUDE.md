@@ -85,17 +85,11 @@ satisfy an unpinned install and give a false read.
   element's colour (`.theme-fade`) was tried first and dropped: text lagged
   behind the backgrounds on long pages. Never on page load; browsers
   without View Transitions and reduced motion switch instantly. With the
-  mobile menu open the fade still runs and the menu stays open (owner's
-  choice; switching instantly or closing the menu were rejected), but the
-  crossfade's snapshots leave out the menu's backdrop blur, so
-  `html.menu-veil` makes the menu 98% opaque at the start of the fade (on
-  at once, before the first snapshot). Halfway through (`VEIL_LIFT_MS`,
-  100ms after the transition is ready) the class comes off and the menu
-  jumps straight to the new theme's level (86% light / 94% dark; owner's
-  choice, no easing), so its translucency is final by the time the fade
-  ends. This shows during the fade because the "after" side of a View
-  Transition is live. Easing back after the fade was tried and read as a
-  delay.
+  mobile menu open the fade still runs and the menu stays open. The menu's
+  blur doesn't show during the fade (the snapshots leave it out); the
+  owner accepted that rather than extra steps: a veil that made the menu
+  98% opaque for the fade, easing or jumping back afterwards, was built
+  and then removed at their request.
 - Phone header (<= 767px): sticky at the top, and the same size at the
   top of the page and while scrolling (as on shandrepillay.co.za, the
   owner's reference). The page wrapper (`.page-shell`, the `.col-lg-10
@@ -456,12 +450,11 @@ header's bottom edge to the bottom of the screen, on the right,
 rounded, soft shadow on its left. The frosting is on the column itself
 (not a `::before` layer: when the list scrolls, on a phone on its side, an
 absolute layer only covered the first screenful): the page's own colour
-at 86% with a 2px backdrop blur, the same all the way
-across, so the column keeps its shape and the page's text shows faintly
-through it, links included (owner's choice). A left-to-right fade
-(see-through to opaque) and a solid strip at the right edge were tried
-and turned down. Dark mode is less see-through, at 94% (owner's
-request). Dark mode uses the dark page colour `#202421`; never
+at 90% in both themes (owner's choice; 86% light / 94% dark before)
+with a 2px backdrop blur, the same all the way across, so the column
+keeps its shape and the page's text shows faintly through it, links
+included. A left-to-right fade (see-through to opaque) and a solid strip
+at the right edge were tried and turned down. Dark mode uses the dark page colour `#202421`; never
 black or neutral grey, and never the opposite theme's colour (a forest
 panel in light mode / cream in dark mode was turned down as jarring). The page
 stays visible beside it under `.mobile-nav-scrim` (a light tint in the

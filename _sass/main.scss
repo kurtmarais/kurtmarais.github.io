@@ -3255,7 +3255,7 @@ body.dark-mode .mobile-menu-toggle span {
 /* MOBILE MENU PANEL: a frosted side column (owner's choice after several
    rounds of mockups). It comes in from the right under the header and
    runs to the bottom of the screen, $menuPanelWidth wide (at most 62% of
-   a phone), in the page's own colour at 86% with a light blur, evenly
+   a phone), in the page's own colour at 90% with a light blur, evenly
    across, so the page's text shows faintly through it. Same theme as the
    page, never the opposite one (a forest panel in light mode / cream in
    dark mode was turned down as jarring). Turned down along the way:
@@ -3337,13 +3337,13 @@ $menuPanelWidth: 300px;
   }
 }
 
-// The frosting: the page's colour at 86% with a very light blur, the same
+// The frosting: the page's colour at 90% (both themes) with a very light blur, the same
 // all the way across (no fade). On the column itself, not a ::before
 // layer: the column scrolls when the links don't fit (a phone on its
 // side), and an absolutely placed layer only covered the first screenful,
 // so the lower links and icons sat over the bare page.
 .mobile-navigation {
-  background-color: rgba(247, 246, 241, 0.86);
+  background-color: rgba(247, 246, 241, 0.9);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
@@ -3428,19 +3428,7 @@ $menuPanelWidth: 300px;
 // Dark mode: the dark page colour (#202421), never a neutral black or
 // grey, so the panel and tint keep the page's green cast.
 body.dark-mode .mobile-navigation { box-shadow: -8px 0 24px rgba(10, 14, 12, 0.35); }
-// Less see-through in dark mode (owner's request): light text behind a
-// dark panel shows more than dark text behind a light one.
-body.dark-mode .mobile-navigation { background-color: rgba(32, 36, 33, 0.94); }
-// During a theme crossfade with the menu open (html.menu-veil, set by
-// dark-mode.js): nearly opaque for the first half of the fade, because the
-// crossfade's snapshots leave out the backdrop blur; then straight to the
-// theme's own level (no easing).
-html.menu-veil .mobile-navigation {
-  background-color: rgba(247, 246, 241, 0.98);
-}
-html.menu-veil body.dark-mode .mobile-navigation {
-  background-color: rgba(32, 36, 33, 0.98);
-}
+body.dark-mode .mobile-navigation { background-color: rgba(32, 36, 33, 0.9); }
 body.dark-mode .mobile-nav-link { color: #aeb3ae; }
 body.dark-mode .mobile-nav-link:hover,
 body.dark-mode .mobile-nav-link:focus-visible { color: #e8e9e5; }
