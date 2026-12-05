@@ -66,6 +66,15 @@ satisfy an unpinned install and give a false read.
   together. `dark-mode.js` syncs the toggles and saves the choice. Always
   switch the theme through `siteSetTheme`, never by toggling the class
   alone.
+- iPhone Safari toolbars (back, forward, share, tabs): Safari colours
+  them from the page but didn't re-read the colour after a theme switch
+  (only once something else changed, e.g. opening the menu). Three
+  measures: `siteSetTheme` also sets `<html>`'s background colour inline
+  and replaces the `theme-color` meta tag with a fresh one (instead of
+  editing it); after every switch (when the fade finishes, or at once
+  without it) `refreshToolbars()` in `dark-mode.js` shows an all but
+  invisible full-screen fixed layer in the new page colour for 300ms,
+  which makes Safari take the colour again.
 - Theme fade: on a toggle, `dark-mode.js` runs `siteSetTheme` inside
   `document.startViewTransition`, so the whole page crossfades in 0.2s
   (`$themeFade`, the knob's speed; THEME FADE in `main.scss`). The used
