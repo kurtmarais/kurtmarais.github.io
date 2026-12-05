@@ -415,13 +415,22 @@ page's own colour at 86% with a 2px backdrop blur, the same all the way
 across, so the column keeps its shape and the page's text shows faintly
 through it, links included (owner's choice). A left-to-right fade
 (see-through to opaque) and a solid strip at the right edge were tried
-and turned down. Dark mode uses the dark page colour `#202421`; never
+and turned down. Dark mode is less see-through, at 94% (owner's
+request). Dark mode uses the dark page colour `#202421`; never
 black or neutral grey, and never the opposite theme's colour (a forest
 panel in light mode / cream in dark mode was turned down as jarring). The page
 stays visible beside it under `.mobile-nav-scrim` (a light tint in the
-page's hue; the header row sits above it). `--menu-top` is set by
-`dark-mode.js` on open, scroll and resize, so the column sits under the
-header whether it is sticky (phones) or scrolls away (wider screens).
+page's hue; the header row sits above it). `--menu-top` (the
+header's bottom edge) is set by `dark-mode.js` on open and resize. While
+the menu is open the page is scroll-locked (`html.menu-locked`, overflow
+hidden and no overscroll; the scrollbar width goes back on as body
+padding), so the header can't scroll or bounce under the column on
+phones and the column never covers the header line. Lock `<html>` only:
+also locking `body` made it its own scroll box, which unstuck the phone
+header and reset the scroll position. The column itself has
+`overscroll-behavior: contain`. `window.siteSetMenu(open)` is the one
+way to open or close it (`nav-wrap-detect.js` uses it too, so the lock
+is always released).
 Links: centred uppercase, muted grey; the current page (`is-current`,
 `aria-current`, set in `header.html`: exact match for Home, URL prefix
 for the rest) is `$linkColor` (mint in dark mode) and semibold. A rule,

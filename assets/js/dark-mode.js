@@ -53,10 +53,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (menuToggle && mobileNavigation) {
 
-    // The panel is fixed to the screen; keep its top at the header's
-    // bottom edge (the header is sticky on phones but scrolls away on
-    // wider screens).
+    // The panel is fixed to the screen with its top on the header's
+    // bottom edge. While it is open the page cannot scroll (html gets
+    // .menu-locked), so the header never moves under it: no bounce at the
+    // top or bottom of the page on phones, and the column never covers the
+    // header line. The scrollbar's width is added back as padding on wider
+    // screens so the page doesn't shift sideways.
     var header = document.querySelector(".site-header");
+    var root = document.documentElement;
     function placeMenu() {
       if (!header) return;
       var bottom = Math.max(header.getBoundingClientRect().bottom, 0);
@@ -64,16 +68,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function setMenu(open) {
-      if (open) placeMenu();
+      if (open) {
+        var scrollbar = window.innerWidth - root.clientWidth;
+        if (scrollbar > 0) document.body.style.paddingRight = scrollbar + "px";
+        root.classList.add("menu-locked");
+        placeMenu();
+      } else {
+        root.classList.remove("menu-locked");
+        document.body.style.paddingRight = "";
+      }
       mobileNavigation.classList.toggle("open", open);
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
+    window.siteSetMenu = setMenu;
 
-    ["scroll", "resize"].forEach(function (type) {
-      window.addEventListener(type, function () {
-        if (mobileNavigation.classList.contains("open")) placeMenu();
-      }, { passive: true });
-    });
+    window.addEventListener("resize", function () {
+      if (mobileNavigation.classList.contains("open")) placeMenu();
+    }, { passive: true });
 
     menuToggle.addEventListener("click", function () {
       setMenu(!mobileNavigation.classList.contains("open"));

@@ -53,10 +53,15 @@
       // nav. If the hamburger dropdown was left open from before, close
       // it too — otherwise it stays stuck open, positioned under a
       // hamburger button that no longer exists on screen.
-      var mobileNav = document.querySelector(".mobile-navigation");
-      var toggle = document.querySelector(".mobile-menu-toggle");
-      if (mobileNav) mobileNav.classList.remove("open");
-      if (toggle) toggle.setAttribute("aria-expanded", "false");
+      // siteSetMenu (dark-mode.js) also releases the scroll lock.
+      if (window.siteSetMenu) {
+        window.siteSetMenu(false);
+      } else {
+        var mobileNav = document.querySelector(".mobile-navigation");
+        var toggle = document.querySelector(".mobile-menu-toggle");
+        if (mobileNav) mobileNav.classList.remove("open");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      }
     }
   }
 
