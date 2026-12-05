@@ -76,6 +76,13 @@ satisfy an unpinned install and give a false read.
   element's colour (`.theme-fade`) was tried first and dropped: text lagged
   behind the backgrounds on long pages. Never on page load; browsers
   without View Transitions and reduced motion switch instantly.
+- Phone header (<= 767px): sticky at the top, and the same size at the
+  top of the page and while scrolling (as on shandrepillay.co.za, the
+  owner's reference). The page wrapper (`.page-shell`, the `.col-lg-10
+  p-3` div in `default.html`) has no top padding on phones; the header
+  carries that 1rem itself as `padding-top`, so the space above the site
+  name never changes when it sticks. Don't put top padding back on the
+  wrapper there.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
