@@ -3288,15 +3288,13 @@ $menuPanelWidth: 300px;
   overflow-x: hidden;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, background-color 0.25s ease,
-              visibility 0s linear 0.25s;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .mobile-navigation.open {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.25s ease, background-color 0.25s ease,
-              visibility 0s linear 0s;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
 }
 
 // Short screens (a phone on its side): tighter spacing so the links and
@@ -3434,11 +3432,11 @@ body.dark-mode .mobile-navigation { box-shadow: -8px 0 24px rgba(10, 14, 12, 0.3
 // dark panel shows more than dark text behind a light one.
 body.dark-mode .mobile-navigation { background-color: rgba(32, 36, 33, 0.94); }
 // During a theme crossfade with the menu open (html.menu-veil, set by
-// dark-mode.js): nearly opaque, because the crossfade's snapshots leave
-// out the backdrop blur. On at once (no transition), eased back after.
+// dark-mode.js): nearly opaque for the first half of the fade, because the
+// crossfade's snapshots leave out the backdrop blur; then straight to the
+// theme's own level (no easing).
 html.menu-veil .mobile-navigation {
   background-color: rgba(247, 246, 241, 0.98);
-  transition: none;
 }
 html.menu-veil body.dark-mode .mobile-navigation {
   background-color: rgba(32, 36, 33, 0.98);

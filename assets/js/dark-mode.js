@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
      switch at once. The knob of the toggle that was used is named for the
      transition so it slides on top of the fade. */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var VEIL_LIFT_MS = 100; // half of $themeFade (0.2s) in main.scss
 
   /* iPhone Safari colours its toolbars (back, forward, share, tabs) from the
      page, but doesn't look again after a theme switch until something on
@@ -48,9 +49,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (knob) knob.style.viewTransitionName = "theme-knob";
     // With the mobile menu open, the crossfade's snapshots leave out the
     // menu's backdrop blur, so the page's text would show clearly through
-    // it. html.menu-veil makes the menu nearly opaque for the length of the
-    // fade (on at once, before the first snapshot) and eases it back to its
-    // usual frosting afterwards (MOBILE MENU PANEL in main.scss).
+    // it. html.menu-veil makes the menu nearly opaque at the start of the
+    // fade (on at once, before the first snapshot); halfway through
+    // (VEIL_LIFT_MS, half of the 0.2s fade) it drops straight to the new
+    // theme's level, 86% light / 94% dark (owner's choice), so the menu
+    // has its final translucency by the time the fade ends. The "after"
+    // side of the fade is live, so the change shows during it.
     var menu = document.querySelector(".mobile-navigation");
     var veil = menu && menu.classList.contains("open");
     if (veil) root.classList.add("menu-veil");
@@ -58,6 +62,11 @@ document.addEventListener("DOMContentLoaded", function () {
       root.classList.add("theme-switching");
       flip();
     });
+    if (veil) {
+      transition.ready.then(function () {
+        setTimeout(function () { root.classList.remove("menu-veil"); }, VEIL_LIFT_MS);
+      }).catch(function () {});
+    }
     transition.finished.finally(function () {
       root.classList.remove("theme-switching", "menu-veil");
       if (knob) knob.style.viewTransitionName = "";

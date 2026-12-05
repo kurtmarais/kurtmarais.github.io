@@ -88,9 +88,14 @@ satisfy an unpinned install and give a false read.
   mobile menu open the fade still runs and the menu stays open (owner's
   choice; switching instantly or closing the menu were rejected), but the
   crossfade's snapshots leave out the menu's backdrop blur, so
-  `html.menu-veil` makes the menu 98% opaque for the fade (on at once,
-  before the first snapshot) and its frosting eases back (0.25s) when the
-  fade ends.
+  `html.menu-veil` makes the menu 98% opaque at the start of the fade (on
+  at once, before the first snapshot). Halfway through (`VEIL_LIFT_MS`,
+  100ms after the transition is ready) the class comes off and the menu
+  jumps straight to the new theme's level (86% light / 94% dark; owner's
+  choice, no easing), so its translucency is final by the time the fade
+  ends. This shows during the fade because the "after" side of a View
+  Transition is live. Easing back after the fade was tried and read as a
+  delay.
 - Phone header (<= 767px): sticky at the top, and the same size at the
   top of the page and while scrolling (as on shandrepillay.co.za, the
   owner's reference). The page wrapper (`.page-shell`, the `.col-lg-10
