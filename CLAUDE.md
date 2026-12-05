@@ -75,7 +75,10 @@ satisfy an unpinned install and give a false read.
   transitions so the "after" snapshot is at rest. Transitioning every
   element's colour (`.theme-fade`) was tried first and dropped: text lagged
   behind the backgrounds on long pages. Never on page load; browsers
-  without View Transitions and reduced motion switch instantly.
+  without View Transitions and reduced motion switch instantly. So does
+  a switch while the mobile menu is open: snapshots leave out the menu's
+  backdrop blur, so the page's text showed clearly through it until the
+  fade ended.
 - Phone header (<= 767px): sticky at the top, and the same size at the
   top of the page and while scrolling (as on shandrepillay.co.za, the
   owner's reference). The page wrapper (`.page-shell`, the `.col-lg-10

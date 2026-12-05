@@ -4,6 +4,14 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-10
+
+### Fixed
+- Switching light/dark mode with the mobile menu open: the switch is now
+  instant there, so the menu keeps its blur. The crossfade left the blur
+  out until it finished, and the page's text showed clearly through the
+  menu meanwhile.
+
 ## 2026-12-09
 
 ### Changed

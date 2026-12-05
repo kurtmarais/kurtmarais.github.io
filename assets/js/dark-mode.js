@@ -23,7 +23,13 @@ document.addEventListener("DOMContentLoaded", function () {
       window.siteSetTheme(on);
       toggles.forEach(function (other) { other.checked = on; });
     }
-    if (!document.startViewTransition || reduceMotion.matches) { flip(); return; }
+    // Also instant while the mobile menu is open: the crossfade works on
+    // snapshots of the page, and a snapshot leaves out the menu's backdrop
+    // blur, so the page's text showed clearly through the menu until the
+    // fade ended and the blur came back.
+    var menu = document.querySelector(".mobile-navigation");
+    var menuOpen = menu && menu.classList.contains("open");
+    if (!document.startViewTransition || reduceMotion.matches || menuOpen) { flip(); return; }
     var root = document.documentElement;
     var knob = toggle.parentNode.querySelector(".theme-knob");
     if (knob) knob.style.viewTransitionName = "theme-knob";
