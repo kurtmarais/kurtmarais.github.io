@@ -467,8 +467,10 @@ Links: centred uppercase, muted grey; the current page (`is-current`,
 for the rest) is `$linkColor` (mint in dark mode) and semibold. A rule,
 then icon links for social entries with a `menu_label` in
 `settings.yml` (the label is the tooltip and `aria-label`; size rules
-target both `i` and `svg`). Slides in 24px from the right with a fade
-(no slide for reduced motion). Closes on the tint, on Escape (focus back
+target both `i` and `svg`). The column fades in and its links slide in 24px from the right
+(no slide for reduced motion). Never slide the column itself: shifted past
+the right edge while closed, it made every phone page wider than the
+screen (draggable sideways). Closes on the tint, on Escape (focus back
 to the button) and after a link is followed; `nav-wrap-detect.js` still
 closes it when the desktop nav returns. Turned down along the way (don't
 re-propose): app-like menus (an icon per link, tiles, chevrons, bottom
