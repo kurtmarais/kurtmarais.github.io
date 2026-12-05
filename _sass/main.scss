@@ -2039,7 +2039,7 @@ body.ecm-noscroll { overflow: hidden; }
    of switching in one frame. Only on a toggle (never on page load) and not
    for reduced motion. !important so it also covers elements with their own
    transitions; transform keeps the carousels' own 0.6s slide. */
-$themeFade: 0.4s;
+$themeFade: 0.2s;
 html.theme-fade,
 html.theme-fade *,
 html.theme-fade *::before,

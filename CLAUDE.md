@@ -67,7 +67,8 @@ satisfy an unpinned install and give a false read.
   switch the theme through `siteSetTheme`, never by toggling the class
   alone.
 - Theme fade: on a toggle, `dark-mode.js` adds `.theme-fade` to `<html>`
-  for 450ms, and THEME FADE in `main.scss` (`$themeFade`, 0.4s) eases
+  for 250ms, and THEME FADE in `main.scss` (`$themeFade`, 0.2s, the
+  toggle knob's speed, at the owner's request) eases
   colours, borders, fills and shadows (`!important`; transform kept at
   0.6s for the carousels, the toggle knob keeps its 0.2s). Never on page
   load (the saved theme must apply instantly) and skipped for
