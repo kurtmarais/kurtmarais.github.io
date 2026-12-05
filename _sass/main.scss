@@ -3252,20 +3252,20 @@ body.dark-mode .mobile-menu-toggle span {
   background: $bodyColor;
 }
 
-/* MOBILE MENU PANEL: a frosted side column (owner's choice after four
+/* MOBILE MENU PANEL: a frosted side column (owner's choice after several
    rounds of mockups). It comes in from the right under the header and
    runs to the bottom of the screen, $menuPanelWidth wide (at most 62% of
-   a phone), in the page's own colour: see-through with little blur at its
-   left edge, opaque from $menuFade across, where the links start. Same theme as the page, never the opposite one (a forest
-   panel in light mode / cream in dark mode was turned down as jarring).
-   Turned down along the way: app-like menus (icons per link, tiles,
-   chevrons), full-screen overlays, a dot pattern, a dot under the current
-   page. --menu-top (header bottom, set by dark-mode.js on open, scroll and
+   a phone), in the page's own colour at 86% with a light blur, evenly
+   across, so the page's text shows faintly through it. Same theme as the
+   page, never the opposite one (a forest panel in light mode / cream in
+   dark mode was turned down as jarring). Turned down along the way:
+   app-like menus (icons per link, tiles, chevrons), full-screen overlays,
+   a dot pattern, a dot under the current page, a see-through-to-opaque
+   fade. --menu-top (header bottom, set by dark-mode.js on open, scroll and
    resize) places it under the header whether the header is sticky
    (phones) or scrolls away (wider screens). Always display:flex;
    visibility flips with a delay so links are only tabbable while open. */
-$menuPanelWidth: 400px;
-$menuFade: 42%; // see-through band at the left of the column
+$menuPanelWidth: 300px;
 .site-header.nav-collapsed { z-index: 50; }
 
 .mobile-navigation {
@@ -3277,13 +3277,11 @@ $menuFade: 42%; // see-through band at the left of the column
   right: 0;
   bottom: 0;
   box-sizing: border-box;
-  width: unquote("min(84vw, #{$menuPanelWidth})");
-  // Links sit right of the see-through band, so page text never runs
-  // behind them. (A % padding would be of the screen width, not the
-  // column's, hence the calc.)
-  padding: 2.4rem 1rem 1.5rem unquote("calc(min(84vw, #{$menuPanelWidth}) * #{$menuFade / 100%})");
+  width: unquote("min(62vw, #{$menuPanelWidth})");
+  padding: 2.4rem 1rem 1.5rem;
   overflow-y: auto;
   border-radius: 20px 0 0 0;
+  box-shadow: -8px 0 24px rgba(31, 53, 47, 0.1);
   z-index: 20;
   opacity: 0;
   visibility: hidden;
@@ -3300,9 +3298,8 @@ $menuFade: 42%; // see-through band at the left of the column
               visibility 0s linear 0s;
 }
 
-// The frosting: see-through at the left edge, so the page's text still
-// shows, and fully opaque from $menuFade across (where the links begin). The colour ramps up and the
-// blur is masked in along the same line.
+// The frosting, on a layer behind the links: the page's colour at 86%
+// with a very light blur, the same all the way across (no fade).
 .mobile-navigation::before {
   content: "";
   position: absolute;
@@ -3310,11 +3307,9 @@ $menuFade: 42%; // see-through band at the left of the column
   z-index: -1;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(247, 246, 241, 0.3) 0%, rgba(247, 246, 241, 1) $menuFade);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15), #000 $menuFade);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15), #000 $menuFade);
+  background: rgba(247, 246, 241, 0.86);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 
 .mobile-navigation > * { position: relative; }
@@ -3396,9 +3391,8 @@ $menuFade: 42%; // see-through band at the left of the column
 
 // Dark mode: the dark page colour (#202421), never a neutral black or
 // grey, so the panel and tint keep the page's green cast.
-body.dark-mode .mobile-navigation::before {
-  background: linear-gradient(90deg, rgba(32, 36, 33, 0.3) 0%, rgba(32, 36, 33, 1) $menuFade);
-}
+body.dark-mode .mobile-navigation { box-shadow: -8px 0 24px rgba(10, 14, 12, 0.35); }
+body.dark-mode .mobile-navigation::before { background: rgba(32, 36, 33, 0.86); }
 body.dark-mode .mobile-nav-link { color: #aeb3ae; }
 body.dark-mode .mobile-nav-link:hover,
 body.dark-mode .mobile-nav-link:focus-visible { color: #e8e9e5; }
