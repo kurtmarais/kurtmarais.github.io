@@ -409,11 +409,16 @@ for 400ms after a swipe, so a swipe starting on a link doesn't open it.
 Chosen by the owner after four rounds of mockups: a frosted side column.
 The hamburger opens `#mobile-navigation` as a fixed column from the
 header's bottom edge to the bottom of the screen, on the right,
-`$menuPanelWidth` (300px) wide or 62% of a phone, top inner corner
-rounded. Background is the page's own colour at 80% with a 14px backdrop
-blur (dark mode: `rgba(32,36,33,.8)`, the dark page colour; never black
-or neutral grey, and never the opposite theme's colour: a forest panel in
-light mode / cream in dark mode was turned down as jarring). The page
+`$menuPanelWidth` (400px) wide or 84% of a phone, top inner corner
+rounded. The frosting is on `::before`: the page's own colour from 30% at
+the left edge to opaque at `$menuFade` (42%), with a 14px backdrop blur
+masked in along the same ramp, so the page's text still shows at the
+left (the owner asked for it more see-through there). The links are
+padded to start at `$menuFade` (a calc on the column width, since a %
+padding is of the screen width), so page text never runs behind them.
+Dark mode uses the dark page colour `#202421`; never black or neutral
+grey, and never the opposite theme's colour (a forest panel in light
+mode / cream in dark mode was turned down as jarring). The page
 stays visible beside it under `.mobile-nav-scrim` (a light tint in the
 page's hue; the header row sits above it). `--menu-top` is set by
 `dark-mode.js` on open, scroll and resize, so the column sits under the

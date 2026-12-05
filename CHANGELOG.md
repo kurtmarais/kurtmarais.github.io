@@ -8,8 +8,8 @@ is the baseline. Add new entries at the top.
 
 ### Changed
 - Mobile menu (hamburger) is now a frosted side column from the right,
-  under the header: the page's own colour at 80% with a blur (light and
-  dark), centred uppercase links, the current page in green (mint in dark
+  under the header, in the page's own colour (light and dark): see-through
+  at its left edge so the page's text shows, opaque from about halfway, centred uppercase links, the current page in green (mint in dark
   mode), and LinkedIn / ORCID / Google Scholar / ResearchGate icons at
   the foot. Closes on the tinted page, on Escape and after a link is
   followed.
