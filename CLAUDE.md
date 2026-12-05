@@ -382,6 +382,10 @@ capped: it runs to the card's right padding (equal to the left).
 
 ## In the Media carousel (`media-carousel.js`, homepage)
 
+Thumbnail: 25% of the card width from 768px, stretched to the card's
+height (16:9 is only the minimum); below 768px a full-width band at 5:2
+(was 3:1; the owner wanted it a little taller).
+
 Touch swipe on `.media-carousel`: fingers/pens only (`pointerType !==
 "mouse"`), all widths. A swipe counts at 40px horizontal movement that is
 larger than the vertical movement; left = next, right = previous, and it
