@@ -44,6 +44,19 @@ body {
 
 
 body { background:$backgroundColor; color:$bodyColor; font-family:$bodyFont; line-height:1.65; }
+
+/* Near-justified body text (owner's choice): still left-aligned, but long
+   words may hyphenate and the browser balances line lengths across each
+   paragraph, so the right edge is even without stretching word spacing.
+   Prose paragraphs only: entries, bylines, labels and map card lines are
+   names and places that shouldn't hyphenate. Abstracts stay fully
+   justified (their own rules set text-align: justify). Needs the page's
+   lang (en, from _config.yml) for hyphenation. */
+main p:not(.cv-entry):not(.eyebrow):not(.publication-byline):not(.course-role):not(.rfd-key-label):not([class*="ecm-"]) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  text-wrap: pretty;
+}
 a { color:$linkColor; }
 
 

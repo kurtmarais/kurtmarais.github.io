@@ -6,6 +6,11 @@ is the baseline. Add new entries at the top.
 
 ## 2026-12-12
 
+### Changed
+- Body text is near-justified: still left-aligned, but long words can
+  hyphenate and line lengths are balanced, so the right edge is even
+  without stretched spacing. Abstracts stay fully justified.
+
 ### Fixed
 - Mobile menu on a phone held sideways: the lower links and icons no
   longer sit over the bare page when the list scrolls (the frosting only

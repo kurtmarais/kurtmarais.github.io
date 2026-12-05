@@ -135,6 +135,18 @@ satisfy an unpinned install and give a false read.
 - Engagement thumbnails: resize to 640px wide before committing (see
   `assets/img/README.md`); full-size photos made the Engagements page 9 MB.
 
+## Body text alignment
+
+Near-justified (owner's choice from mockups of ragged, near-justified and
+fully justified): prose `main p` stays left-aligned with `hyphens: auto`
+and `text-wrap: pretty`, so the right edge is even without stretched word
+spacing (full justification left gaps on phones). Excluded, since they
+hold names and places: `.cv-entry`, `.eyebrow`, `.publication-byline`,
+`.course-role`, `.rfd-key-label`, `ecm-*`; add new label-style
+paragraphs to that list. Abstracts (`.abstract-block p`,
+`.publication-abstract p`) stay fully justified. Hyphenation relies on
+`lang: "en"` in `_config.yml`.
+
 ## Research framing (all page copy)
 
 The owner is an **Operations Research lecturer with social-network
