@@ -4,6 +4,13 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-05
+
+### Changed
+- Homepage In the Media: phone thumbnails taller, 5:2 instead of 3:1
+  (about 131px instead of 109px high at 390px wide). Wider screens
+  unchanged (the thumbnail already fills the card's height).
+
 ## 2026-12-04
 
 ### Added
