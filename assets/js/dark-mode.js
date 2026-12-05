@@ -13,9 +13,19 @@ document.addEventListener("DOMContentLoaded", function () {
     toggle.checked = document.body.classList.contains("dark-mode");
   });
 
+  var fadeTimer;
   toggles.forEach(function (toggle) {
 
     toggle.addEventListener("change", function () {
+
+      // Fade the colours across (THEME FADE in main.scss) instead of
+      // switching in one frame; 450ms covers the 0.4s transition.
+      var root = document.documentElement;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("theme-fade");
+        clearTimeout(fadeTimer);
+        fadeTimer = setTimeout(function () { root.classList.remove("theme-fade"); }, 450);
+      }
 
       if (toggle.checked) {
         window.siteSetTheme(true);

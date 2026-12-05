@@ -2034,6 +2034,28 @@ body.ecm-noscroll { overflow: hidden; }
 .ecm-swatch-upcoming { background: $linkColor; box-shadow: 0 0 0 2px #fff, 0 0 0 3px $linkColor; }
 
 
+/* THEME FADE: while the visitor flips the light/dark toggle, dark-mode.js
+   puts .theme-fade on <html> for $themeFade, so colours ease across instead
+   of switching in one frame. Only on a toggle (never on page load) and not
+   for reduced motion. !important so it also covers elements with their own
+   transitions; transform keeps the carousels' own 0.6s slide. */
+$themeFade: 0.4s;
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color $themeFade ease, color $themeFade ease,
+    border-color $themeFade ease, outline-color $themeFade ease,
+    fill $themeFade ease, stroke $themeFade ease,
+    box-shadow $themeFade ease, text-decoration-color $themeFade ease,
+    transform 0.6s ease !important;
+}
+// The toggle's own knob keeps its quick 0.2s slide.
+html.theme-fade .theme-slider,
+html.theme-fade .theme-slider::before {
+  transition: all $themeFade ease, transform 0.2s !important;
+}
+
 /* DARK MODE */
 
 body.dark-mode {
