@@ -83,12 +83,6 @@ satisfy an unpinned install and give a false read.
   carries that 1rem itself as `padding-top`, so the space above the site
   name never changes when it sticks. Don't put top padding back on the
   wrapper there.
-  Its background also runs to both screen edges (`.site-header::before`,
-  1rem past each side), while the name, buttons and bottom line stay
-  where they were; the line is redrawn by `::after` (the real border is
-  transparent on phones, or the full-width block would cover it).
-  Otherwise the page scrolled past in the side strips, and the hero
-  card's shadow there read as a darker page colour.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
