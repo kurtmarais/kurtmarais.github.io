@@ -44,6 +44,19 @@ body {
 
 
 body { background:$backgroundColor; color:$bodyColor; font-family:$bodyFont; line-height:1.65; }
+
+/* Near-justified body text (owner's choice): still left-aligned, but long
+   words may hyphenate and the browser balances line lengths across each
+   paragraph, so the right edge is even without stretching word spacing.
+   Prose paragraphs only: entries, bylines, labels and map card lines are
+   names and places that shouldn't hyphenate. Abstracts stay fully
+   justified (their own rules set text-align: justify). Needs the page's
+   lang (en, from _config.yml) for hyphenation. */
+main p:not(.cv-entry):not(.eyebrow):not(.publication-byline):not(.course-role):not(.rfd-key-label):not([class*="ecm-"]) {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  text-wrap: pretty;
+}
 a { color:$linkColor; }
 
 
@@ -3275,13 +3288,23 @@ $menuPanelWidth: 300px;
   overflow-x: hidden;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  transition: opacity 0.25s ease, background-color 0.25s ease,
+              visibility 0s linear 0.25s;
 }
 
 .mobile-navigation.open {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.25s ease, visibility 0s linear 0s;
+  transition: opacity 0.25s ease, background-color 0.25s ease,
+              visibility 0s linear 0s;
+}
+
+// Short screens (a phone on its side): tighter spacing so the links and
+// icons fit without scrolling where possible.
+@media (max-height: 500px) {
+  .mobile-navigation { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+  .mobile-navigation .mobile-nav-link { padding-top: 0.42rem; padding-bottom: 0.42rem; }
+  .mobile-navigation .mobile-nav-rule { margin: 0.5rem 0 0.4rem; }
 }
 
 // The links slide in, not the column: a column shifted past the right
@@ -3316,17 +3339,13 @@ $menuPanelWidth: 300px;
   }
 }
 
-// The frosting, on a layer behind the links: the page's colour at 86%
-// with a very light blur, the same all the way across (no fade).
-.mobile-navigation::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: inherit;
-  background: rgba(247, 246, 241, 0.86);
-  transition: background-color 0.25s ease;
+// The frosting: the page's colour at 86% with a very light blur, the same
+// all the way across (no fade). On the column itself, not a ::before
+// layer: the column scrolls when the links don't fit (a phone on its
+// side), and an absolutely placed layer only covered the first screenful,
+// so the lower links and icons sat over the bare page.
+.mobile-navigation {
+  background-color: rgba(247, 246, 241, 0.86);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
@@ -3413,15 +3432,15 @@ $menuPanelWidth: 300px;
 body.dark-mode .mobile-navigation { box-shadow: -8px 0 24px rgba(10, 14, 12, 0.35); }
 // Less see-through in dark mode (owner's request): light text behind a
 // dark panel shows more than dark text behind a light one.
-body.dark-mode .mobile-navigation::before { background: rgba(32, 36, 33, 0.94); }
+body.dark-mode .mobile-navigation { background-color: rgba(32, 36, 33, 0.94); }
 // During a theme crossfade with the menu open (html.menu-veil, set by
 // dark-mode.js): nearly opaque, because the crossfade's snapshots leave
 // out the backdrop blur. On at once (no transition), eased back after.
-html.menu-veil .mobile-navigation::before {
+html.menu-veil .mobile-navigation {
   background-color: rgba(247, 246, 241, 0.98);
   transition: none;
 }
-html.menu-veil body.dark-mode .mobile-navigation::before {
+html.menu-veil body.dark-mode .mobile-navigation {
   background-color: rgba(32, 36, 33, 0.98);
 }
 body.dark-mode .mobile-nav-link { color: #aeb3ae; }

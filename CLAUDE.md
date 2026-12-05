@@ -135,6 +135,18 @@ satisfy an unpinned install and give a false read.
 - Engagement thumbnails: resize to 640px wide before committing (see
   `assets/img/README.md`); full-size photos made the Engagements page 9 MB.
 
+## Body text alignment
+
+Near-justified (owner's choice from mockups of ragged, near-justified and
+fully justified): prose `main p` stays left-aligned with `hyphens: auto`
+and `text-wrap: pretty`, so the right edge is even without stretched word
+spacing (full justification left gaps on phones). Excluded, since they
+hold names and places: `.cv-entry`, `.eyebrow`, `.publication-byline`,
+`.course-role`, `.rfd-key-label`, `ecm-*`; add new label-style
+paragraphs to that list. Abstracts (`.abstract-block p`,
+`.publication-abstract p`) stay fully justified. Hyphenation relies on
+`lang: "en"` in `_config.yml`.
+
 ## Research framing (all page copy)
 
 The owner is an **Operations Research lecturer with social-network
@@ -436,8 +448,10 @@ Chosen by the owner after four rounds of mockups: a frosted side column.
 The hamburger opens `#mobile-navigation` as a fixed column from the
 header's bottom edge to the bottom of the screen, on the right,
 `$menuPanelWidth` (300px) wide or 62% of a phone, top inner corner
-rounded, soft shadow on its left. The frosting is on `::before`: the
-page's own colour at 86% with a 2px backdrop blur, the same all the way
+rounded, soft shadow on its left. The frosting is on the column itself
+(not a `::before` layer: when the list scrolls, on a phone on its side, an
+absolute layer only covered the first screenful): the page's own colour
+at 86% with a 2px backdrop blur, the same all the way
 across, so the column keeps its shape and the page's text shows faintly
 through it, links included (owner's choice). A left-to-right fade
 (see-through to opaque) and a solid strip at the right edge were tried
@@ -467,7 +481,9 @@ Links: centred uppercase, muted grey; the current page (`is-current`,
 for the rest) is `$linkColor` (mint in dark mode) and semibold. A rule,
 then icon links for social entries with a `menu_label` in
 `settings.yml` (the label is the tooltip and `aria-label`; size rules
-target both `i` and `svg`). The column fades in and its links slide in 24px from the right
+target both `i` and `svg`). Short screens (`max-height: 500px`) get
+tighter spacing; the list scrolls if it still doesn't fit, and opens at
+the top each time. The column fades in and its links slide in 24px from the right
 (no slide for reduced motion). Never slide the column itself: shifted past
 the right edge while closed, it made every phone page wider than the
 screen (draggable sideways). Closes on the tint, on Escape (focus back

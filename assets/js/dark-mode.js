@@ -99,7 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function setMenu(open) {
-      if (open) placeMenu();
+      // Start at the top of the list each time it opens.
+      if (open) { placeMenu(); mobileNavigation.scrollTop = 0; }
       mobileNavigation.classList.toggle("open", open);
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
