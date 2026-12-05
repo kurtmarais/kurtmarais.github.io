@@ -4,6 +4,20 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-06
+
+### Changed
+- Mobile menu (hamburger) is now a frosted side column from the right,
+  under the header, in the page's own colour at 86% with a light blur
+  (light and dark), so the page's text shows faintly through it, centred uppercase links, the current page in green (mint in dark
+  mode), and LinkedIn / ORCID / Google Scholar / ResearchGate icons at
+  the foot. Closes on the tinted page, on Escape and after a link is
+  followed.
+- Light/dark toggle: the page now crossfades as a whole (View
+  Transition, 0.2s) instead of transitioning each element's colour, which
+  made text lag behind the backgrounds on long pages. The toggle knob
+  slides on top. Browsers without View Transitions switch instantly.
+
 ## 2026-12-05
 
 ### Changed

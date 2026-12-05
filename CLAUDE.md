@@ -66,13 +66,16 @@ satisfy an unpinned install and give a false read.
   together. `dark-mode.js` syncs the toggles and saves the choice. Always
   switch the theme through `siteSetTheme`, never by toggling the class
   alone.
-- Theme fade: on a toggle, `dark-mode.js` adds `.theme-fade` to `<html>`
-  for 250ms, and THEME FADE in `main.scss` (`$themeFade`, 0.2s, the
-  toggle knob's speed, at the owner's request) eases
-  colours, borders, fills and shadows (`!important`; transform kept at
-  0.6s for the carousels, the toggle knob keeps its 0.2s). Never on page
-  load (the saved theme must apply instantly) and skipped for
-  reduced motion.
+- Theme fade: on a toggle, `dark-mode.js` runs `siteSetTheme` inside
+  `document.startViewTransition`, so the whole page crossfades in 0.2s
+  (`$themeFade`, the knob's speed; THEME FADE in `main.scss`). The used
+  toggle's knob (`.theme-knob`, a real span, since a `::before` can't carry
+  a `view-transition-name`) is named `theme-knob` for the run so it slides
+  over the fade; `html.theme-switching` turns off the knob and track
+  transitions so the "after" snapshot is at rest. Transitioning every
+  element's colour (`.theme-fade`) was tried first and dropped: text lagged
+  behind the backgrounds on long pages. Never on page load; browsers
+  without View Transitions and reduced motion switch instantly.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
@@ -400,6 +403,38 @@ resets autoplay. `touch-action: pan-y` on `.media-carousel` keeps vertical
 page scrolling native. No `setPointerCapture()` (see the social carousel
 note below); instead a capture-phase `click` listener swallows the click
 for 400ms after a swipe, so a swipe starting on a link doesn't open it.
+
+## Mobile menu panel (`MOBILE MENU PANEL` in `main.scss`)
+
+Chosen by the owner after four rounds of mockups: a frosted side column.
+The hamburger opens `#mobile-navigation` as a fixed column from the
+header's bottom edge to the bottom of the screen, on the right,
+`$menuPanelWidth` (300px) wide or 62% of a phone, top inner corner
+rounded, soft shadow on its left. The frosting is on `::before`: the
+page's own colour at 86% with a 2px backdrop blur, the same all the way
+across, so the column keeps its shape and the page's text shows faintly
+through it, links included (owner's choice). A left-to-right fade
+(see-through to opaque) and a solid strip at the right edge were tried
+and turned down. Dark mode uses the dark page colour `#202421`; never
+black or neutral grey, and never the opposite theme's colour (a forest
+panel in light mode / cream in dark mode was turned down as jarring). The page
+stays visible beside it under `.mobile-nav-scrim` (a light tint in the
+page's hue; the header row sits above it). `--menu-top` is set by
+`dark-mode.js` on open, scroll and resize, so the column sits under the
+header whether it is sticky (phones) or scrolls away (wider screens).
+Links: centred uppercase, muted grey; the current page (`is-current`,
+`aria-current`, set in `header.html`: exact match for Home, URL prefix
+for the rest) is `$linkColor` (mint in dark mode) and semibold. A rule,
+then icon links for social entries with a `menu_label` in
+`settings.yml` (the label is the tooltip and `aria-label`; size rules
+target both `i` and `svg`). Slides in 24px from the right with a fade
+(no slide for reduced motion). Closes on the tint, on Escape (focus back
+to the button) and after a link is followed; `nav-wrap-detect.js` still
+closes it when the desktop nav returns. Turned down along the way (don't
+re-propose): app-like menus (an icon per link, tiles, chevrons, bottom
+sheet), full-screen overlays, a centred floating panel, a slim dropdown
+under the button, a dot pattern in the panel, a dot under the current
+page.
 
 ## Social links carousel (`social-carousel.js`, homepage)
 
