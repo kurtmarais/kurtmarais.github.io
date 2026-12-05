@@ -27,12 +27,20 @@ document.addEventListener("DOMContentLoaded", function () {
     var root = document.documentElement;
     var knob = toggle.parentNode.querySelector(".theme-knob");
     if (knob) knob.style.viewTransitionName = "theme-knob";
+    // With the mobile menu open, the crossfade's snapshots leave out the
+    // menu's backdrop blur, so the page's text would show clearly through
+    // it. html.menu-veil makes the menu nearly opaque for the length of the
+    // fade (on at once, before the first snapshot) and eases it back to its
+    // usual frosting afterwards (MOBILE MENU PANEL in main.scss).
+    var menu = document.querySelector(".mobile-navigation");
+    var veil = menu && menu.classList.contains("open");
+    if (veil) root.classList.add("menu-veil");
     var transition = document.startViewTransition(function () {
       root.classList.add("theme-switching");
       flip();
     });
     transition.finished.finally(function () {
-      root.classList.remove("theme-switching");
+      root.classList.remove("theme-switching", "menu-veil");
       if (knob) knob.style.viewTransitionName = "";
     });
   }

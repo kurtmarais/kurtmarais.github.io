@@ -4,6 +4,15 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-10
+
+### Fixed
+- Switching light/dark mode with the mobile menu open: the page's text no
+  longer shows clearly through the menu during the fade. The menu is
+  nearly opaque while the fade runs (the fade leaves out its blur), then
+  eases back to its usual frosting. The fade still runs and the menu
+  stays open.
+
 ## 2026-12-09
 
 ### Changed
