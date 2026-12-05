@@ -7,10 +7,11 @@ is the baseline. Add new entries at the top.
 ## 2026-12-10
 
 ### Fixed
-- Switching light/dark mode with the mobile menu open: the switch is now
-  instant there, so the menu keeps its blur. The crossfade left the blur
-  out until it finished, and the page's text showed clearly through the
-  menu meanwhile.
+- Switching light/dark mode with the mobile menu open: the page's text no
+  longer shows clearly through the menu during the fade. The menu is
+  nearly opaque while the fade runs (the fade leaves out its blur), then
+  eases back to its usual frosting. The fade still runs and the menu
+  stays open.
 
 ## 2026-12-09
 

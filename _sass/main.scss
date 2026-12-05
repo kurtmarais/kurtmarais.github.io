@@ -3319,6 +3319,7 @@ $menuPanelWidth: 300px;
   pointer-events: none;
   border-radius: inherit;
   background: rgba(247, 246, 241, 0.86);
+  transition: background-color 0.25s ease;
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
@@ -3406,6 +3407,16 @@ body.dark-mode .mobile-navigation { box-shadow: -8px 0 24px rgba(10, 14, 12, 0.3
 // Less see-through in dark mode (owner's request): light text behind a
 // dark panel shows more than dark text behind a light one.
 body.dark-mode .mobile-navigation::before { background: rgba(32, 36, 33, 0.94); }
+// During a theme crossfade with the menu open (html.menu-veil, set by
+// dark-mode.js): nearly opaque, because the crossfade's snapshots leave
+// out the backdrop blur. On at once (no transition), eased back after.
+html.menu-veil .mobile-navigation::before {
+  background-color: rgba(247, 246, 241, 0.98);
+  transition: none;
+}
+html.menu-veil body.dark-mode .mobile-navigation::before {
+  background-color: rgba(32, 36, 33, 0.98);
+}
 body.dark-mode .mobile-nav-link { color: #aeb3ae; }
 body.dark-mode .mobile-nav-link:hover,
 body.dark-mode .mobile-nav-link:focus-visible { color: #e8e9e5; }
