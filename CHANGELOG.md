@@ -4,6 +4,17 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-08
+
+### Changed
+- Phone header: the same size at the top of the page and while
+  scrolling. The space above the site name used to shrink by 1rem once
+  the header stuck; that space is now part of the header.
+- Mobile menu: the page can be scrolled again while the menu is open. On
+  phones the column now hangs from the sticky header, so it moves with it
+  (no jostling at the top or bottom of a page) and stays under the header
+  line.
+
 ## 2026-12-07
 
 ### Changed

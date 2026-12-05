@@ -76,6 +76,13 @@ satisfy an unpinned install and give a false read.
   element's colour (`.theme-fade`) was tried first and dropped: text lagged
   behind the backgrounds on long pages. Never on page load; browsers
   without View Transitions and reduced motion switch instantly.
+- Phone header (<= 767px): sticky at the top, and the same size at the
+  top of the page and while scrolling (as on shandrepillay.co.za, the
+  owner's reference). The page wrapper (`.page-shell`, the `.col-lg-10
+  p-3` div in `default.html`) has no top padding on phones; the header
+  carries that 1rem itself as `padding-top`, so the space above the site
+  name never changes when it sticks. Don't put top padding back on the
+  wrapper there.
 - `head.html` emits `<link rel="canonical">` (page URL without
   `index.html`, also used for `og:url`), `theme-color` and
   `color-scheme: light` (the script switches it to dark with the theme).
@@ -420,17 +427,20 @@ request). Dark mode uses the dark page colour `#202421`; never
 black or neutral grey, and never the opposite theme's colour (a forest
 panel in light mode / cream in dark mode was turned down as jarring). The page
 stays visible beside it under `.mobile-nav-scrim` (a light tint in the
-page's hue; the header row sits above it). `--menu-top` (the
-header's bottom edge) is set by `dark-mode.js` on open and resize. While
-the menu is open the page is scroll-locked (`html.menu-locked`, overflow
-hidden and no overscroll; the scrollbar width goes back on as body
-padding), so the header can't scroll or bounce under the column on
-phones and the column never covers the header line. Lock `<html>` only:
-also locking `body` made it its own scroll box, which unstuck the phone
-header and reset the scroll position. The column itself has
-`overscroll-behavior: contain`. `window.siteSetMenu(open)` is the one
-way to open or close it (`nav-wrap-detect.js` uses it too, so the lock
-is always released).
+page's hue; the header row sits above it). The page stays
+scrollable while the menu is open (a scroll lock was tried and dropped:
+the owner wants to move the page). On phones (<= 767px) the column is
+`position: absolute` inside the sticky header, `top: calc(100% + 1px)`
+(just under the header line), so the two move together, even through
+the bounce at a page's top or bottom, and the column never covers the
+line. It reaches the screen's right edge with `right: -var(--menu-right)`
+and the screen's bottom with `height: 100dvh - var(--menu-header-h)`.
+Wider screens: fixed, `top: var(--menu-top)` (the header's bottom
+edge, re-measured on scroll; it rises to the top once the header has
+scrolled away). `dark-mode.js` sets all three variables on open, scroll
+and resize. The column has `overscroll-behavior: contain`.
+`window.siteSetMenu(open)` is the one way to open or close it
+(`nav-wrap-detect.js` uses it too).
 Links: centred uppercase, muted grey; the current page (`is-current`,
 `aria-current`, set in `header.html`: exact match for Home, URL prefix
 for the rest) is `$linkColor` (mint in dark mode) and semibold. A rule,

@@ -3268,14 +3268,23 @@ body.dark-mode .mobile-menu-toggle span {
 $menuPanelWidth: 300px;
 .site-header.nav-collapsed { z-index: 50; }
 
-// While the menu is open the page is held still (dark-mode.js), so the
-// header can't scroll or bounce under the column.
-// Only on <html> (the viewport's scroller): adding body as well makes
-// body its own scroll box, which unsticks the phone header and resets
-// the scroll position.
-html.menu-locked {
-  overflow: hidden;
-  overscroll-behavior: none;
+// Phones: the column hangs from the sticky header itself (absolute, just
+// below its bottom line), so the page can be scrolled while the menu is
+// open and the column moves with the header, even when the page bounces
+// at its top or bottom; it never slides over the header line. It reaches
+// out to the screen's right edge (--menu-right) and down to the bottom of
+// the screen (--menu-header-h = the header's height). Both set by
+// dark-mode.js on open and resize. Wider screens keep the fixed column
+// below.
+@media (max-width: 767px) {
+  .mobile-navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: calc(-1 * var(--menu-right, 0px));
+    bottom: auto;
+    height: calc(100vh - var(--menu-header-h, 0px));
+    height: calc(100dvh - var(--menu-header-h, 0px));
+  }
 }
 
 .mobile-navigation {
@@ -3432,6 +3441,14 @@ body.dark-mode .mobile-nav-scrim { background: rgba(32, 36, 33, 0.3); }
     top: 0;
     z-index: 50;
     background: $backgroundColor;
+    // The header carries its own top space instead of the page's top
+    // padding, so it is the same size at the top of the page and once
+    // stuck while scrolling (the space above the name never changes).
+    padding-top: 1rem;
+  }
+
+  .page-shell {
+    padding-top: 0 !important;
   }
 
   body.dark-mode .site-header {
