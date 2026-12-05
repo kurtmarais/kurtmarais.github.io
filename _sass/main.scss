@@ -2071,10 +2071,6 @@ body.dark-mode .site-header {
   border-color: #444943 !important;
 }
 
-body.dark-mode .mobile-navigation {
-  background: #202421;
-}
-
 body.dark-mode .site-title {
   color: #e8e9e5;
 }
@@ -3256,76 +3252,150 @@ body.dark-mode .mobile-menu-toggle span {
   background: $bodyColor;
 }
 
-/* Smooth expand/collapse: always display:flex (never display:none, so
-   max-height/opacity can actually transition instead of snapping),
-   visually collapsed by default via max-height:0 + overflow:hidden.
-   visibility flips with a transition-delay so it's only truly
-   focusable/tabbable while genuinely open, not just visually faded. */
+/* MOBILE MENU PANEL (owner's choice from the mockups: "floating panel").
+   A rounded forest panel floats just under the header, inset to the
+   content width (capped at $menuPanelMax and centred when the hamburger
+   shows on wider screens), over a light tint of the page
+   (.mobile-nav-scrim), so the page stays in view around it. Quiet centred
+   uppercase links; the current page is marked by colour and weight only
+   (a dot under it was turned down). Faint dot lattice in the top right,
+   as on the homepage. Dark mode inverts it, as the hero card does: cream
+   panel, forest text. Always display:flex; visibility flips with a delay
+   so the links are only tabbable while open. */
+$menuPanelMax: 420px;
+.site-header.nav-collapsed { z-index: 50; }
+
 .mobile-navigation {
   display: flex;
   flex-direction: column;
+  align-items: center;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 0.6rem);
+  left: 0;
   right: 0;
-  width: max-content;
-  max-width: unquote("min(320px, calc(100vw - 2rem))");
-  max-height: 0;
+  margin: 0 auto;
+  max-width: $menuPanelMax;
+  padding: 1.8rem 1rem 1.6rem;
+  background: rgba(31, 53, 47, 0.94);
+  // The page shows through faintly; the blur keeps its text from
+  // competing with the links.
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(31, 53, 47, 0.3);
   overflow: hidden;
+  z-index: 20;
   opacity: 0;
   visibility: hidden;
-  padding-top: 0;
-  margin-top: 0;
-  border-top: 1px solid transparent;
-  background: $backgroundColor;
-  box-shadow: none;
-  z-index: 20;
-  transition: max-height 0.35s ease,
-              opacity 0.25s ease,
-              padding-top 0.35s ease,
-              margin-top 0.35s ease,
-              border-color 0.35s ease,
-              visibility 0s linear 0.35s;
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: top center;
+  transition: opacity 0.25s ease, transform 0.25s ease,
+              visibility 0s linear 0.25s;
 }
 
 .mobile-navigation.open {
-  max-height: 400px;
   opacity: 1;
   visibility: visible;
-  padding-top: 0.5rem;
-  margin-top: 1rem;
-  border-color: #d9d9d1;
-  transition: max-height 0.35s ease,
-              opacity 0.25s ease,
-              padding-top 0.35s ease,
-              margin-top 0.35s ease,
-              border-color 0.35s ease,
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.25s ease,
               visibility 0s linear 0s;
 }
 
+.mobile-navigation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(154, 184, 170, 0.2) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask: linear-gradient(200deg, #000, transparent 55%);
+  mask: linear-gradient(200deg, #000, transparent 55%);
+}
+
+.mobile-navigation > * { position: relative; }
+
 .mobile-nav-link {
-  padding: 0.65rem 1.5rem 0.65rem 1rem;
-  color: #69706b;
+  padding: 0.7rem 1.5rem;
+  color: rgba(245, 241, 231, 0.68);
   font-family: $bodyFont;
   font-size: 1rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-decoration: none;
-  border-bottom: 1px solid #d9d9d1;
   white-space: nowrap;
 }
 
-.mobile-nav-link:last-child {
-  border-bottom: none;
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible { color: #f5f1e7; }
+
+.mobile-nav-link.is-current {
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.mobile-nav-link:hover {
-  color: $bodyColor;
+.mobile-nav-rule {
+  width: 28px;
+  height: 1px;
+  background: rgba(245, 241, 231, 0.25);
+  margin: 0.9rem 0 0.7rem;
 }
 
-.mobile-home-link {
-  color: $linkColor;
+.mobile-nav-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.2rem;
 }
+
+.mobile-nav-social a {
+  font-size: 0.92rem;
+  color: #9ab8aa;
+  text-decoration: none;
+  padding: 0.3rem 0;
+}
+
+.mobile-nav-social a:hover { color: #f5f1e7; }
+
+.mobile-nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(31, 53, 47, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.mobile-navigation.open + .mobile-nav-scrim {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+// The header row stays above the tint, so the close button and theme
+// toggle keep their normal look.
+.header-top-row { position: relative; z-index: 15; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-navigation { transform: none; }
+}
+
+body.dark-mode .mobile-navigation {
+  background: rgba(245, 241, 231, 0.96);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+body.dark-mode .mobile-navigation::before {
+  background-image: radial-gradient(rgba(54, 91, 82, 0.18) 1.2px, transparent 1.3px);
+}
+body.dark-mode .mobile-nav-link { color: rgba(31, 53, 47, 0.68); }
+body.dark-mode .mobile-nav-link:hover,
+body.dark-mode .mobile-nav-link:focus-visible { color: #1f352f; }
+body.dark-mode .mobile-nav-link.is-current { color: #1f352f; }
+body.dark-mode .mobile-nav-rule { background: rgba(31, 53, 47, 0.2); }
+body.dark-mode .mobile-nav-social a { color: #365b52; }
+body.dark-mode .mobile-nav-social a:hover { color: #1f352f; }
+body.dark-mode .mobile-nav-scrim { background: rgba(0, 0, 0, 0.35); }
 
 @media (max-width: 767px) {
 

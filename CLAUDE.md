@@ -404,6 +404,27 @@ page scrolling native. No `setPointerCapture()` (see the social carousel
 note below); instead a capture-phase `click` listener swallows the click
 for 400ms after a swipe, so a swipe starting on a link doesn't open it.
 
+## Mobile menu panel (`MOBILE MENU PANEL` in `main.scss`)
+
+Chosen by the owner from three rounds of mockups ("floating panel"; they
+turned down app-like designs with icons, tiles, chevrons or drawers, and
+full-screen overlays). The hamburger opens `#mobile-navigation` as a
+rounded forest panel (`rgba(31,53,47,.94)` with a 10px backdrop blur)
+just under the header, inset to the content width and capped at
+`$menuPanelMax` (420px, centred) when the hamburger shows on wider
+screens. The page stays visible around it under `.mobile-nav-scrim` (a
+light tint; the header row sits above it). Links: centred uppercase,
+cream at 68%; the current page (`is-current`, `aria-current`, set in
+`header.html`: exact match for Home, URL prefix for the rest) is white
+and semibold. No dot under it (the owner rejected that). A rule, then
+text links for social entries with a `menu_label` in `settings.yml`
+(LinkedIn, ORCID, "Scholar"). Faint dot lattice top right. Dark mode
+inverts it like the hero card: cream panel, forest text. Opens with a
+0.25s fade and small drop (no drop for reduced motion). `dark-mode.js`
+closes it on the tint, on Escape (focus back to the button) and after a
+link is followed; `nav-wrap-detect.js` still closes it when the desktop
+nav returns.
+
 ## Social links carousel (`social-carousel.js`, homepage)
 
 Desktop: static row, all cards shown via `flex`. `.social-carousel-viewport`

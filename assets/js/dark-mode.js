@@ -53,15 +53,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (menuToggle && mobileNavigation) {
 
+    function setMenu(open) {
+      mobileNavigation.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
     menuToggle.addEventListener("click", function () {
+      setMenu(!mobileNavigation.classList.contains("open"));
+    });
 
-      const isOpen = mobileNavigation.classList.toggle("open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        isOpen ? "true" : "false"
-      );
-
+    // Close on the tint around the panel, on Escape, and after a link is
+    // followed (an in-page link such as #contact would otherwise leave it
+    // open).
+    var scrim = document.querySelector(".mobile-nav-scrim");
+    if (scrim) scrim.addEventListener("click", function () { setMenu(false); });
+    mobileNavigation.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && mobileNavigation.classList.contains("open")) {
+        setMenu(false);
+        menuToggle.focus();
+      }
     });
 
   }

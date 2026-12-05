@@ -7,6 +7,11 @@ is the baseline. Add new entries at the top.
 ## 2026-12-06
 
 ### Changed
+- Mobile menu (hamburger) is now a rounded forest panel floating under
+  the header over a light tint of the page, with centred uppercase links,
+  the current page in white (no dot), and LinkedIn / ORCID / Scholar text
+  links at the foot. Dark mode inverts it (cream panel). Closes on the
+  tint, on Escape and after a link is followed.
 - Light/dark toggle: the page now crossfades as a whole (View
   Transition, 0.2s) instead of transitioning each element's colour, which
   made text lag behind the backgrounds on long pages. The toggle knob

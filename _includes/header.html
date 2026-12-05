@@ -63,19 +63,27 @@
   </nav>
 
   <nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation">
-
-    <a class="mobile-nav-link mobile-home-link" href="{{ '/' | relative_url }}">
-      Home
-    </a>
+    {% comment %} Current page: exact match for Home; for other pages the URL starts with the menu item's (so a publication's own page marks Publications). {% endcomment %}
+    <a class="mobile-nav-link{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
 
     {% for item in site.data.settings.menu %}
       {% if item.url contains '#' %}
         <a class="mobile-nav-link" href="{{ item.url }}">{{ item.name }}</a>
       {% else %}
-        <a class="mobile-nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
+        {% assign url_len = item.url | size %}
+        {% assign url_head = page.url | slice: 0, url_len %}
+        <a class="mobile-nav-link{% if url_head == item.url %} is-current{% endif %}" href="{{ item.url | relative_url }}"{% if url_head == item.url %} aria-current="page"{% endif %}>{% if item.name == 'cv' %}CV{% else %}{{ item.name }}{% endif %}</a>
       {% endif %}
     {% endfor %}
 
+    {% assign menu_social = site.data.settings.social | where_exp: "s", "s.menu_label" %}
+    {% if menu_social.size > 0 %}
+      <span class="mobile-nav-rule" aria-hidden="true"></span>
+      <div class="mobile-nav-social">
+        {% for s in menu_social %}<a href="{{ s.link }}" target="_blank" rel="noopener noreferrer">{{ s.menu_label }}</a>{% endfor %}
+      </div>
+    {% endif %}
   </nav>
+  <div class="mobile-nav-scrim" aria-hidden="true"></div>
 
 </header>
