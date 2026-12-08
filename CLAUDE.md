@@ -390,7 +390,11 @@ badge from `sjr_quartile` / `sjr_year`, entered by hand from scimagojr.com
 (best quartile; tooltip says so), none when unset (e.g. journals not in
 Scopus). Text sits in one inner `<span>` so the badge's flex gap doesn't
 space it out. Replaced the live OpenAlex impact badge and `impact_factor`
-(both removed). Open access marking was considered and left out.
+(both removed). Open access marking was considered twice and left out
+(2026-12-08: an "Open access" / "OA" / lock badge and a "Free version"
+link were mocked up; the owner found it more information than the list
+needs). Subscription access isn't marked either: it depends on the
+reader, not the paper. Don't re-propose without a new reason.
 
 ## Homepage margin dots (wide screens, `HOMEPAGE MARGIN DOTS` in `main.scss`)
 
