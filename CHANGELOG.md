@@ -13,67 +13,20 @@ is the baseline. Add new entries at the top.
   sentiment diffusion dynamics in depressotypic online social networks").
   Its address stays /publications/emotional-contagion-sentiment-diffusion/.
 
-## 2026-12-14
+## 2026-12-05
 
 ### Changed
 - Mobile menu: 90% opaque in both light and dark mode. The extra steps
   around the theme fade (the menu going nearly solid during it) are
   removed.
-
-## 2026-12-13
-
-### Changed
 - Switching light/dark mode with the mobile menu open: the menu reaches
   its final translucency halfway through the fade instead of easing to it
   after the fade ends.
-
-## 2026-12-12
-
-### Changed
 - Body text is near-justified: still left-aligned, but long words can
   hyphenate and line lengths are balanced, so the right edge is even
   without stretched spacing. Abstracts stay fully justified.
-
-### Fixed
-- Mobile menu on a phone held sideways: the lower links and icons no
-  longer sit over the bare page when the list scrolls (the frosting only
-  covered the first screenful), the list opens at the top each time, and
-  short screens get tighter spacing.
-
-## 2026-12-11
-
-### Fixed
-- Phones: every page could be dragged about 10px sideways. The closed
-  menu column sat just past the right edge, ready to slide in. The column
-  now only fades in and its links slide instead.
-- iPhone Safari: the toolbar area (back, forward, share, tabs) now changes
-  colour with the light/dark switch, instead of only after the menu was
-  opened.
-
-## 2026-12-10
-
-### Fixed
-- Switching light/dark mode with the mobile menu open: the page's text no
-  longer shows clearly through the menu during the fade. The menu is
-  nearly opaque while the fade runs (the fade leaves out its blur), then
-  eases back to its usual frosting. The fade still runs and the menu
-  stays open.
-
-## 2026-12-09
-
-### Changed
 - Homepage cards (hero, In the Media, demo teaser): drop shadows removed
   in both themes.
-
-### Fixed
-- Mobile menu on phones: now really attached to the header. The phone
-  rule was placed before the general rule in the stylesheet, so the menu
-  stayed pinned to the screen and could drift against the header (or
-  over its line) when the page bounced at the top or bottom.
-
-## 2026-12-08
-
-### Changed
 - Phone header: the same size at the top of the page and while
   scrolling. The space above the site name used to shrink by 1rem once
   the header stuck; that space is now part of the header.
@@ -81,20 +34,7 @@ is the baseline. Add new entries at the top.
   phones the column now hangs from the sticky header, so it moves with it
   (no jostling at the top or bottom of a page) and stays under the header
   line.
-
-## 2026-12-07
-
-### Changed
 - Mobile menu: less see-through in dark mode (94%).
-
-### Fixed
-- Mobile menu: the page is held still while the menu is open, so the
-  column no longer jostles when the page bounces at its top or bottom on
-  phones, and never slides over the header line.
-
-## 2026-12-06
-
-### Changed
 - Mobile menu (hamburger) is now a frosted side column from the right,
   under the header, in the page's own colour at 86% with a light blur
   (light and dark), so the page's text shows faintly through it, centred uppercase links, the current page in green (mint in dark
@@ -105,16 +45,36 @@ is the baseline. Add new entries at the top.
   Transition, 0.2s) instead of transitioning each element's colour, which
   made text lag behind the backgrounds on long pages. The toggle knob
   slides on top. Browsers without View Transitions switch instantly.
-
-## 2026-12-05
-
-### Changed
 - Light/dark toggle: colours now fade across over 0.2s (the toggle's own speed) instead of
   switching in one frame (`.theme-fade`, only on a toggle, never on page
   load; off for reduced motion).
 - Homepage In the Media: phone thumbnails taller, 5:2 instead of 3:1
   (about 131px instead of 109px high at 390px wide). Wider screens
   unchanged (the thumbnail already fills the card's height).
+
+### Fixed
+- Mobile menu on a phone held sideways: the lower links and icons no
+  longer sit over the bare page when the list scrolls (the frosting only
+  covered the first screenful), the list opens at the top each time, and
+  short screens get tighter spacing.
+- Phones: every page could be dragged about 10px sideways. The closed
+  menu column sat just past the right edge, ready to slide in. The column
+  now only fades in and its links slide instead.
+- iPhone Safari: the toolbar area (back, forward, share, tabs) now changes
+  colour with the light/dark switch, instead of only after the menu was
+  opened.
+- Switching light/dark mode with the mobile menu open: the page's text no
+  longer shows clearly through the menu during the fade. The menu is
+  nearly opaque while the fade runs (the fade leaves out its blur), then
+  eases back to its usual frosting. The fade still runs and the menu
+  stays open.
+- Mobile menu on phones: now really attached to the header. The phone
+  rule was placed before the general rule in the stylesheet, so the menu
+  stayed pinned to the screen and could drift against the header (or
+  over its line) when the page bounced at the top or bottom.
+- Mobile menu: the page is held still while the menu is open, so the
+  column no longer jostles when the page bounces at its top or bottom on
+  phones, and never slides over the header line.
 
 ## 2026-12-04
 
