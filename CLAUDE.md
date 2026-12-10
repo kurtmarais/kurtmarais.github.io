@@ -350,7 +350,9 @@ removed them is titled "Remove the World Mental Health Day awareness button").
 
 ## Publications list (`/publications/`)
 
-Full notes in `_publications/README.md`. Sections by output kind (journal
+Full notes in `_publications/README.md`. A renamed publication file keeps its
+old address working via `redirect_from` (jekyll-redirect-from, in the
+`_config.yml` plugins; on the Pages allowlist). Sections by output kind (journal
 articles, conference papers, book chapters, under review, datasets, theses),
 newest first, no numbering or tiles (both rejected). Markup in
 `_includes/publication-entry.html`; panels, citation formats and keyword
@@ -390,7 +392,11 @@ badge from `sjr_quartile` / `sjr_year`, entered by hand from scimagojr.com
 (best quartile; tooltip says so), none when unset (e.g. journals not in
 Scopus). Text sits in one inner `<span>` so the badge's flex gap doesn't
 space it out. Replaced the live OpenAlex impact badge and `impact_factor`
-(both removed). Open access marking was considered and left out.
+(both removed). Open access marking was considered twice and left out
+(2026-12-08: an "Open access" / "OA" / lock badge and a "Free version"
+link were mocked up; the owner found it more information than the list
+needs). Subscription access isn't marked either: it depends on the
+reader, not the paper. Don't re-propose without a new reason.
 
 ## Homepage margin dots (wide screens, `HOMEPAGE MARGIN DOTS` in `main.scss`)
 
