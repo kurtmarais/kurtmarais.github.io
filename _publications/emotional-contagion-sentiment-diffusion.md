@@ -1,6 +1,6 @@
 ---
 layout: publication
-title: "Modeling emotional contagion through sentiment diffusion dynamics in depressotypic online social networks"
+title: "A data-derived agent-based model of daily sentiment dynamics among Twitter users disclosing depression"
 type: journal-article
 status: under-review
 featured: false
