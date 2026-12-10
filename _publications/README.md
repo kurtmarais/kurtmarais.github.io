@@ -151,3 +151,15 @@ From that one entry (`_includes/author-parse.html`):
 - Cite uses initials for APA, Harvard and IEEE, and the full first names
   you entered for MLA, Chicago, BibTeX and RIS.
 - Google Scholar and schema.org get "Surname, Given" names.
+
+## Renaming a publication's file
+
+The file name is the page's address (`/publications/<file-name>/`). When
+you rename a file, add the old address under `redirect_from` in its front
+matter so existing links still work (jekyll-redirect-from, enabled in
+`_config.yml`), e.g.
+
+```yaml
+redirect_from:
+  - /publications/old-file-name/
+```

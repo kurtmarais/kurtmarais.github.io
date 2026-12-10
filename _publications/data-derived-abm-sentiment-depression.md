@@ -7,4 +7,6 @@ featured: false
 authors:
   - "Kurt Marais"
 year: 2026
+redirect_from:                  # its old address (from the earlier title) still works
+  - /publications/emotional-contagion-sentiment-diffusion/
 ---

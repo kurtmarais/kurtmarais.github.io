@@ -350,7 +350,9 @@ removed them is titled "Remove the World Mental Health Day awareness button").
 
 ## Publications list (`/publications/`)
 
-Full notes in `_publications/README.md`. Sections by output kind (journal
+Full notes in `_publications/README.md`. A renamed publication file keeps its
+old address working via `redirect_from` (jekyll-redirect-from, in the
+`_config.yml` plugins; on the Pages allowlist). Sections by output kind (journal
 articles, conference papers, book chapters, under review, datasets, theses),
 newest first, no numbering or tiles (both rejected). Markup in
 `_includes/publication-entry.html`; panels, citation formats and keyword

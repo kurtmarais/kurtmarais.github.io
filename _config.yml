@@ -25,6 +25,7 @@ collections:
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-redirect-from   # old addresses of renamed pages forward to the new ones (redirect_from in a page's front matter)
 exclude:
   - Gemfile
   - Gemfile.lock

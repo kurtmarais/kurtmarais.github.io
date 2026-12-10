@@ -11,7 +11,9 @@ is the baseline. Add new entries at the top.
   agent-based model of daily sentiment dynamics among Twitter users
   disclosing depression" (was "Modeling emotional contagion through
   sentiment diffusion dynamics in depressotypic online social networks").
-  Its address stays /publications/emotional-contagion-sentiment-diffusion/.
+  Its file and address are renamed to match
+  (/publications/data-derived-abm-sentiment-depression/); the old address
+  forwards there (jekyll-redirect-from, now enabled in `_config.yml`).
 
 ## 2026-12-05
 
