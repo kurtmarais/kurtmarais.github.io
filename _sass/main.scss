@@ -3255,15 +3255,17 @@ body.dark-mode .mobile-menu-toggle span {
 /* MOBILE MENU PANEL: a frosted side column (owner's choice after several
    rounds of mockups). It comes in from the right under the header and
    runs to the bottom of the screen, $menuPanelWidth wide (at most 62% of
-   a phone), in the page's own colour at 90% with a light blur, evenly
-   across, so the page's text shows faintly through it. Same theme as the
-   page, never the opposite one (a forest panel in light mode / cream in
-   dark mode was turned down as jarring). Turned down along the way:
+   a phone), square-cornered, at 90% with a light blur, evenly across, so
+   the page's text shows faintly through it. Light mode: a light grey
+   (#e5e5e2) just darker than the beige page; dark mode: the dark page
+   colour. Same theme as the page, never the opposite one (a forest panel
+   in light mode / cream in dark mode was turned down as jarring). Turned down along the way:
    app-like menus (icons per link, tiles, chevrons), full-screen overlays,
    a dot pattern, a dot under the current page, a see-through-to-opaque
-   fade. --menu-top (header bottom, set by dark-mode.js on open and
-   resize) places it under the header; the page is scroll-locked while it
-   is open so the header can't move under it. Always display:flex;
+   fade, rounded or clipped corners, beige or mint panels in light mode.
+   On phones it hangs from the sticky header (see the phone rule further
+   on); on wider screens --menu-top (header bottom, set by dark-mode.js)
+   places it under the header. Always display:flex;
    visibility flips with a delay so links are only tabbable while open. */
 $menuPanelWidth: 300px;
 .site-header.nav-collapsed { z-index: 50; }
@@ -3282,7 +3284,7 @@ $menuPanelWidth: 300px;
   padding: 2.4rem 1rem 1.5rem;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 20px 0 0 0;
+  border-radius: 0; // square in both themes (owner's choice)
   box-shadow: -8px 0 24px rgba(31, 53, 47, 0.1);
   z-index: 20;
   overflow-x: hidden;
@@ -3337,13 +3339,15 @@ $menuPanelWidth: 300px;
   }
 }
 
-// The frosting: the page's colour at 90% (both themes) with a very light blur, the same
-// all the way across (no fade). On the column itself, not a ::before
+// The frosting: 90% with a very light blur, the same all the way across
+// (no fade). Light mode: light grey #e5e5e2, just darker than the beige
+// page (a beige panel read brighter than the page); dark mode: the dark
+// page colour (rule further on). On the column itself, not a ::before
 // layer: the column scrolls when the links don't fit (a phone on its
 // side), and an absolutely placed layer only covered the first screenful,
 // so the lower links and icons sat over the bare page.
 .mobile-navigation {
-  background-color: rgba(247, 246, 241, 0.9);
+  background-color: rgba(229, 229, 226, 0.9);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
 }
@@ -3405,7 +3409,10 @@ $menuPanelWidth: 300px;
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(31, 53, 47, 0.1);
+  // The page's own colour in both themes, so the page keeps its colour
+  // and only its text and images fade (a green-grey tint changed the
+  // light page's colour).
+  background: rgba(247, 246, 241, 0.35);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0s linear 0.25s;
