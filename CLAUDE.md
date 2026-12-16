@@ -452,19 +452,26 @@ for 400ms after a swipe, so a swipe starting on a link doesn't open it.
 Chosen by the owner after four rounds of mockups: a frosted side column.
 The hamburger opens `#mobile-navigation` as a fixed column from the
 header's bottom edge to the bottom of the screen, on the right,
-`$menuPanelWidth` (300px) wide or 62% of a phone, top inner corner
-rounded, soft shadow on its left. The frosting is on the column itself
-(not a `::before` layer: when the list scrolls, on a phone on its side, an
-absolute layer only covered the first screenful): the page's own colour
-at 90% in both themes (owner's choice; 86% light / 94% dark before)
-with a 2px backdrop blur, the same all the way across, so the column
-keeps its shape and the page's text shows faintly through it, links
-included. A left-to-right fade (see-through to opaque) and a solid strip
-at the right edge were tried and turned down. Dark mode uses the dark page colour `#202421`; never
-black or neutral grey, and never the opposite theme's colour (a forest
-panel in light mode / cream in dark mode was turned down as jarring). The page
-stays visible beside it under `.mobile-nav-scrim` (a light tint in the
-page's hue; the header row sits above it). The page stays
+`$menuPanelWidth` (300px) wide or 62% of a phone, square corners in both
+themes (owner's choice; a rounded top corner, a 6px corner, a clipped
+corner, a long curve and a floating card were mocked up), soft shadow on
+its left. The frosting is on the column itself (not a `::before` layer:
+when the list scrolls, on a phone on its side, an absolute layer only
+covered the first screenful): 90% with a 2px backdrop blur, the same all
+the way across, so the column keeps its shape and the page's text shows
+faintly through it, links included. Light mode: light grey `#e5e5e2`,
+just darker than the beige page, mirroring dark mode (the page's beige
+read brighter than the page; deeper beiges, sage grey and mints were
+mocked up, the owner chose light grey). Dark mode: the dark page colour
+`#202421`; never black or neutral grey there, and never the opposite
+theme's colour (a forest panel in light mode / cream in dark mode was
+turned down as jarring). A left-to-right fade (see-through to opaque)
+and a solid strip at the right edge were also turned down. The page
+stays visible beside it under `.mobile-nav-scrim`, which is the page's
+own colour in both themes (light `rgba(247,246,241,.35)`, dark
+`rgba(32,36,33,.3)`), so the page keeps its colour and only its text and
+images fade (a green-grey tint changed the light page's colour); the
+header row sits above it. The page stays
 scrollable while the menu is open (a scroll lock was tried and dropped:
 the owner wants to move the page). On phones (<= 767px) the column is
 `position: absolute` inside the sticky header, `top: calc(100% + 1px)`
