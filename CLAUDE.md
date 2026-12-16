@@ -467,11 +467,18 @@ mocked up, the owner chose light grey). Dark mode: the dark page colour
 theme's colour (a forest panel in light mode / cream in dark mode was
 turned down as jarring). A left-to-right fade (see-through to opaque)
 and a solid strip at the right edge were also turned down. The page
-stays visible beside it under `.mobile-nav-scrim`, which dims the page in
-both themes: light mode black at 8% (`rgba(0,0,0,.08)`, the page only
-gets less bright and keeps its beige; a beige wash at 35% greyed the text
-and hero card, and a green-grey tint changed the page's colour), dark mode
-the page colour `rgba(32,36,33,.3)`; the
+stays visible beside it under `.mobile-nav-scrim` (it catches the tap
+that closes the menu). Dark mode: the scrim is the page colour
+`rgba(32,36,33,.3)`, which leaves the background as it is and dims only
+the light parts. Light mode: the scrim is clear and the page's content
+is dimmed instead, `filter: brightness(.92)` on `.page-shell > main`,
+`#contact`, `footer` and `.back-to-top` while the menu is open
+(`body:not(.dark-mode):has(.mobile-navigation.open)`), so the beige
+background stays exactly the same. Never put the filter on the header or
+`.page-shell` (a filter on an ancestor breaks the sticky header and the
+menu inside it). Overlays tried in light mode: a beige wash at 35%
+greyed the text and hero card, black at 8% darkened the background too,
+a green-grey tint changed the page's colour; the
 header row sits above it. The page stays
 scrollable while the menu is open (a scroll lock was tried and dropped:
 the owner wants to move the page). On phones (<= 767px) the column is
