@@ -467,10 +467,11 @@ mocked up, the owner chose light grey). Dark mode: the dark page colour
 theme's colour (a forest panel in light mode / cream in dark mode was
 turned down as jarring). A left-to-right fade (see-through to opaque)
 and a solid strip at the right edge were also turned down. The page
-stays visible beside it under `.mobile-nav-scrim`, which is the page's
-own colour in both themes (light `rgba(247,246,241,.35)`, dark
-`rgba(32,36,33,.3)`), so the page keeps its colour and only its text and
-images fade (a green-grey tint changed the light page's colour); the
+stays visible beside it under `.mobile-nav-scrim`, which dims the page in
+both themes: light mode black at 8% (`rgba(0,0,0,.08)`, the page only
+gets less bright and keeps its beige; a beige wash at 35% greyed the text
+and hero card, and a green-grey tint changed the page's colour), dark mode
+the page colour `rgba(32,36,33,.3)`; the
 header row sits above it. The page stays
 scrollable while the menu is open (a scroll lock was tried and dropped:
 the owner wants to move the page). On phones (<= 767px) the column is
