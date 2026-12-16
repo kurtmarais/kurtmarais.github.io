@@ -3409,10 +3409,10 @@ $menuPanelWidth: 300px;
   position: fixed;
   inset: 0;
   z-index: 10;
-  // The page's own colour in both themes, so the page keeps its colour
-  // and only its text and images fade (a green-grey tint changed the
-  // light page's colour).
-  background: rgba(247, 246, 241, 0.35);
+  // Light mode: black at 8%, so the page only gets less bright and keeps
+  // its beige (a beige wash greyed the text and hero card; a green-grey
+  // tint changed the page's colour). Dark mode: its own rule below.
+  background: rgba(0, 0, 0, 0.08);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0s linear 0.25s;

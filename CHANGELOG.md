@@ -7,6 +7,9 @@ is the baseline. Add new entries at the top.
 ## 2026-12-16
 
 ### Changed
+- Mobile menu, light mode: the page behind the open menu is dimmed with
+  black at 8%, so it only gets less bright and keeps its beige (the
+  beige wash greyed its text and the hero card).
 - Mobile menu: square corners in both themes. Light mode: the menu is a
   light grey just darker than the page, and the page keeps its beige when
   the menu opens (its text and images fade) instead of taking a
