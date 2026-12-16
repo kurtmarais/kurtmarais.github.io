@@ -3409,10 +3409,9 @@ $menuPanelWidth: 300px;
   position: fixed;
   inset: 0;
   z-index: 10;
-  // Light mode: black at 8%, so the page only gets less bright and keeps
-  // its beige (a beige wash greyed the text and hero card; a green-grey
-  // tint changed the page's colour). Dark mode: its own rule below.
-  background: rgba(0, 0, 0, 0.08);
+  // Light mode: clear; the page's content is dimmed instead (below).
+  // Dark mode: its own rule further down.
+  background: transparent;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0s linear 0.25s;
@@ -3422,6 +3421,25 @@ $menuPanelWidth: 300px;
   opacity: 1;
   visibility: visible;
   transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+// Light mode: the menu dims the page's content (main, Contact, footer,
+// back-to-top), not the page, so the beige background stays exactly as
+// it is and only text, cards and pictures get less bright, as in dark
+// mode. An overlay can't do that in light mode: one in the page colour
+// greyed the text and hero card, black at 8% darkened the background
+// too. The header is left out: a filter on its parent would break the
+// sticky header and the menu inside it.
+.page-shell > main,
+.page-shell > #contact,
+.page-shell > footer,
+.back-to-top { transition: filter 0.25s ease; }
+
+body:not(.dark-mode):has(.mobile-navigation.open) {
+  .page-shell > main,
+  .page-shell > #contact,
+  .page-shell > footer,
+  .back-to-top { filter: brightness(0.92); }
 }
 
 // The header row stays above the tint, so the close button and theme
