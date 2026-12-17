@@ -4,6 +4,12 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
+## 2026-12-17
+
+### Added
+- `brand/concepts/dotted-ripples.svg`: a parked logo concept (not used on
+  the site), kept for any future change of logo.
+
 ## 2026-12-16
 
 ### Changed
