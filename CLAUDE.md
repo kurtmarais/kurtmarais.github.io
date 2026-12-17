@@ -962,6 +962,20 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
   itself. Lists of titles and metadata are already covered by the
   Publications and Engagements filters, so hosted text is the better use
   of the tool and the clearest sign it's time to add it.
+- **Alternative logo: dotted ripples** (parked 2026-12-17, not now): the
+  owner keeps this one concept for any future logo change and wants it
+  included whenever alternative logos come up. A dark hub with three
+  arcs of dots spreading out to the right, fading outwards, like an echo
+  or a signal passing through a network (geometry and colours in
+  `brand/concepts/dotted-ripples.svg`; not used anywhere on the site).
+  Context: the owner wants a network mark that isn't an overt reference
+  to their name (murmuration and echo are possible names for a research
+  group). Turned down in the same round (don't re-propose): K-shaped
+  marks (stem and hub, end nodes, leg from the arm, orbit as the stem, K
+  in a ring), murmuration dot clouds, echoes of the current mark, rings
+  of ties, and stars with the orbit as a curved stem (even, short-armed,
+  swept and wide-angle, with or without nodes). Known weakness to solve
+  if it's developed: the outer dots blur together at 16px.
 - **Own code and a shareable theme** (parked 2026-11-30): first make the
   site entirely the owner's own code, then optionally publish it for
   others. Step 1 (~1 hour): rewrite the last of Paul Le's template
