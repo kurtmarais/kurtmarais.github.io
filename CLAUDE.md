@@ -583,6 +583,13 @@ padding drops to 0.5rem so "Research profile" / "Google Scholar" fit.
   guess)
 - Badge background (keywords, featured, type-pill): `rgba(54,91,82,0.15)`
   light / `rgba(154,184,170,0.15)` dark
+- Green stays the site's only accent, with no accent switcher for
+  visitors (decided 2026-12-22, after the homepage was mocked up in
+  maroon, navy and ochre, with dark backgrounds tinted to match). The
+  dark background's slight green tint (`#202421`) is matched to the
+  green; any future accent change needs a matching dark background, and
+  the favicon, logo and About network recoloured too. Don't propose an
+  accent switcher again.
 
 ## CV toggle flags (`_config.yml`)
 
