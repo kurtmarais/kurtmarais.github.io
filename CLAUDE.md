@@ -946,6 +946,14 @@ styles under `CONFERENCE MAP` in `main.scss`. Everything prefixed `ecm-`.
   type via `TYPE_LABELS` in the JS. Heading: "Where I've presented".
 
 
+## Side projects (not linked)
+
+GatherSlot (gatherslot.github.io, group availability polls the owner
+built) is deliberately kept off this site: no footer link, no CV
+"Software" section, not in the `social` list (decided 2026-12-30 after
+mockups of a footer line and a CV entry with its logo). Don't propose
+linking it, or other side projects, again unless the owner raises it.
+
 ## Parked ideas (raise when the owner asks what features could be added)
 
 - **Downloadable bio** (parked 2026-11-28, not soon): a public short
