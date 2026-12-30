@@ -8,7 +8,8 @@ is the baseline. Add new entries at the top.
 
 ### Changed
 - CLAUDE.md: records that GatherSlot is kept off the site (no footer
-  link, CV entry or profile icon), decided after mockups.
+  link, CV entry or profile icon), decided after mockups, and that any
+  future use follows its brand pack (white-ish monochrome logo).
 
 ## 2026-12-22
 

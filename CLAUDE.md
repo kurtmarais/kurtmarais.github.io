@@ -953,6 +953,10 @@ built) is deliberately kept off this site: no footer link, no CV
 "Software" section, not in the `social` list (decided 2026-12-30 after
 mockups of a footer line and a CV entry with its logo). Don't propose
 linking it, or other side projects, again unless the owner raises it.
+If it is ever added: use GatherSlot's own brand pack, a white-ish
+monochrome version of its logo, never recoloured to the site's greens.
+A white-ish mark only shows on a dark ground (dark mode, or a dark
+backing tile in light mode); on the beige light-mode page it vanishes.
 
 ## Parked ideas (raise when the owner asks what features could be added)
 
