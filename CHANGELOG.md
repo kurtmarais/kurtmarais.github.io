@@ -4,13 +4,6 @@ Notable changes to kurtmarais.github.io. Earlier history was uploaded file-by-fi
 through the GitHub web UI and is not itemised; the site as of 2026-09-24
 is the baseline. Add new entries at the top.
 
-## 2026-12-30
-
-### Changed
-- CLAUDE.md: records that GatherSlot is kept off the site (no footer
-  link, CV entry or profile icon), decided after mockups, and that any
-  future use follows its brand pack (white-ish monochrome logo).
-
 ## 2026-12-22
 
 ### Changed
