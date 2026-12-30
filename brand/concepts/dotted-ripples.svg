@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56">
+  <!--
+    CONCEPT ONLY, not in use. "Dotted ripples": a dark hub with three
+    arcs of dots spreading to the right (5, 7 and 9 dots at radius 13,
+    23 and 33; dots 2.6, 2.1 and 1.7; opacity 1, 0.75 and 0.5), like an
+    echo or a signal moving out through a network. Kept by the owner
+    (2026-12-17) as a candidate for a future logo; see "Parked ideas"
+    in CLAUDE.md. Light colours: hub #365b52, dots #6ea491; dark: hub
+    #f7f6f1, dots #9ab8aa. At 16px the outer dots blur together.
+  -->
+  <style>.kn-hub{fill:#365b52}.kn-dot{fill:#6ea491}</style>
+  <circle class="kn-dot" opacity="1" cx="18.4" cy="19.8" r="2.6"/>
+  <circle class="kn-dot" opacity="1" cx="24.6" cy="24.5" r="2.6"/>
+  <circle class="kn-dot" opacity="1" cx="27.0" cy="32.0" r="2.6"/>
+  <circle class="kn-dot" opacity="1" cx="24.6" cy="39.5" r="2.6"/>
+  <circle class="kn-dot" opacity="1" cx="18.4" cy="44.2" r="2.6"/>
+  <circle class="kn-dot" opacity="0.75" cx="21.9" cy="10.4" r="2.1"/>
+  <circle class="kn-dot" opacity="0.75" cx="29.8" cy="15.3" r="2.1"/>
+  <circle class="kn-dot" opacity="0.75" cx="35.1" cy="22.9" r="2.1"/>
+  <circle class="kn-dot" opacity="0.75" cx="37.0" cy="32.0" r="2.1"/>
+  <circle class="kn-dot" opacity="0.75" cx="35.1" cy="41.1" r="2.1"/>
+  <circle class="kn-dot" opacity="0.75" cx="29.8" cy="48.7" r="2.1"/>
+  <circle class="kn-dot" opacity="0.75" cx="21.9" cy="53.6" r="2.1"/>
+  <circle class="kn-dot" opacity="0.5" cx="25.3" cy="1.0" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="34.1" cy="5.8" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="41.0" cy="13.1" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="45.5" cy="22.1" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="47.0" cy="32.0" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="45.5" cy="41.9" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="41.0" cy="50.9" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="34.1" cy="58.2" r="1.7"/>
+  <circle class="kn-dot" opacity="0.5" cx="25.3" cy="63.0" r="1.7"/>
+  <circle class="kn-hub" cx="14" cy="32" r="7"/>
+</svg>
