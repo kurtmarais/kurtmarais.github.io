@@ -6,7 +6,9 @@ is the baseline. Add new entries at the top.
 
 ## 2026-12-30
 
-- Recorded in CLAUDE.md that GatherSlot is kept off the site (no footer link or CV entry), after mockups.
+### Changed
+- CLAUDE.md: records that GatherSlot is kept off the site (no footer
+  link, CV entry or profile icon), decided after mockups.
 
 ## 2026-12-22
 
